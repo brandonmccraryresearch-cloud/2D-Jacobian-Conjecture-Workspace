@@ -1,0 +1,1250 @@
+% !TEX program = lualatex
+% ==============================================================================
+% Algebraic Topology, Global Invertibility, and Combined Topological--Geometric
+% Approaches to the Planar Jacobian Conjecture -- corrected edition, 2026-11-25
+% Journal-styled edition (main_journal.tex), 2026-11-26: styling only, same text.
+%
+% Compile twice with LuaLaTeX (jacobian-conjecture-2d conda env):
+%   lualatex main_corrected.tex && lualatex main_corrected.tex
+%
+% Corrections against the claim-by-claim audit (REPORT.md) are logged in
+% CORRECTIONS.md; compile/layout fixes carried over from main.tex are tagged
+% FIX-n (FIXES.md). Corrections in the body are tagged CORR-n.
+% ==============================================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ==============================================================================
+% PAGE GEOMETRY
+% ==============================================================================
+\usepackage[a4paper, top=2.2cm, bottom=2.2cm, left=1.7cm, right=1.7cm]{geometry}
+
+% ==============================================================================
+% MATHEMATICS (amsmath/mathtools before fontspec/unicode-math)
+% ==============================================================================
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+
+% ==============================================================================
+% FONTS
+%   Text: Noto Sans (real Regular/Bold/Italic/BoldItalic faces, no FakeBold).
+%         Glyphs missing from Noto Sans are taken per glyph from Fira Sans
+%         (luaotfload fallback chain, one chain per face).
+%   Mono: Noto Sans Mono.
+%   Math: Noto Sans Math v3.000 (official notofonts/math release, with the
+%         OpenType MATH table; stored in ~/workspace/fonts/noto-math). The
+%         system copy in /usr/share/fonts has no MATH table and is NOT used.
+%         Noto Sans Math has the same x-height as Noto Sans (536/1000), so it
+%         is set at Scale=1.0. Math glyphs missing from Noto Sans Math are taken
+%         by codepoint range from Fira Math (Scale=MatchLowercase). Noto Sans
+%         Math v3.000 covers every math glyph this paper uses, so the range
+%         below is the list of codepoints Fira Math adds, kept as a safety net.
+% ==============================================================================
+\directlua{
+  luaotfload.add_fallback("notoregfb",  {"FiraSans-Regular.otf:mode=harf;"})
+  luaotfload.add_fallback("notoboldfb", {"FiraSans-Bold.otf:mode=harf;"})
+  luaotfload.add_fallback("notoitfb",   {"FiraSans-Italic.otf:mode=harf;"})
+  luaotfload.add_fallback("notobifb",   {"FiraSans-BoldItalic.otf:mode=harf;"})
+}
+\setmainfont{NotoSans}[
+  Extension      = .ttf,
+  UprightFont    = *-Regular,
+  BoldFont       = *-Bold,
+  ItalicFont     = *-Italic,
+  BoldItalicFont = *-BoldItalic,
+  UprightFeatures    = {RawFeature={fallback=notoregfb}},
+  BoldFeatures       = {RawFeature={fallback=notoboldfb}},
+  ItalicFeatures     = {RawFeature={fallback=notoitfb}},
+  BoldItalicFeatures = {RawFeature={fallback=notobifb}}
+]
+\setsansfont{NotoSans}[
+  Extension      = .ttf,
+  UprightFont    = *-Regular,
+  BoldFont       = *-Bold,
+  ItalicFont     = *-Italic,
+  BoldItalicFont = *-BoldItalic,
+  UprightFeatures    = {RawFeature={fallback=notoregfb}},
+  BoldFeatures       = {RawFeature={fallback=notoboldfb}},
+  ItalicFeatures     = {RawFeature={fallback=notoitfb}},
+  BoldItalicFeatures = {RawFeature={fallback=notobifb}}
+]
+\setmonofont{NotoSansMono}[
+  Extension   = .ttf,
+  UprightFont = *-Regular,
+  BoldFont    = *-Bold,
+  Scale       = 0.88
+]
+\setmathfont{NotoSansMath-Regular.otf}[
+  Path  = ./fonts/,
+  Scale = 1.0
+]
+% Fira Math fallback by range
+% Codepoints that Fira Math has and Noto Sans Math v3.000 lacks (computed with
+% fontTools from both cmaps; Latin-1 and control characters excluded). None of
+% them occurs in this document's math (0 'Missing character' lines with
+% \tracinglostchars=2), so the range is a standing safety net, not a patch.
+\setmathfont{FiraMath-Regular.otf}[
+  Scale = MatchLowercase,
+  range = {"2011,"2012,"2013,"201A,"201E,"2030,"2039,"203A,"203F,"20B4,"20BA,"20BD,"2116,"2122,"212A,"212E,"2153,"2154,"2155,"2156,"2157,"2158,"2159,"215A,"215B,"215C,"215D,"215E,"215F,"2581,"2582,"2583,"2585,"2586,"2587,"2589,"258A,"258B,"258D,"258E,"258F,"2594,"2595,"2596,"2597,"2598,"2599,"259A,"259B,"259C,"259D,"259E,"259F,"2620,"2639,"263A,"FB00,"FB01,"FB02,"FB03,"FB04}
+]
+\AtBeginDocument{\providecommand{\dashrightarrow}{\rightdasharrow}}
+\tracinglostchars=2
+
+% ==============================================================================
+% REPORT FIGURE COLOR PALETTE (Exact light-mode palette of the report figures)
+% ==============================================================================
+\usepackage{xcolor}
+\definecolor{neonmagenta}{HTML}{FF10F0} % source-box colour (as in the combined GGHV paper)
+\usepackage{colortbl} % FIX-1: provides \arrayrulecolor (used in Figure 2 panels)
+\definecolor{surface}{HTML}{FFFFFF}
+\definecolor{bgsubtle}{HTML}{F8F9FA}
+\definecolor{bgheader}{HTML}{F4F5F7}
+\definecolor{inkprimary}{HTML}{1B1C1D}
+\definecolor{inksecondary}{HTML}{575B5F}
+\definecolor{borderhairline}{HTML}{E0E0E0}
+\definecolor{borderstrong}{HTML}{C4C7C5}
+\definecolor{gridline}{HTML}{EEEEEE}
+\definecolor{axisbase}{HTML}{333333}
+
+% Proved / True (Blue)
+\definecolor{truebg}{HTML}{E8F0FE}
+\definecolor{trueborder}{HTML}{C6DAFC}
+\definecolor{trueaccent}{HTML}{1A73E8}
+\definecolor{truetext}{HTML}{174EA6}
+\definecolor{truesub}{HTML}{1967D2}
+
+% Open Frontier / Preprint / Framework (Orange)
+\definecolor{openbg}{HTML}{FEF3E6}
+\definecolor{openborder}{HTML}{FAD7B4}
+\definecolor{openaccent}{HTML}{FA903E}
+\definecolor{opentext}{HTML}{B05B00}
+\definecolor{opensub}{HTML}{8F4900}
+
+% Refuted / False (Red)
+\definecolor{falsebg}{HTML}{FCE8E6}
+\definecolor{falseborder}{HTML}{F5C2BE}
+\definecolor{falseaccent}{HTML}{D93025}
+\definecolor{falsetext}{HTML}{A50E0E}
+\definecolor{falsesub}{HTML}{B3261E}
+
+% Neutral / Gapped Hatch / Badges
+\definecolor{slateaccent}{HTML}{575B5F}
+\definecolor{badgebg}{HTML}{ECEFF1}
+\definecolor{badgetext}{HTML}{37474F}
+\definecolor{hatchbg}{HTML}{E2E4E6}
+\definecolor{hatchstripe}{HTML}{B8BCBF}
+\definecolor{hatchborder}{HTML}{575B5F}
+\definecolor{tagbg}{HTML}{F1F3F4}
+\definecolor{tagtext}{HTML}{444746}
+
+% ==============================================================================
+% PACKAGES FOR TABLES, FIGURES, HEADERS, AND TYPOGRAPHY
+% ==============================================================================
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, patterns, calc}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Clean editorial section styling matching the report figures
+\titleformat{\section}
+  {\large\bfseries\color{inkprimary}}
+  {\textcolor{trueaccent}{\thesection.}}{0.5em}{}
+  [\vspace{2pt}{\color{borderhairline}\titlerule[0.8pt]}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{inkprimary}}
+  {\textcolor{trueaccent}{\thesubsection}}{0.5em}{}
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+
+% Header & Footer
+\setlength{\emergencystretch}{3em} % FIX-7: let paragraphs with long inline math break instead of running into the margin
+\setlength{\headheight}{21.3pt} % FIX-4: was 15pt; fancyhdr asked for >= 21.29997pt
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\bfseries\color{inkprimary}Algebraic Topology and the Planar Jacobian Conjecture}
+\fancyhead[R]{\footnotesize\color{inksecondary}Post-July 2026 Research Report}
+\fancyfoot[L]{\footnotesize\color{inksecondary}Global Invertibility \& Combined Topological--Geometric Approaches ($\mathrm{JC}_2$)}
+\fancyfoot[R]{\footnotesize\bfseries\color{inkprimary}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{borderhairline}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{borderhairline}\leaders\hrule height \footrulewidth\hfill}}
+
+\captionsetup{
+  font={footnotesize},
+  labelfont={bf, color=truetext},
+  textfont={color=inksecondary},
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=6pt
+}
+
+% Figure Wrapper Box matching figure containers
+\newtcolorbox{figframe}[1][]{
+  enhanced,
+  colback=surface,
+  colframe=borderhairline,
+  boxrule=0.7pt,
+  arc=4pt,
+  left=8pt, right=8pt, top=8pt, bottom=8pt,
+  #1
+}
+
+% FIX-11 (Noto metrics push Table 1 onto a float page): \clearpage before 4.6
+% keeps the heading with the table; \FloatBarrier keeps it inside Section 4.
+\usepackage{placeins}
+\makeatletter\setlength{\@fptop}{0pt}\makeatother
+
+% ---- title block ------------------------------------------------------------
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \newpage\null\vskip -1.2em
+  {\color{trueaccent}\hrule height 2.2pt}\vskip 0.3em
+  {\color{borderhairline}\hrule height 0.4pt}\vskip 1.6em
+  \begin{center}%
+    {\LARGE\bfseries\color{inkprimary}\@title\par}\vskip 0.9em
+    {\normalsize\color{inkprimary}\lineskip .5em\begin{tabular}[t]{c}\@author\end{tabular}\par}\vskip 0.5em
+    {\small\color{inksecondary}\@date\par}%
+  \end{center}\par\vskip 0.4em}
+\makeatother
+\newtcolorbox{jsabstractbox}{enhanced, breakable, colback=bgsubtle,
+  colframe=bgsubtle, boxrule=0pt, arc=2pt, borderline west={2.2pt}{0pt}{trueaccent},
+  left=10pt, right=10pt, top=6pt, bottom=6pt}
+\renewenvironment{abstract}
+  {\begin{jsabstractbox}{\small\bfseries\color{truetext}\MakeUppercase{Abstract}\par}\vspace{2pt}\small\linespread{1.0}\selectfont}
+  {\end{jsabstractbox}}
+\makeatletter\renewcommand\@biblabel[1]{\textcolor{truetext}{[#1]}}\makeatother
+\usepackage[colorlinks=true, linkcolor=trueaccent, urlcolor=trueaccent, citecolor=truesub]{hyperref}
+\hypersetup{pdfauthor={Brandon D. McCrary}, pdftitle={Algebraic Topology, Global Invertibility, and Combined Topological-Geometric Approaches to the Planar Jacobian Conjecture}}
+\pdfstringdefDisableCommands{\def\infty{∞}\def\mathbb#1{#1}\def\mathrm#1{#1}} % FIX-3: math in section titles -> plain PDF bookmark text
+
+\begin{document}
+\pagecolor{surface}
+\color{inkprimary}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.08}\selectfont
+
+% ==============================================================================
+% TITLE BLOCK (author block, source box, date) -- same format as the combined
+% GGHV paper of 2026-11-22
+% ==============================================================================
+\title{\textbf{\huge Algebraic Topology, Global Invertibility, and Combined Topological--Geometric Approaches to the Planar Jacobian Conjecture}\\[0.6em]
+\Large Post-July 2026 Synthesis \& Epistemic Audit\\[0.4em]
+\normalsize Algebraic Topology \textperiodcentered{} Birational Geometry \textperiodcentered{} Global Invertibility \textperiodcentered{} Complex Dimension Two ($\mathrm{JC}_2$)}
+\author{\textbf{Brandon D. McCrary}\\[0.25em]
+\textit{Independent Researcher}\\[0.25em]
+\href{https://orcid.org/0009-0008-2804-7165}{ORCID: 0009-0008-2804-7165}\\[0.6em]
+{\small \parbox{0.92\textwidth}{\centering \textbf{Related Computation and Lean Records:}\\
+{\color{neonmagenta}\hypersetup{urlcolor=neonmagenta}\href{https://github.com/brandonmccraryresearch-cloud/2D-Jacobian-Conjecture-Workspace}{\nolinkurl{https://github.com/brandonmccraryresearch-cloud/2D-Jacobian-Conjecture-Workspace}}}}}}
+\date{November 2026; corrected edition, November 25, 2026}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Algebraic topology governs the exact bridge between local invertibility and global bijectivity, and as of November 2026 its role in the Jacobian Conjecture has been sharply refocused onto complex dimension two. On July 19--20, 2026, Levent Alpöge announced an explicit three-variable complex polynomial counterexample to the Jacobian Conjecture---subsequently certified formally in Isabelle/HOL and Lean and reconstructed elementarily by Arno van den Essen---disproving the conjecture for every complex dimension $n \ge 3$ and leaving the planar case ($\mathrm{JC}_2$) as the sole open complex dimension \cite{Alpoge2026,vdE2026,Gao2026,AFP2026,Palomar2026}. Across the broader theory of global invertibility, algebraic and differential topology establish that a locally invertible map fails globally if and only if it fails to be proper---manifesting via covering-space monodromy around a non-properness (Jelonek) hypersurface, half-Reeb components of coordinate foliations, vanishing cycles at infinity, or non-trivial second intersection homology of a singular metric completion \cite{Jelonek1993,ValetteValette2014,SiersmaTibar1995,Gutierrez1995}.
+
+Despite supplying the foundational obstructions, purely topological arguments have been shown insufficient to settle $\mathrm{JC}_2$. Exotic branched coverings over $\mathbb{R}^4$ and balls in $\mathbb{C}^2$ (Vitushkin, Orevkov, Egorov), non-proper étale self-maps of $\mathbb{Q}$-acyclic pseudo-planes (Dubouloz--Palka), and non-extendable holomorphic immersions of tubular neighborhoods of $(+1)$-curves at infinity (Orevkov) demonstrate that topological and local-at-infinity conditions alone are satisfiable without yielding a global polynomial automorphism \cite{Vitushkin1971,Orevkov1996,Egorov2002,DuboulozPalka2018,Orevkov2001}. Conversely, purely algebraic and birational-geometric attacks---such as Abhyankar's characteristic pairs, Newton-polygon degree elimination, and Borisov's Picard-group frameworks---stall at combinatorial explosion or infinite families of unresolved configurations \cite{Abhyankar1977,Moh1983,GGHV2022,Borisov2020}.
+
+Progress on $\mathrm{JC}_2$ therefore depends on coupling topological invariants directly to rigid algebro-geometric and analytic structures: pairing boundary trees of minimal compactifications with log-canonical ampleness and Belyi dessins, binding links at infinity (splice diagrams) to Newton--Puiseux charts and valuative trees, uniting fibration Euler-characteristic jumps with Abhyankar--Moh rectifiability, or combining homology transfer on integral-closure surfaces with de Rham residue obstructions \cite{Borisov2020,Zoladek2008,Le2008,Wright1997,RodriguezDiaz2024}. This report synthesizes the algebraic-topological literature on global invertibility and the Jacobian Conjecture, audits recent preprints and documented proof gaps with strict epistemic calibration, and details how to combine topology and geometry in dimension two.
+\end{abstract}
+
+\vspace{0.8cm}
+{\color{borderhairline}\hrule height 0.6pt}
+\vspace{0.8cm}
+
+\tableofcontents
+\newpage
+
+
+% ==============================================================================
+% SECTION 1
+% ==============================================================================
+\section{The Post-2026 Landscape: Dimension-Indexed Status and Why Dimension Two Survives}
+
+Historical research published in June 2026 by Lázaro Orlando Rodríguez Díaz (\emph{Comptes Rendus Mathématique}) established that the planar Jacobian Conjecture was originally stated---with a flawed attempted proof---by Ludwig Kraus in 1884 (and presented as a theorem by Eduard Weyr in 1886), fifty-five years prior to Ott-Heinrich Keller's 1939 formulation for $n$-variable integer polynomial maps, which Keller posed as an open case rather than a conjecture \cite{RodriguezDiaz2026,Keller1939}. Crucially, Kraus's proof failed at the exact obstruction that still dominates two-dimensional research: ruling out branch points of the second kind where preimage roots escape to infinity \cite{RodriguezDiaz2026}.
+
+The modern landscape shifted abruptly in July 2026 when Alpöge's explicit map $F = (a, b, c) : \mathbb{C}^3 \to \mathbb{C}^3$,
+\begin{equation*}
+  a = (1+xy)^3 z + y^2(1+xy)(4+3xy), \qquad
+  b = y + 3x(1+xy)^2 z + 3xy^2(4+3xy), \qquad
+  c = 2x - 3x^2 y - x^3 z,
+\end{equation*}
+was shown to have constant Jacobian determinant $\det JF \equiv -2$ while mapping the three distinct points $(0, 0, -1/4)$, $(1, -3/2, 13/2)$, and $(-1, 3/2, 13/2)$ to $(-1/4, 0, 0)$ \cite{Alpoge2026,SBS2026}. Although Alpöge's initial announcement appeared outside peer review, the counterexample rests on finite exact-arithmetic identities that were independently verified symbolically and formally machine-checked in Isabelle/HOL (Ramos, Hulak, and de Queiroz, July 2026) and Lean (formalizations reported in secondary sources; the attribution to Blore, November 2026, and the cited Palomar Registry entry were not located as of 2026-11-25); rescaling the first coordinate yields $\det = 1$, and padding with identity coordinates $(F(x,y,z), w_4, \dots, w_n)$ refutes $\mathrm{JC}_n$ for every $n \ge 3$ \cite{AFP2026,Palomar2026}. Because stable equivalences among the Jacobian, Hessian, Poisson, Dixmier, and Vanishing conjectures carry explicit dimension shifts, this refutation propagates selectively rather than uniformly \cite{MengYang2026,BelovKanelKontsevich2007}.
+
+% ------------------------------------------------------------------------------
+% FIGURE 1 ()
+% ------------------------------------------------------------------------------
+\begin{figure}[!htbp]
+\centering
+\begin{figframe}
+  {\normalsize\color{inkprimary}After July 2026, Only \textbf{Planar and Low-Rank Cases} Survive Across the Jacobian Conjecture Web\par}
+  \vspace{6pt}
+
+  % Section bar + Legend
+  \noindent{\scriptsize\bfseries\color{inksecondary}\MakeUppercase{Dimension-Indexed Status Matrix (Nov 2026)}}
+  \hfill
+  \tikz[baseline=-0.5ex]{\fill[truebg, draw=trueaccent, rounded corners=1pt] (0,0) rectangle (0.24,0.24);} {\scriptsize Proved True}\hspace{8pt}%
+  \tikz[baseline=-0.5ex]{\fill[openbg, draw=openaccent, rounded corners=1pt] (0,0) rectangle (0.24,0.24);} {\scriptsize Open Frontier}\hspace{8pt}%
+  \tikz[baseline=-0.5ex]{\fill[falsebg, draw=falseaccent, rounded corners=1pt] (0,0) rectangle (0.24,0.24);} {\scriptsize Refuted}
+  \vspace{3pt}
+  {\color{borderhairline}\hrule height 0.6pt}
+  \vspace{6pt}
+
+  % Matrix Grid in TikZ (exact geometry and styling of )
+  \noindent\resizebox{\linewidth}{!}{% FIX-9: scale over-wide figure to the box width
+  \begin{tikzpicture}[x=1cm, y=1cm]
+    % Column geometry: row header x=0..3.60 (w=3.60), 6 cols start at 3.72, pitch 2.22, width 2.12 -> ends at 16.94cm
+    \tikzset{
+      colhdr/.style={
+        rectangle, rounded corners=2pt, fill=bgheader, draw=borderhairline, line width=0.5pt,
+        minimum width=2.12cm, minimum height=0.52cm, anchor=north west,
+        align=center, font=\scriptsize\ttfamily\bfseries, text=inkprimary, inner sep=1pt
+      },
+      rowhdr/.style={
+        rectangle, rounded corners=2pt, fill=bgsubtle, draw=borderhairline, line width=0.5pt,
+        text width=3.38cm, minimum height=1.12cm, anchor=north west,
+        align=left, inner sep=3.5pt
+      },
+      celltrue/.style={
+        rectangle, rounded corners=2pt, fill=truebg, draw=trueborder, line width=0.6pt,
+        text width=1.96cm, minimum height=1.12cm, anchor=north west,
+        align=center, inner sep=2.5pt, text=truetext
+      },
+      cellopen/.style={
+        rectangle, rounded corners=2pt, fill=openbg, draw=openaccent, line width=1.05pt,
+        text width=1.96cm, minimum height=1.12cm, anchor=north west,
+        align=center, inner sep=2.5pt, text=opentext
+      },
+      cellfalse/.style={
+        rectangle, rounded corners=2pt, fill=falsebg, draw=falseborder, line width=0.6pt,
+        text width=1.96cm, minimum height=1.12cm, anchor=north west,
+        align=center, inner sep=2.5pt, text=falsetext
+      }
+    }
+
+    % Corner label
+    \node[anchor=south west, font=\tiny\bfseries, text=inksecondary, inner sep=2pt] at (0.04, -0.50) {Conjecture family};
+
+    % Column headers
+    \foreach \lbl/\i in {$n = 1$/0, $n = 2$/1, $n = 3$/2, $n = 4$/3, $n = 5$/4, $n \ge 6$/5} {
+      \node[colhdr] at ({3.72 + \i*2.22}, 0) {\lbl};
+    }
+
+    % Row 0: JC_n
+    \def\ry{-0.64}
+    \node[rowhdr] at (0, \ry) {{\scriptsize\bfseries Complex Jacobian} {\tiny\ttfamily\color{inksecondary}$\mathrm{JC}_n$}\\[-1pt]{\tiny\color{inksecondary}$\mathbb{C}^n \to \mathbb{C}^n$ ($n$ variables)}};
+    \node[celltrue]  at (3.72,  \ry) {{\tiny\bfseries TRUE}\\[-1pt]{\tiny\color{truesub}Trivial (linear)}};
+    \node[cellopen]  at (5.94,  \ry) {{\tiny\bfseries OPEN}\\[-1pt]{\tiny\color{opensub}Open---sole complex dim\par}}; % FIX-6: \par so the wrapped 2nd line uses \tiny leading (cell overflowed into the Hessian row)
+    \node[cellfalse] at (8.16,  \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}Alpöge 2026}};
+    \node[cellfalse] at (10.38, \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}Via id-padding}};
+    \node[cellfalse] at (12.60, \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}Via id-padding}};
+    \node[cellfalse] at (14.82, \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}Via id-padding}};
+
+    % Row 1: HC_n
+    \def\ry{-1.86}
+    \node[rowhdr] at (0, \ry) {{\scriptsize\bfseries Hessian} {\tiny\ttfamily\color{inksecondary}$\mathrm{HC}_n$}\\[-1pt]{\tiny\color{inksecondary}$\varphi \in \mathbb{C}[x_1,\dots,x_n]$ ($n$ vars)}};
+    \node[celltrue]  at (3.72,  \ry) {{\tiny\bfseries TRUE}\\[-1pt]{\tiny\color{truesub}Trivial}};
+    \node[celltrue]  at (5.94,  \ry) {{\tiny\bfseries TRUE}\\[-1pt]{\tiny\color{truesub}Dillen 1991}};
+    \node[celltrue]  at (8.16,  \ry) {{\tiny\bfseries TRUE}\\[-1pt]{\tiny\color{truesub}de Bondt 2015}};
+    \node[cellopen]  at (10.38, \ry) {{\tiny\bfseries OPEN}\\[-1pt]{\tiny\color{opensub}Open; $\to \mathrm{JC}_2$}};
+    \node[cellfalse] at (12.60, \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}Meng--Yang 2026}};
+    \node[cellfalse] at (14.82, \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}Via $\varphi + \frac{1}{2}t^2$}};
+
+    % Row 2: PC_n
+    \def\ry{-3.08}
+    \node[rowhdr] at (0, \ry) {{\scriptsize\bfseries Poisson} {\tiny\ttfamily\color{inksecondary}$\mathrm{PC}_n$}\\[-1pt]{\tiny\color{inksecondary}Rank $n$ ($2n$ variables)}};
+    \node[cellopen]  at (3.72,  \ry) {{\tiny\bfseries OPEN}\\[-1pt]{\tiny\color{opensub}Open; $= \mathrm{JC}_2$}};
+    \node[cellfalse] at (5.94,  \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}Long 2026}};
+    \node[cellfalse] at (8.16,  \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}False ($n \ge 2$)}};
+    \node[cellfalse] at (10.38, \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}False ($n \ge 2$)}};
+    \node[cellfalse] at (12.60, \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}False ($n \ge 2$)}};
+    \node[cellfalse] at (14.82, \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}False ($n \ge 2$)}};
+
+    % Row 3: DC_n
+    \def\ry{-4.30}
+    \node[rowhdr] at (0, \ry) {{\scriptsize\bfseries Dixmier} {\tiny\ttfamily\color{inksecondary}$\mathrm{DC}_n$}\\[-1pt]{\tiny\color{inksecondary}Weyl algebra $A_n$ ($2n$ gen.)}};
+    \node[cellopen]  at (3.72,  \ry) {{\tiny\bfseries OPEN}\\[-1pt]{\tiny\color{opensub}Open}};
+    \node[cellopen]  at (5.94,  \ry) {{\tiny\bfseries OPEN}\\[-1pt]{\tiny\color{opensub}Open; $\to \mathrm{JC}_2$}};
+    \node[cellfalse] at (8.16,  \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}False via $\mathrm{JC}_3$}};
+    \node[cellfalse] at (10.38, \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}False via $\mathrm{JC}_4$}};
+    \node[cellfalse] at (12.60, \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}False via $\mathrm{JC}_5$}};
+    \node[cellfalse] at (14.82, \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}False via $\mathrm{JC}_n$}};
+
+    % Row 4: RJC_n
+    \def\ry{-5.52}
+    \node[rowhdr] at (0, \ry) {{\scriptsize\bfseries Real Jacobian} {\tiny\ttfamily\color{inksecondary}$\mathrm{RJC}_n$}\\[-1pt]{\tiny\color{inksecondary}$\mathbb{R}^n \to \mathbb{R}^n$ ($n$ variables)}};
+    \node[celltrue]  at (3.72,  \ry) {{\tiny\bfseries TRUE}\\[-1pt]{\tiny\color{truesub}Monotone ($f' \neq 0$)}};
+    \node[cellfalse] at (5.94,  \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}Pinchuk 1994}};
+    \node[cellfalse] at (8.16,  \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}Via id-padding}};
+    \node[cellfalse] at (10.38, \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}Via id-padding}};
+    \node[cellfalse] at (12.60, \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}Via id-padding}};
+    \node[cellfalse] at (14.82, \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}Via id-padding}};
+
+    % Row 5: MYC_n
+    \def\ry{-6.74}
+    \node[rowhdr] at (0, \ry) {{\scriptsize\bfseries Markus--Yamabe} {\tiny\ttfamily\color{inksecondary}$\mathrm{MYC}_n$}\\[-1pt]{\tiny\color{inksecondary}$\mathbb{R}^n$ ODEs ($n$ variables)}};
+    \node[celltrue]  at (3.72,  \ry) {{\tiny\bfseries TRUE}\\[-1pt]{\tiny\color{truesub}Elementary ODE}};
+    \node[celltrue]  at (5.94,  \ry) {{\tiny\bfseries TRUE}\\[-1pt]{\tiny\color{truesub}Gutierrez 1995}};
+    \node[cellfalse] at (8.16,  \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}Cima et al.\ 1997}};
+    \node[cellfalse] at (10.38, \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}Cima et al.\ 1997}};
+    \node[cellfalse] at (12.60, \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}Cima et al.\ 1997}};
+    \node[cellfalse] at (14.82, \ry) {{\tiny\bfseries FALSE}\\[-1pt]{\tiny\color{falsesub}Cima et al.\ 1997}};
+  \end{tikzpicture}}% FIX-9 end
+
+  \vspace{8pt}
+  \noindent{\scriptsize\bfseries\color{inksecondary}\MakeUppercase{Structural Comparison of Landmark Counterexamples}}
+  \vspace{2pt}
+  {\color{borderhairline}\hrule height 0.6pt}
+  \vspace{6pt}
+
+  % Side-by-side Counterexample Scorecards (Alpöge 2026 vs Pinchuk 1994)
+  \noindent\begin{tabularx}{\linewidth}{@{}Y@{\hspace{8pt}}Y@{}}
+    \begin{tcolorbox}[
+      enhanced, colback=surface, colframe=borderhairline,
+      borderline north={2.2pt}{0pt}{falseaccent},
+      boxrule=0.6pt, arc=3pt, left=7pt, right=7pt, top=6pt, bottom=6pt
+    ]
+      {\small\bfseries Alpöge (2026)} \hfill \tcbox[on line, boxsep=1pt, left=4pt, right=4pt, colback=falsebg, colframe=falseborder, arc=2pt, boxrule=0.5pt]{\scriptsize\ttfamily\bfseries\color{falsetext}$\mathbb{C}^3 \to \mathbb{C}^3$}\\[-1pt]
+      {\scriptsize\color{inksecondary}Complex Jacobian Conjecture ($\mathrm{JC}_3$)}
+      \vspace{3pt}{\color{borderhairline}\hrule height 0.5pt}\vspace{3pt}
+      \scriptsize
+      {% FIX-2: brace-hide nested tabularx from the outer tabularx scanner
+      \begin{tabularx}{\linewidth}{@{}L{2.35cm}Y@{}}
+        \color{inksecondary}Component Degrees & \texttt{(7, 6, 4)} \\\arrayrulecolor{borderhairline}\midrule
+        \color{inksecondary}Jacobian Det. & $\det JF = -2$ (constant; scales to $1$) \\\midrule
+        \color{inksecondary}Generic Degree \& Fibers & $3$ (generic) $\cdot$ $1$ (smooth $S_F$) $\cdot$ $0$ (cusp) \\\midrule
+        \color{inksecondary}Explicit Collision & $F(0, 0, -\frac{1}{4}) = F(\pm 1, \mp\frac{3}{2}, \frac{13}{2}) = (-\frac{1}{4}, 0, 0)$ \\\midrule
+        \color{inksecondary}Non-Proper Behavior & Jelonek set $S_F = \{\Delta = 0\}$ (codim $1$; empty fiber over cusp) \\\midrule
+        \color{inksecondary}Verification Status & Formally verified (Isabelle/HOL \& Lean 4) \\
+      \end{tabularx}}%
+    \end{tcolorbox}
+    &
+    \begin{tcolorbox}[
+      enhanced, colback=surface, colframe=borderhairline,
+      borderline north={2.2pt}{0pt}{slateaccent},
+      boxrule=0.6pt, arc=3pt, left=7pt, right=7pt, top=6pt, bottom=6pt
+    ]
+      {\small\bfseries Pinchuk (1994)} \hfill \tcbox[on line, boxsep=1pt, left=4pt, right=4pt, colback=badgebg, colframe=borderhairline, arc=2pt, boxrule=0.5pt]{\scriptsize\ttfamily\bfseries\color{badgetext}$\mathbb{R}^2 \to \mathbb{R}^2$}\\[-1pt]
+      {\scriptsize\color{inksecondary}Strong Real Jacobian Conjecture ($\mathrm{RJC}_2$)}
+      \vspace{3pt}{\color{borderhairline}\hrule height 0.5pt}\vspace{3pt}
+      \scriptsize
+      {% FIX-2: brace-hide nested tabularx from the outer tabularx scanner
+      \begin{tabularx}{\linewidth}{@{}L{2.35cm}Y@{}}
+        \color{inksecondary}Component Degrees & \texttt{(10, 25)} \\\arrayrulecolor{borderhairline}\midrule
+        \color{inksecondary}Jacobian Det. & $\det JF > 0$ on $\mathbb{R}^2$ (deg $30$; vanishes in $\mathbb{C}^2$) \\\midrule
+        \color{inksecondary}Generic Degree \& Fibers & Non-injective on $\mathbb{R}^2$ (non-constant det) \\\midrule
+        \color{inksecondary}Explicit Collision & $F(1, 0) = F(-1, -2) = (0, -1)$ \\\midrule
+        \color{inksecondary}Non-Proper Behavior & Non-proper asymptotic locus $S_F$ (codim $1$) \\\midrule
+        \color{inksecondary}Verification Status & Peer-reviewed (\emph{Math.\ Z.}\ 1994); symbolically verified \\
+      \end{tabularx}}%
+    \end{tcolorbox}
+  \end{tabularx}
+\end{figframe}
+\caption{Dimension-indexed status as of November 2026 for the Complex Jacobian ($\mathrm{JC}_n$), Hessian ($\mathrm{HC}_n$), Poisson ($\mathrm{PC}_n$, rank $n$ in $2n$ variables), Dixmier ($\mathrm{DC}_n$, Weyl algebra $A_n$), Real Jacobian ($\mathrm{RJC}_n$), and Markus--Yamabe ($\mathrm{MYC}_n$) conjectures. Blue indicates proved true; orange indicates open; red indicates refuted. Note that an unrefereed November 2026 preprint proposes $\mathrm{HC}_4 \iff \mathrm{JC}_2$, while $\mathrm{HC}_4 \implies \mathrm{JC}_2$ is established.}
+\label{fig:status-matrix}
+\end{figure}
+
+Two structural features of the 2026 counterexamples directly illuminate why dimension two behaves differently under topological and geometric analysis. First, a conceptual geometric reconstruction surfaced in July 2026 blog discussions on the Secret Blogging Seminar (attributed by Will Sawin to Andy Jiang prompting ChatGPT, with conceptual refinements by Sawin and commenters): start with the finite branched covering of symmetric products
+\begin{equation*}
+  \pi : \mathbb{P}^1 \times \operatorname{Sym}^2(\mathbb{P}^1) \longrightarrow \operatorname{Sym}^3(\mathbb{P}^1), \qquad (p, \{q, r\}) \longmapsto \{p, q, r\},
+\end{equation*}
+whose target is $\mathbb{P}^3$ \cite{SBS2026}. Removing a hyperplane $H \subset \mathbb{P}^3$ tangent to (but not osculating) the small diagonal leaves $Y = \mathbb{P}^3 \setminus H \cong \mathbb{A}^3$; removing both the ramification divisor $R$ and $\pi^{-1}(H)$ from the source leaves an open affine variety $X = (\mathbb{P}^1 \times \operatorname{Sym}^2(\mathbb{P}^1)) \setminus (R \cup \pi^{-1}(H))$ on which $\pi|_X : X \to Y$ is unramified and generically 3-to-1 \cite{SBS2026}. The decisive step is recognizing $X \cong \mathbb{A}^3$, which holds because $X$ decomposes as an iterated $\mathbb{A}^1$-bundle over $\mathbb{A}^1$ \cite{SBS2026}. In dimension two, the analogous attempt to realize a complement of boundary curves inside a rational surface as $\mathbb{A}^2$ confronts much sharper topological and birational rigidity: by Ramanujam's theorem, $\mathbb{C}^2$ is uniquely determined among smooth contractible complex surfaces by simple connectivity at infinity, and by the Abhyankar--Moh theorem every smooth affine line embedded in $\mathbb{C}^2$ is rectifiable \cite{Ramanujam1971,AbhyankarMoh1975}.
+
+Second, computing the exact non-properness (Jelonek) locus $S_F$ of Alpöge's map corrects an error in an early July 2026 blog summary that described the fiber drop as 3-to-1 to 2-to-1 \cite{SBS2026}. Exact elimination of $y$ and $z$ yields the cubic relation in $x$ with leading coefficient $27\Delta(A, B, C)$, where
+\begin{equation*}
+  \Delta(A, B, C) = 27 A^2 C^2 - 18 A B C + B^3 C + 16 A - B^2,
+\end{equation*}
+matching the discriminant factor of $P(Y) = 2Y^3 - 3BY^2 + 18AY + B^3 - 18AB + 27A^2 C = 0$. Direct symbolic fiber solving alongside a July 2026 tangent-envelope preprint (\texttt{arXiv:2608.00222}) shows that fiber cardinalities take only the values 3, 1, and 0: generic points ($\Delta \neq 0$) have 3 preimages; crossing the smooth locus of $S_F = \{\Delta = 0\}$---such as $(0, 0, 0)$ with unique preimage $(0, 0, 0)$, $(1, 4, 0)$ with unique preimage $(0, 4, -63)$, or $(0, 0, 1)$ with unique preimage $(1/2, 0, 0)$---causes \emph{two} sheets to escape simultaneously via double tangency, precluding fiber size 2; and along the singular cuspidal curve $(A, B, C) = (4/(27C^2),\, 4/(3C),\, C)$ ($C \neq 0$) of $S_F$---such as $(4/27, 4/3, 1)$---all three sheets escape to infinity, giving fiber size 0 and proving non-surjectivity \cite{Gao2026}.
+
+Dimension-indexed consequences across neighboring conjectures require equally precise tracking. In a July 2026 preprint (\texttt{arXiv:2607.22198v2}), Guowu Meng and Liang Yang applied a one-variable Schur descent to the doubled Alpöge potential to construct a degree-14 integer polynomial in five variables with constant Hessian determinant 128 and non-injective gradient---an exact rational identity checkable by hand---refuting the Hessian Conjecture $\mathrm{HC}_n$ for every $n \ge 5$; combined with de Bondt's 2015 proof for $n \le 3$, only $\mathrm{HC}_4$ and $\mathrm{JC}_2$ remain open across both families, linked by $\mathrm{HC}_4 \implies \mathrm{JC}_2$ \cite{MengYang2026,deBondt2015}. (An unrefereed preprint posted by Qiyue Tang on November 6, 2026, on hexagonmath.org (entry 2611.00156, a Hexagon identifier, not an arXiv identifier), claims the converse $\mathrm{JC}_2 \implies \mathrm{HC}_4$ over $\mathbb{C}$ and awaits independent review \cite{Tang2026}.) For canonical Poisson algebras $P_n$ in $2n$ variables, rank $n = 1$ preserves $dx \wedge dy$, so $\mathrm{PC}_1$ is equivalent to $\mathrm{JC}_2$, whereas C.\ D.\ Long (\texttt{arXiv:2608.23777}, July 2026; a Lean check on the Palomar Registry is claimed but was not located as of 2026-11-25) refuted the rank-two Poisson Conjecture $\mathrm{PC}_2$ in four variables and constructed a non-automorphic endomorphism of the fourth Weyl algebra ($\mathrm{DC}_4$) \cite{Long2026,Palomar2026}. Because $\mathrm{DC}_n \implies \mathrm{JC}_n$ (Bass--Connell--Wright 1982; a November 2026 Lean verification is claimed in the Palomar Registry entry cited here, which was not located as of 2026-11-25), the Dixmier Conjecture $\mathrm{DC}_n$ fails for all $n \ge 3$ while $\mathrm{DC}_1$ and $\mathrm{DC}_2$ remain open \cite{BCW1982,Palomar2026}. Notably, a November 2026 preprint (\texttt{arXiv:2610.33919v2}) proves that Long's four-dimensional symplectic map does not lift to $\operatorname{Mat}_r(A_2)$ for any $r \ge 1$, refuting Kontsevich's lifting conjecture for exact Lagrangians and explaining why the refutation of $\mathrm{PC}_2$ does not immediately collapse $\mathrm{DC}_2$ \cite{KanelBelov2026}. Further 2026 preprints propagate Alpöge's map into counterexamples for cubic-homogeneous $\mathrm{JC}(12, 3)$, Zhao's Vanishing Conjecture $\mathrm{VC}(34, 4)$, and cubic-linear Drużkowski maps in dimension 90 (Michiel de Bondt, \texttt{arXiv:2610.24889}, October 2026) \cite{deBondt2026}, as well as an explicit characteristic-2 counterexample in dimension 3 to Adjamagbo's Separable Jacobian Conjecture (Irit Huq-Kuruvilla, \texttt{arXiv:2607.20968}, July 2026, elementary to check by hand) \cite{HuqKuruvilla2026}.
+
+% ==============================================================================
+% SECTION 2
+% ==============================================================================
+\section{Topological Foundations of Global Invertibility Across Smooth, Real, and Complex Regimes}
+
+Global invertibility asks when a local homeomorphism or local diffeomorphism $F : M \to N$ extends to a global bijection. By the Inverse Function Theorem, $\det JF(x) \neq 0$ everywhere guarantees local invertibility around every point, yet elementary transcendental maps such as $(x, y) \mapsto (e^x \cos y,\, e^x \sin y)$ show that local diffeomorphisms of $\mathbb{R}^2$ need be neither injective nor surjective \cite{vdE2000}. Algebraic and differential topology pinpoint the exact obstructions separating local invertibility from global diffeomorphism across three progressively more rigid regimes: $C^1$/smooth maps, real polynomial/semi-algebraic maps, and complex polynomial maps.
+
+% ------------------------------------------------------------------------------
+% FIGURE 2 ()
+% ------------------------------------------------------------------------------
+\begin{figure}[!htbp]
+\centering
+\begin{figframe}
+  {\normalsize\color{inkprimary}Properness and Foliation Topology Close the \textbf{Local-to-Global Gap}, While Counterexamples Sever Weaker Bridges\par}
+  \vspace{5pt}
+
+  % Legend matching 
+  \noindent\tikz[baseline=-0.5ex]{
+    \draw[trueaccent, line width=1.4pt, -{Stealth[length=4.5pt]}] (0,0) -- (0.65,0);
+  } {\scriptsize\color{inksecondary}Proved topological bridge}\hspace{12pt}%
+  \tikz[baseline=-0.5ex]{
+    \draw[falseaccent, line width=1.1pt, densely dashed] (0,0) -- (0.65,0);
+    \fill[falseaccent] (0.325,0) circle (0.14);
+    \draw[white, line width=0.9pt, line cap=round] (0.26,-0.065) -- (0.39,0.065) (0.39,-0.065) -- (0.26,0.065);
+  } {\scriptsize\color{inksecondary}Refuted conjecture / counterexample}\hspace{12pt}%
+  \tikz[baseline=-0.5ex]{
+    \draw[openaccent, line width=1.3pt] (0,0) -- (0.65,0);
+    \filldraw[fill=surface, draw=openaccent, line width=1.1pt] (0.325,0.14) -- (0.465,0) -- (0.325,-0.14) -- (0.185,0) -- cycle;
+  } {\scriptsize\color{inksecondary}Open 2D equivalence gate}
+  \vspace{4pt}
+  {\color{borderhairline}\hrule height 0.6pt}
+  \vspace{6pt}
+
+  % Shared TikZ styles for all 3 tiers
+  \tikzset{
+    termstart/.style={
+      rectangle, rounded corners=3pt, fill=surface, draw=borderstrong, line width=0.8pt,
+      text width=2.85cm, minimum height=1.30cm, align=left, inner sep=4.5pt,
+      append after command={
+        \pgfextra{\draw[inksecondary, line width=2pt] (\tikzlastnode.north west) -- (\tikzlastnode.north east);}
+      }
+    },
+    termend/.style={
+      rectangle, rounded corners=3pt, fill=surface, draw=borderstrong, line width=0.8pt,
+      text width=2.95cm, minimum height=1.30cm, align=left, inner sep=4.5pt,
+      append after command={
+        \pgfextra{\draw[trueaccent, line width=2pt] (\tikzlastnode.north west) -- (\tikzlastnode.north east);}
+      }
+    },
+    bridge/.style={
+      rectangle, rounded corners=3pt, fill=surface, draw=trueborder, line width=0.7pt,
+      text width=7.55cm, minimum height=0.58cm, align=left, inner sep=3.5pt,
+      append after command={
+        \pgfextra{\draw[trueaccent, line width=2.4pt] (\tikzlastnode.north west) -- (\tikzlastnode.south west);}
+      }
+    },
+    refuted/.style={
+      rectangle, rounded corners=3pt, fill=falsebg, draw=falseborder, dashed, line width=0.7pt,
+      text width=5.65cm, minimum height=0.72cm, align=left, inner sep=4pt,
+      append after command={
+        \pgfextra{\draw[falseaccent, line width=2.4pt] (\tikzlastnode.north west) -- (\tikzlastnode.south west);}
+      }
+    },
+    opengate/.style={
+      rectangle, rounded corners=3pt, fill=openbg, draw=openborder, line width=0.9pt,
+      text width=5.65cm, minimum height=0.72cm, align=left, inner sep=4pt,
+      append after command={
+        \pgfextra{\draw[openaccent, line width=2.4pt] (\tikzlastnode.north west) -- (\tikzlastnode.south west);}
+      }
+    },
+    bus/.style={trueaccent, line width=1.15pt, line cap=round},
+    busarr/.style={trueaccent, line width=1.15pt, -{Stealth[length=4.5pt]}}
+  }
+
+  % ---------- TIER 1 ----------
+  \begin{tcolorbox}[enhanced, colback=bgsubtle, colframe=borderhairline, boxrule=0.6pt, arc=4pt, left=6pt, right=6pt, top=5pt, bottom=5pt]
+    {\scriptsize\bfseries\color{inkprimary}\MakeUppercase{Tier 1 $\cdot$ Smooth / $C^1$ Maps on $\mathbb{R}^n$}} \hfill {\scriptsize\color{inksecondary}Banach, Finsler \& Foliation Regimes}
+    \vspace{4pt}
+
+    \noindent\resizebox{\linewidth}{!}{% FIX-9: scale over-wide figure to the box width
+    \begin{tikzpicture}[x=1cm, y=1cm]
+      \node[termstart] (s1) at (1.55, 0) {{\tiny\bfseries\color{inksecondary}LOCAL HYPOTHESIS}\\[-1pt]{\scriptsize\bfseries $\det JF \neq 0$}\\[-1pt]{\tiny\color{inksecondary}$C^1$ / Finsler local diffeo.}};
+      \node[bridge] (b1) at (8.15,  1.08) {{\scriptsize\bfseries Proper Map}\hfill{\tiny\color{inksecondary}Hadamard 1906 $\cdot$ Palais 1959}};
+      \node[bridge] (b2) at (8.15,  0.36) {{\scriptsize\bfseries Condition (L)}\hfill{\tiny\color{inksecondary}Plastock 1974}};
+      \node[bridge] (b3) at (8.15, -0.36) {{\scriptsize\bfseries $K_\infty(F) = \emptyset$}\hfill{\tiny\color{inksecondary}Rabier 1997}};
+      \node[bridge] (b4) at (8.15, -1.08) {{\scriptsize\bfseries No hRc in $\mathbb{R}^2$}\hfill{\tiny\color{inksecondary}Gutierrez 1995}};
+      \node[termend] (e1) at (14.80, 0) {{\tiny\bfseries\color{truetext}GLOBAL CONCLUSION}\\[-1pt]{\scriptsize\bfseries Global Diffeomorphism}\\[-1pt]{\tiny\color{inksecondary}$\mathbb{R}^n \to \mathbb{R}^n$}};
+
+      % Left & right orthogonal buses
+      \draw[bus] (s1.east) -- (3.62, 0);
+      \draw[bus] (3.62, 1.08) -- (3.62, -1.08);
+      \foreach \n in {b1, b2, b3, b4} {
+        \draw[busarr] (3.62, 0 |- \n.west) -- (\n.west);
+        \draw[bus] (\n.east) -- (12.62, 0 |- \n.east);
+      }
+      \draw[bus] (12.62, 1.08) -- (12.62, -1.08);
+      \draw[busarr] (12.62, 0) -- (e1.west);
+
+      % Severed bridges row
+      \draw[borderstrong, dashed, line width=0.55pt] (0.05, -1.62) -- (16.40, -1.62);
+      \node[anchor=west, font=\tiny\bfseries, text=falsetext] at (0.05, -2.18) {SEVERED BRIDGES};
+      \node[refuted, anchor=west] (r1) at (4.20, -2.18) {%
+        \tikz[baseline=-0.5ex]{\fill[falseaccent] (0,0) circle (0.14); \draw[white, line width=0.8pt] (-0.06,-0.06)--(0.06,0.06) (0.06,-0.06)--(-0.06,0.06);}\hspace{4pt}%
+        {\scriptsize\bfseries\color{falsetext}Samuelson Conjecture} {\tiny\color{inksecondary}(Gale--Nikaido 1965)}%
+      };
+      \node[refuted, anchor=west] (r2) at (10.45, -2.18) {%
+        \tikz[baseline=-0.5ex]{\fill[falseaccent] (0,0) circle (0.14); \draw[white, line width=0.8pt] (-0.06,-0.06)--(0.06,0.06) (0.06,-0.06)--(-0.06,0.06);}\hspace{4pt}%
+        {\scriptsize\bfseries\color{falsetext}Nollet--Xavier in $\mathbb{R}^3$} {\tiny\color{inksecondary}(Braun--Dias--Venato-Santos 2022)}%
+      };
+    \end{tikzpicture}}% FIX-9 end
+  \end{tcolorbox}
+
+  \vspace{4pt}
+
+  % ---------- TIER 2 ----------
+  \begin{tcolorbox}[enhanced, colback=bgsubtle, colframe=borderhairline, boxrule=0.6pt, arc=4pt, left=6pt, right=6pt, top=5pt, bottom=5pt]
+    {\scriptsize\bfseries\color{inkprimary}\MakeUppercase{Tier 2 $\cdot$ Real Polynomial Maps on $\mathbb{R}^n$}} \hfill {\scriptsize\color{inksecondary}Real Algebraic Geometry \& Semi-Algebraic Topology}
+    \vspace{4pt}
+
+    \noindent\resizebox{\linewidth}{!}{% FIX-9: scale over-wide figure to the box width
+    \begin{tikzpicture}[x=1cm, y=1cm]
+      \node[termstart] (s2) at (1.55, 0) {{\tiny\bfseries\color{inksecondary}LOCAL HYPOTHESIS}\\[-1pt]{\scriptsize\bfseries $\det JF \neq 0$}\\[-1pt]{\tiny\color{inksecondary}Real polynomial map}};
+      \node[bridge] (b1) at (8.15,  1.08) {{\scriptsize\bfseries Alg.\ Graph + Samuelson}\hfill{\tiny\color{inksecondary}Campbell}};
+      \node[bridge] (b2) at (8.15,  0.36) {{\scriptsize\bfseries $\operatorname{Int}(J_m)$ Condition}\hfill{\tiny\color{inksecondary}Cima--Gasull--Mañosas 1996}};
+      \node[bridge] (b3) at (8.15, -0.36) {{\scriptsize\bfseries $\operatorname{codim} S_F \ge 3$}\hfill{\tiny\color{inksecondary}Jelonek 2002}};
+      \node[bridge] (b4) at (8.15, -1.08) {{\scriptsize\bfseries Injective $\implies$ Surjective}\hfill{\tiny\color{inksecondary}B.-Birula--Rosenlicht 1962 $\cdot$ Kurdyka--Rusek 1988}};
+      \node[termend] (e2) at (14.80, 0) {{\tiny\bfseries\color{truetext}GLOBAL CONCLUSION}\\[-1pt]{\scriptsize\bfseries Bijection / Diffeomorphism}\\[-1pt]{\tiny\color{inksecondary}$\mathbb{R}^n \to \mathbb{R}^n$}};
+
+      \draw[bus] (s2.east) -- (3.62, 0);
+      \draw[bus] (3.62, 1.08) -- (3.62, -1.08);
+      \foreach \n in {b1, b2, b3, b4} {
+        \draw[busarr] (3.62, 0 |- \n.west) -- (\n.west);
+        \draw[bus] (\n.east) -- (12.62, 0 |- \n.east);
+      }
+      \draw[bus] (12.62, 1.08) -- (12.62, -1.08);
+      \draw[busarr] (12.62, 0) -- (e2.west);
+
+      \draw[borderstrong, dashed, line width=0.55pt] (0.05, -1.62) -- (16.40, -1.62);
+      \node[anchor=west, font=\tiny\bfseries, text=falsetext] at (0.05, -2.18) {SEVERED BRIDGES};
+      \node[refuted, anchor=west] (r3) at (4.20, -2.18) {%
+        \tikz[baseline=-0.5ex]{\fill[falseaccent] (0,0) circle (0.14); \draw[white, line width=0.8pt] (-0.06,-0.06)--(0.06,0.06) (0.06,-0.06)--(-0.06,0.06);}\hspace{4pt}%
+        {\scriptsize\bfseries\color{falsetext}$\mathrm{RJC}_2$ ($\operatorname{codim} S_F = 1$)} {\tiny\color{inksecondary}(Pinchuk 1994)}%
+      };
+      \node[refuted, anchor=west] (r4) at (10.45, -2.18) {%
+        \tikz[baseline=-0.5ex]{\fill[falseaccent] (0,0) circle (0.14); \draw[white, line width=0.8pt] (-0.06,-0.06)--(0.06,0.06) (0.06,-0.06)--(-0.06,0.06);}\hspace{4pt}%
+        {\scriptsize\bfseries\color{falsetext}$\mathrm{MYC}_3$} {\tiny\color{inksecondary}(Cima et al.\ 1997)}%
+      };
+    \end{tikzpicture}}% FIX-9 end
+  \end{tcolorbox}
+
+  \vspace{4pt}
+
+  % ---------- TIER 3 ----------
+  \begin{tcolorbox}[enhanced, colback=bgsubtle, colframe=borderhairline, boxrule=0.6pt, arc=4pt, left=6pt, right=6pt, top=5pt, bottom=5pt]
+    {\scriptsize\bfseries\color{inkprimary}\MakeUppercase{Tier 3 $\cdot$ Complex Polynomial Maps on $\mathbb{C}^n$}} \hfill {\scriptsize\color{inksecondary}Covering Theory, Intersection Homology \& Fibrations}
+    \vspace{4pt}
+
+    \noindent\resizebox{\linewidth}{!}{% FIX-9: scale over-wide figure to the box width
+    \begin{tikzpicture}[x=1cm, y=1cm]
+      \node[termstart] (s3) at (1.55, 0) {{\tiny\bfseries\color{inksecondary}LOCAL HYPOTHESIS}\\[-1pt]{\scriptsize\bfseries $\det JF \in \mathbb{C}^*$}\\[-1pt]{\tiny\color{inksecondary}Complex polynomial map}};
+      \node[bridge] (b1) at (8.15,  1.08) {{\scriptsize\bfseries $S_F = \emptyset$}\hfill{\tiny\color{inksecondary}Covering space + $\pi_1 = 1$}};
+      \node[bridge] (b2) at (8.15,  0.36) {{\scriptsize\bfseries $IH_2(N_F) = 0$ in $\mathbb{C}^2$}\hfill{\tiny\color{inksecondary}Valette--Valette 2014}};
+      \node[bridge] (b3) at (8.15, -0.36) {{\scriptsize\bfseries $B_\infty(f) = \emptyset$ in $\mathbb{C}^2$}\hfill{\tiny\color{inksecondary}Lê--Weber 1994}};
+      \node[bridge] (b4) at (8.15, -1.08) {{\scriptsize\bfseries Simply Conn.\ Fibers of $\hat{F}_n$}\hfill{\tiny\color{inksecondary}Braun--Dias--Venato-Santos 2020}};
+      \node[termend] (e3) at (14.80, 0) {{\tiny\bfseries\color{truetext}GLOBAL CONCLUSION}\\[-1pt]{\scriptsize\bfseries Polynomial Automorphism}\\[-1pt]{\tiny\color{inksecondary}$\mathbb{C}^n \to \mathbb{C}^n$}};
+
+      \draw[bus] (s3.east) -- (3.62, 0);
+      \draw[bus] (3.62, 1.08) -- (3.62, -1.08);
+      \foreach \n in {b1, b2, b3, b4} {
+        \draw[busarr] (3.62, 0 |- \n.west) -- (\n.west);
+        \draw[bus] (\n.east) -- (12.62, 0 |- \n.east);
+      }
+      \draw[bus] (12.62, 1.08) -- (12.62, -1.08);
+      \draw[busarr] (12.62, 0) -- (e3.west);
+
+      \draw[borderstrong, dashed, line width=0.55pt] (0.05, -1.62) -- (16.40, -1.62);
+      \node[anchor=west, font=\tiny\bfseries, text=inksecondary] at (0.05, -2.18) {REFUTED \& OPEN GATE};
+      \node[refuted, anchor=west] (r5) at (4.20, -2.18) {%
+        \tikz[baseline=-0.5ex]{\fill[falseaccent] (0,0) circle (0.14); \draw[white, line width=0.8pt] (-0.06,-0.06)--(0.06,0.06) (0.06,-0.06)--(-0.06,0.06);}\hspace{4pt}%
+        {\scriptsize\bfseries\color{falsetext}$\mathrm{JC}_n$ for $n \ge 3$} {\tiny\color{inksecondary}(Alpöge 2026)}%
+      };
+      \node[opengate, anchor=west] (o1) at (10.45, -2.18) {%
+        \tikz[baseline=-0.5ex]{\filldraw[fill=surface, draw=openaccent, line width=1pt] (0,0.14)--(0.14,0)--(0,-0.14)--(-0.14,0)--cycle;}\hspace{4pt}%
+        {\scriptsize\bfseries\color{opentext}Open Gate: $\mathrm{JC}_2$} {\tiny\color{inksecondary}(Planar Complex Equivalence, $\mathbb{C}^2$)}%
+      };
+    \end{tikzpicture}}% FIX-9 end
+  \end{tcolorbox}
+\end{figframe}
+\caption{Implication bridges from local invertibility ($\det JF \neq 0$) to global invertibility across three mathematical categories. Solid blue pathways denote proved theorems; red breakpoints mark explicit counterexamples severing stronger hypotheses; orange nodes isolate the open planar complex equivalences.}
+\label{fig:invertibility-architecture}
+\end{figure}
+
+\subsection{Covering-Space Properness and Asymptotic Critical Values}
+
+The foundational theorem of global invertibility is the \textbf{Hadamard--Palais--Gordon theorem} (Hadamard 1906; Palais 1959; Gordon 1972): a $C^1$ map $F : \mathbb{R}^n \to \mathbb{R}^n$ with $\det JF(x) \neq 0$ everywhere is a global diffeomorphism if and only if $F$ is \textbf{proper} (equivalently, $\|F(x)\| \to \infty$ as $\|x\| \to \infty$) \cite{Hadamard1906,Palais1959,Gordon1972}. The proof is pure covering-space topology: a proper local homeomorphism between locally compact Hausdorff spaces is a finite-sheeted covering map, and because $\mathbb{R}^n$ is connected and simply connected ($\pi_1(\mathbb{R}^n) = 1$), any connected covering must be 1-sheeted, hence a homeomorphism and global diffeomorphism \cite{vdE2000}.
+
+Subsequent functional-analytic and differential-topological theorems replaced global properness with path-lifting or asymptotic regularity conditions. Extending Hadamard's integral criterion $\int_0^\infty \inf_{\|x\| \le s} \|(dF(x))^{-1}\|^{-1}\,ds = \infty$ to Banach spaces, Roy Plastock (1974, \emph{Trans.\ Amer.\ Math.\ Soc.}\ 200) proved that a local homeomorphism between Banach spaces is a global homeomorphism if and only if it satisfies the path-lifting \textbf{limiting condition (L)} along line segments, unifying Banach--Mazur properness and Hadamard--Lévy growth bounds \cite{Plastock1974}. Patrick Rabier (1997, \emph{Ann.\ Math.}\ 146) generalized Malgrange regularity to $C^1$ morphisms between Finsler manifolds using a Palais--Smale-type condition quantified by the Rabier function $\nu(dF(x))$, defining the set of \textbf{asymptotically critical values} $K_\infty(F)$ and proving that the bifurcation set satisfies $B(F) \subset F(\operatorname{Sing} F) \cup K_\infty(F)$ \cite{Rabier1997}. Consequently, for a $C^1$ semi-algebraic (or polynomial) map on $\mathbb{R}^n$ or $\mathbb{C}^n$ with $\operatorname{Sing} F = \emptyset$, the vanishing of $K_\infty(F)$ forces $F$ to be an Ehresmann fibration and therefore a global diffeomorphism \cite{Rabier1997,JelonekTibar2013}.
+
+\subsection{Algebraic Rigidity of Injective Maps and Real Polynomial Obstructions}
+
+For algebraic maps, global injectivity automatically forces surjectivity---a topological rigidity that fails for smooth maps such as $x \mapsto e^x$ \cite{vdE2000}. Białynicki-Birula and Rosenlicht (1962, \emph{Proc.\ AMS} 13) proved that every injective polynomial map $\mathbb{C}^n \to \mathbb{C}^n$ is surjective and a polynomial automorphism (connected to Ax--Grothendieck), and that every injective polynomial map $\mathbb{R}^n \to \mathbb{R}^n$ is surjective (though not necessarily polynomially invertible, as $x \mapsto x + x^3$ shows) \cite{BialynickiBirulaRosenlicht1962}. Kurdyka and Rusek (1988) extended real surjectivity to injective continuous maps with algebraic graphs, Cynk and Rusek (1991, \emph{Ann.\ Polon.\ Math.}\ 56) generalized the complex automorphism theorem to affine algebraic varieties, and Adam Parusiński (2002) gave a purely topological proof for real algebraic sets using the constancy of the mod-2 Euler characteristic of generic fibers and fundamental classes in $H_n(\cdot\,;\mathbb{Z}_2)$ \cite{KurdykaRusek1988,CynkRusek1991,Parusinski2002}.
+
+Because realifying a complex Keller map $F : \mathbb{C}^n \to \mathbb{C}^n$ via $\tilde{F} = (\operatorname{Re} F, \operatorname{Im} F) : \mathbb{R}^{2n} \to \mathbb{R}^{2n}$ yields $\det J\tilde{F} = |\det JF|^2 \in \mathbb{R}^\times$, the Real Jacobian Conjecture in dimension $2n$ ($\mathrm{RJC}_{2n}$) would imply $\mathrm{JC}_n$ \cite{vdE2000}. However, Sergey Pinchuk (1994, \emph{Math.\ Z.}\ 217) refuted $\mathrm{RJC}_2$ (and hence $\mathrm{RJC}_n$ for all $n \ge 2$) by constructing explicit non-injective real polynomial maps $(p, q) : \mathbb{R}^2 \to \mathbb{R}^2$ with everywhere strictly positive Jacobian determinant \cite{Pinchuk1994}. Using $t = xy - 1$, $h = t(xt + 1)$, and $f = (xt + 1)^2(t^2 + y)$, the pair $p = f + h$ (degree 10) and $q = -t^2 - 6th(h+1) - u(f, h)$ (degree 25---a form circulated by van den Essen in 1994; the further claim that Campbell (2011) showed 25 to be the minimal $q$-degree for a Pinchuk map, down from degree 40 in another form of Pinchuk's family, could not be confirmed) satisfies
+\begin{equation*}
+  \det J(p, q) = t^2 + \bigl(t + f(13 + 15h)\bigr)^2 + f^2 > 0 \quad \forall (x, y) \in \mathbb{R}^2,
+\end{equation*}
+yet collides at $F(1, 0) = F(-1, -2) = (0, -1)$ \cite{Pinchuk1994,Campbell2011}. Crucially, $\det J(p, q)$ is a non-constant degree-30 polynomial that vanishes along a complex algebraic curve in $\mathbb{C}^2$ (for instance, at $x = 1$ it has degree 12 in $y$ and 12 complex roots), so Pinchuk's map is not a complex Keller map.
+
+Within the real category, two classes of positive results clarify where properness holds and where it breaks. First, in the coefficient topology on polynomial maps of degrees $\le m$ with $\det JF \neq 0$, Cima, Gasull, and Mañosas (1996, \emph{Nonlinear Anal.}\ 26; building on 1994--1995 work with Llibre) proved via Campbell's lemma and Hadamard's theorem that every map in the interior $\operatorname{Int}(J_m)$---characterized by $\det JF^+(x) \neq 0$ for all $x \neq 0$, where $F^+$ is the highest homogeneous part---is proper and a global diffeomorphism \cite{CimaGasullManosas1996,vdE2000}. However, \emph{no} nonlinear polynomial automorphism over $\mathbb{R}$ and \emph{no} cubic-nilpotent map $X + H$ lies in $\operatorname{Int}(J_m)$, because nilpotency forces $\det JH \equiv 0$ \cite{vdE2000}. Bajbar and Stein (2018, \emph{Math.\ Z.}\ 288) extended coercivity and Hadamard-type diffeomorphism criteria using Newton polytopes and circuit numbers \cite{BajbarStein2018}. Similarly, while Samuelson's 1953 univalence conjecture (nonvanishing leading principal minors imply injectivity) was refuted for $C^1$ maps by Gale and Nikaido (1965, \emph{Math.\ Ann.}\ 159), it was proved true for complex polynomial maps by Parthasarathy and van den Essen (1992) and for $C^1$ maps with algebraic graphs by Campbell \cite{GaleNikaido1965,vdE2000}.
+
+Second, foliation topology supplies sharp two-dimensional injectivity criteria that break down in dimension three. Carlos Gutierrez (1995, \emph{Ann.\ Inst.\ H.\ Poincaré Anal.\ Non Linéaire} 12) solved the 2D Markus--Yamabe global asymptotic stability conjecture (proved independently by Fessler around 1993) by analyzing the planar Hamiltonian foliations $\mathcal{F}(f)$ and $\mathcal{F}(g)$ of a $C^1$ local diffeomorphism $F = (f, g) : \mathbb{R}^2 \to \mathbb{R}^2$ \cite{Gutierrez1995}. Using Poincaré--Bendixson theory, Gutierrez proved that $F$ is globally injective whenever $\mathcal{F}(f)$ or $\mathcal{F}(g)$ contains no \textbf{half-Reeb components} (equivalently, all level sets are connected), and showed that excluding real eigenvalues from $[0, \infty)$ outside a compact ball---later weakened by Cobo, Gutierrez, and Llibre to $\operatorname{Spec}(DF) \cap (-\varepsilon, \varepsilon) = \emptyset$---prevents aligned half-Reeb components \cite{Gutierrez1995,CoboGutierrezLlibre2002}. In dimension $n \ge 3$, Markus--Yamabe fails even for polynomials (Cima, van den Essen, Gasull, Hubbers, and Mañosas 1997, \emph{Adv.\ Math.}\ 131) \cite{CimaEtAl1997}. Gutierrez and Maquera (2006) extended half-Reeb components to $\mathbb{R}^3$ (showing absence of hRc is equivalent to all leaves being simply connected planes) to prove Jelonek's Real Jacobian Conjecture ($\operatorname{codim} S_F \ge 2 \implies$ bijection; Jelonek had proved $\operatorname{codim} S_F \ge 3 \implies$ bijection unconditionally, plus the $\mathbb{R}^2$ case) in $\mathbb{R}^3$ under $\operatorname{Spec}(DF) \cap [0, \varepsilon) = \emptyset$ \cite{GutierrezMaquera2006}. Meanwhile, the \textbf{Nollet--Xavier Conjecture (2002)}---asserting that a local diffeomorphism of $\mathbb{R}^n$ is injective if every affine hyperplane has connected or empty preimage, which holds in $\mathbb{R}^2$ and under acyclicity (Cabral Balreira)---was disproved for analytic maps in $\mathbb{R}^3$ (and all $n \ge 3$) by Braun, Dias, and Venato-Santos (2022, \emph{Proc.\ AMS} 150) via $F(x, y, z) = (z^5 + e^x \cos y,\, z^3 + e^x \sin y,\, z)$ with $\det JF = e^{2x}$, though the authors noted their analytic example does not settle the polynomial case \cite{BraunDiasVenatoSantos2022}. A related October 2026 preprint (\texttt{arXiv:2610.33875}) proves that connectedness of $F^{-1}(\mathbb{S}_r)$ for all sufficiently large spheres implies properness in $\mathbb{R}^2$, whereas in $\mathbb{R}^n$ ($n \ge 3$) non-proper, non-injective, non-surjective polynomial maps with constant Jacobian determinant and connected large-sphere preimages exist \cite{SpherePreimage2026}.
+
+% ==============================================================================
+% SECTION 3
+% ==============================================================================
+\section{Algebraic-Topological Research Programs on the Complex Jacobian Conjecture}
+
+Algebraic topology entered the Jacobian problem in Keller's 1939 paper itself: as summarized in H.\ Kneser's contemporary review, Keller proved the \textbf{birational case} (a polynomial map with Jacobian 1 admitting a rational inverse has a polynomial inverse) via the first homology group of the complement of principal hypersurfaces in projective space \cite{Keller1939}. Over subsequent decades, seven distinct algebraic-topological research programs emerged.
+
+\subsection{Covering Spaces, Jelonek's Non-Properness Set, and Fundamental Groups}
+
+Because a complex Keller map $F : \mathbb{C}^n \to \mathbb{C}^n$ is étale (locally biholomorphic everywhere), it fails to be an automorphism if and only if it fails to be proper; otherwise it would be a finite unramified covering of the simply connected space $\mathbb{C}^n$, hence a bijection and polynomial automorphism \cite{Jelonek1993}. Zbigniew Jelonek (1993, \emph{Ann.\ Polon.\ Math.}\ 58; 1999, \emph{Math.\ Ann.}\ 315; 2002, \emph{Math.\ Z.}\ 239; and with Michał Lasoń in 2014, \texttt{arXiv:1411.5011}) characterized the exact topological locus of failure, the \textbf{non-properness (asymptotic) set}
+\begin{equation*}
+  S_F := \bigl\{ y \in \mathbb{C}^n : \exists\, \{x_k\} \subset \mathbb{C}^n \text{ with } \|x_k\| \to \infty \text{ and } F(x_k) \to y \bigr\}.
+\end{equation*}
+For any dominant generically finite polynomial map $F : \mathbb{C}^n \to \mathbb{C}^n$ of algebraic degree $d$, Jelonek proved that $S_F$ is either empty or a closed algebraic hypersurface of pure dimension $n - 1$ that is \textbf{$\mathbb{C}$-uniruled} (covered by polynomial parametric curves of degree at most $d - 1$) \cite{Jelonek1993,Jelonek1999,Jelonek2002,JelonekLason2014}. In complex dimension two, every irreducible component of $S_F$ is a polynomially parametrizable affine curve (one place at infinity), and Nguyen Van Chau (2007) proved that for a Jacobian pair $(P, Q)$ with $S_F \neq \emptyset$, every irreducible component parameterized by $\xi \mapsto (\varphi(\xi), \psi(\xi))$ satisfies $\deg \varphi / \deg \psi = \deg P / \deg Q$ \cite{NguyenVanChau2007}.
+
+Over $U = \mathbb{C}^n \setminus S_F$, the restriction $F|_{F^{-1}(U)} : F^{-1}(U) \to U$ is a finite unramified $d$-sheeted topological covering classified by a transitive monodromy homomorphism $\pi_1(\mathbb{C}^n \setminus S_F) \to S_d$ \cite{NguyenVanChau1999}. Because $F$ is unramified everywhere, $\pi_1(\mathbb{C}^n \setminus S_F)$ must support a non-trivial cover whose total space extends smoothly across $F^{-1}(S_F)$ to $\mathbb{C}^n$. Jelonek (\emph{Colloquium Mathematicum} 170, 2022; cf.\ the withdrawn preprint \texttt{arXiv:2011.03472}) proved that if $S_F$ is smooth, then $F$ is surjective, and for $n = 2$, $S_F$ cannot be a curve without self-intersections \cite{Jelonek2022}. (The arXiv record of \texttt{arXiv:2011.03472} shows the paper withdrawn in full at version 6, September 8, 2021; the claim that only versions 4 and 5 were withdrawn and that versions 1--3 are correct could not be confirmed. The journal version is cited here \cite{Jelonek2022}.) Alpöge's 3D counterexample aligns with Jelonek's smoothness theorem: its Jelonek surface $\{\Delta = 0\}$ is singular along a cuspidal curve, and $F$ fails to be surjective precisely over that singular locus \cite{Gao2026}.
+
+\textbf{Critical Audit of Euler-Characteristic ``Topological Sieves'' in 2D:} An unrefereed October 2026 working derivation attempts to constrain the components $S_j \subset S_F$ of a hypothetical 2D Keller map of generic degree $d$ via a compactly supported Euler characteristic identity written as $\sum_j t_j \chi(S_j) = d - 1$ (where $t_j$ is the number of escaping sheets along $S_j$), asserting that this forces an affine-line component. Carrying out the exact stratification of $\mathbb{C}^2$ into $U_0 = \mathbb{C}^2 \setminus S_F$, smooth strata $S_j^0 = S_j \setminus P$ (where $P$ collects $\operatorname{Sing}(S_F)$, pairwise intersections, and the finite set $B$ where $F|_{F^{-1}(S_j)}$ is non-proper), and points $p \in P$ with fiber cardinality $d_p = d - t_p$, strict additivity of compactly supported Euler characteristic $\chi_c$ gives $1 = \chi_c(U_0) + \sum_j \chi_c(S_j^0) + |P|$ on the target and $1 = d\,\chi_c(U_0) + \sum_j (d - t_j)\chi_c(S_j^0) + \sum_{p \in P} (d - t_p)$ on the source; multiplying the target equation by $d$, subtracting the source equation, and substituting $\chi_c(S_j^0) = \chi_c(S_j) - |P \cap S_j|$ yields:
+\begin{equation*}
+  d - 1 = \sum_{j} t_j \chi_c(S_j) + \sum_{p \in P} \left( t_p - \sum_{j:\, p \in S_j} t_j \right).
+\end{equation*}
+This exact derivation uncovers two obstructions missed by the simplified sieve. First, the point-defect sum $\sum_{p \in P}(t_p - \sum_{j:\, p \in S_j} t_j)$ does \textbf{not} vanish in general: extra sheets escaping at isolated points of $S_j$ contribute positively ($t_p > t_j$), while shared escaping sheets at intersection points $S_i \cap S_j$ contribute negatively ($t_p < t_i + t_j$)---consistent with Nguyen Van Chau's (1999) exact degree-counting formula, which explicitly retains the local jump terms $\sum (\deg_x F^* - \mu_\ell F^*)$ over dicritical divisors \cite{NguyenVanChau1999}. Second, for any irreducible polynomial curve $S_j = \phi(\mathbb{C}) \subset \mathbb{C}^2$, normalization gives $\chi_c(S_j) = 1 - \sum_{p \in S_j}(r_p - 1) \le 1$, where $r_p$ is the number of local branches at $p$. Hence $\chi_c(S_j) = 1$ holds not only for smooth affine lines $\mathbb{A}^1$, but also for arbitrary \textbf{cuspidal} unibranch rational curves; moreover, Nguyen Van Chau (1999, Theorem 1.1) already proved that no Keller map can have $S_F$ homeomorphic to $\mathbb{C}$ (smooth or cuspidal), ruling out a single unibranch line component and forcing self-intersections (nodes) or multiple interacting components \cite{NguyenVanChau1999,Jelonek2022}.
+
+\subsection{Exotic Branched Coverings, Rudolph Diagrams, and Topological Degree Bounds}
+
+A.\ G.\ Vitushkin initiated the topological school in 1971 (and 1975) by constructing a \textbf{3-sheeted topological branched covering} $f : X \to \mathbb{R}^4$ of a real 4-manifold $X$, branched only along a 2-submanifold $M \cong \mathbb{R}^2$ such that $X \setminus M \cong \mathbb{R}^4$ and $f|_M$ is an embedding \cite{Vitushkin1971}. G.\ V.\ Egorov (2002, \emph{Mat.\ Zametki} 71; 2004, \emph{Math.\ Notes} 76) extended Vitushkin's construction to a \textbf{5-sheeted exotic covering} over $\mathbb{C}^2$ with two ramification divisors \cite{Egorov2002,Egorov2004}. S.\ Yu.\ Orevkov (1996, \emph{Mat.\ Zametki} 60) proved that Vitushkin's covering admits a \textbf{complex-analytic realization} as a holomorphic 3-sheeted branched cover $f : X \to B^4 \subset \mathbb{C}^2$ from a Stein 2-manifold $X$ onto the unit 4-ball \cite{Orevkov1996}. Orevkov realized the branch curve via smooth quasipositive \textbf{Rudolph diagrams}, computed $\pi_1(\operatorname{Int} X \setminus M) = 1$ via generalized Zariski--van Kampen/Wirtinger presentations and Reidemeister rewriting, verified $\chi(X \setminus M) = 1$ by Riemann--Hurwitz, and invoked Eliashberg's theorem on strictly pseudoconvex boundaries to show $\operatorname{Int} X \setminus M \cong \mathbb{R}^4$ \cite{Orevkov1996}.
+
+Vitushkin's and Orevkov's constructions show that neither 4-manifold topology nor local Stein complex analysis excludes multi-sheeted unramified maps of $\mathbb{C}^2$: global polynomiality at infinity is essential. Indeed, Nguyen Van Chau (1999, \emph{Acta Math.\ Vietnam.}\ 24) proved that Vitushkin's covering cannot arise from a complex polynomial map (any Keller map whose exceptional value set is homeomorphic to $\mathbb{C}$ is bijective) \cite{NguyenVanChau1999}. Using links at infinity, Eisenbud--Neumann splice diagrams, unimodular weighted trees, and Newton--Puiseux charts, low topological degrees $N = [\mathbb{C}(x, y) : \mathbb{C}(f, g)]$ have been excluded case by case: $N = 2$ is elementary; $N = 3$ was excluded by Orevkov (1986/1987, \emph{Math.\ USSR-Izv.}\ 29, Thm.\ 1.1) \cite{Orevkov1987}; $N = 4$ was excluded by Domrina and Orevkov (1998, \emph{Mat.\ Zametki} 64, Thm.\ 0.2) for one dicritical component and by Domrina (2000, \emph{Izv.\ Math.}\ 64) for two dicritical components \cite{DomrinaOrevkov1998,Domrina2000}; and $N = 5$ was excluded by Żołądek (2008, \emph{Topology} 47, Thm.\ 6.12) \cite{Zoladek2008}. Consequently, any planar counterexample must have topological degree $N \ge 6$.
+
+\subsection{Orevkov's Counterexamples to the ``Jacobian Conjecture at Infinity''}
+
+A natural topological reformulation of $\mathrm{JC}_2$ replaces $\mathbb{C}^2$ with a tubular neighborhood $U$ of the line at infinity $L \subset \mathbb{CP}^2$ (a smooth rational curve with self-intersection $L^2 = +1$, termed a \textbf{flat $(+1)$-pair}): by removal of compact singularities, any meromorphic immersion $f : U \setminus L \to \mathbb{C}^2$ that is holomorphic on $U \setminus L$ extends to a polynomial Keller map on $\mathbb{C}^2$, so $\mathrm{JC}_2$ is equivalent to asserting that every meromorphic immersion of a flat $(+1)$-pair is an embedding \cite{Orevkov1990,Orevkov2001}.
+
+Orevkov proved that relaxing the global flat structure---while preserving all local topological conditions at infinity---produces genuine counterexamples. In 1990 (\emph{Math.\ Notes} 47), Orevkov constructed a non-planar $(+1)$-pair $(U, L)$ admitting a non-injective meromorphic immersion (a 36-fold covering built via $S(36)$) whose Gauss mapping $G_f : -\partial V \to S^3$ has index $\neq 1$, preventing extension to $\mathbb{C}^2$ \cite{Orevkov1990}. In 2001 (\emph{Proc.\ Steklov Inst.\ Math.}\ 235, 173--201), Orevkov strengthened this decisively by constructing an open surface $U \supset L$ ($L^2 = +1$) and a non-injective meromorphic immersion $f : U \setminus L \to \mathbb{C}^2$ whose boundary restriction $f|_{\partial U} : S^3 \to \mathbb{C}^2$ \emph{is} regularly homotopic to an embedding (Gauss index 1), constructed via 19 blow-ups with one dicritical divisor and candidate degrees $\deg P = 600$ and $\deg Q = 90$ \cite{Orevkov2001}. Orevkov showed this map cannot extend to a polynomial counterexample---not by any topological or local invariant at infinity, but exclusively through polynomial coefficient analysis on $Q$ requiring the entire resolution tree's multiplicity and pole data \cite{Orevkov2001}. Domrina (2006, \emph{Proc.\ Steklov Inst.\ Math.}\ 253, 51--56) subsequently established combinatorial ``property 2'' projection constraints on one-dicritical $(+1)$-pair immersions \cite{Domrina2006}. Together, these constructions draw a sharp boundary: \textbf{no argument relying solely on topological or holomorphic-germ invariants in a neighborhood of infinity can prove $\mathrm{JC}_2$}.
+
+\subsection{Vanishing Cycles, Singularities at Infinity, and Fibration Topology}
+
+By Thom's isotopy theorem, any polynomial $f : \mathbb{C}^n \to \mathbb{C}$ is a locally trivial $C^\infty$-fibration over $\mathbb{C} \setminus B(f)$ for a minimal finite bifurcation set $B(f) = \operatorname{CritVal}(f) \cup B_\infty(f)$ \cite{SiersmaTibar1995}. For $n = 2$, Hà and Lê (1984, \emph{Acta Math.\ Vietnam.}\ 9) proved that when $f$ has no affine critical points ($\operatorname{Crit}(f) = \emptyset$), a value $c \in \mathbb{C}$ is atypical at infinity ($c \in B_\infty(f)$) if and only if the Euler characteristic of its fiber jumps strictly above that of the general fiber \cite{HaLe1984}:
+\begin{equation*}
+  1 = \chi(\mathbb{C}^2) = \chi(F_{\mathrm{gen}}) + \sum_{c \in B_\infty(f)} \bigl(\chi(F_c) - \chi(F_{\mathrm{gen}})\bigr),
+  \qquad \lambda_c := \chi(F_c) - \chi(F_{\mathrm{gen}}) > 0 \iff c \in B_\infty(f).
+\end{equation*}
+The canonical non-critical atypical example is $f(x, y) = x(xy + 1)$, which has $\nabla f = (2xy + 1,\, x^2) \neq (0, 0)$ everywhere, generic fiber $F_{\mathrm{gen}} \cong \mathbb{C}^*$ ($\chi = 0$), and atypical fiber $F_0 = \{x = 0\} \sqcup \{xy = -1\} \cong \mathbb{C} \sqcup \mathbb{C}^*$ ($\chi = 1$, giving $\lambda_0 = 1$); the attribution of this example to Kaliman (1993) could not be confirmed, so no source is given for it here. In higher dimensions, Broughton (1988, \emph{Invent.\ Math.}\ 92), Parusiński (1995), and Siersma--Tibăr (1995, \emph{Duke Math.\ J.}\ 80) generalized this via Whitney stratifications at infinity: for polynomials with isolated $W$-singularities at infinity, the general fiber has the homotopy type of a bouquet of $\mu_f + \lambda_f$ spheres of dimension $n - 1$ (affine Milnor numbers plus Milnor--Lê numbers at infinity), and $f$ is a trivial fibration iff $\mu_f = \lambda_f = 0$ \cite{Broughton1988,SiersmaTibar1995}.
+
+Lê Dũng Tráng and Claude Weber (1994, \emph{Kodai Math.\ J.}\ 17, 374--381) coupled fibration topology to the Abhyankar--Moh Embedding Theorem (1975): if $f : \mathbb{C}^2 \to \mathbb{C}$ is a locally trivial fibration ($B_\infty(f) = \emptyset$), then $\chi(F_{\mathrm{gen}}) = 1$, forcing $F_{\mathrm{gen}} \cong \mathbb{C}$ and hence $f \circ \sigma = X$ for a polynomial automorphism $\sigma$; integrating $J(f \circ \sigma, g \circ \sigma) = k$ immediately forces $F = (f, g)$ to be invertible \cite{LeWeber1994,AbhyankarMoh1975}. Consequently, $\mathrm{JC}_2$ is equivalent to proving that \textbf{no polynomial $f : \mathbb{C}^2 \to \mathbb{C}$ with $\operatorname{Crit}(f) = \emptyset$ and $B_\infty(f) \neq \emptyset$ can admit a Jacobian mate} \cite{LeWeber1994}. Shulim Kaliman (1993, \emph{Proc.\ AMS} 117) sharpened this reduction (Weak Jacobian Conjecture): by composing with an automorphism, one may assume without loss of generality that \textbf{every} fiber $f^{-1}(c)$ is irreducible \cite{Kaliman1993}. Artal Bartolo, Cassou-Noguès, and Luengo Velasco (1994, \emph{Math.\ Ann.}\ 299) investigated non-critical polynomials whose fibers are all irreducible (addressing the obstruction Kaliman noted when $f$ is not good at infinity), while Nguyen Van Chau proved no counterexample exists if all irreducible fibers of $P$ share the same genus \cite{ArtalBartolo1994,NguyenVanChau2012}. Extending Lê--Weber and Rabier to $\mathbb{C}^n$, Francisco Braun, Luis Renato Gonçalves Dias, and Jean Venato-Santos (2020, \emph{Proc.\ Edinburgh Math.\ Soc.}\ 63) proved that a nonsingular polynomial map $f = (f_1, \dots, f_n) : \mathbb{C}^n \to \mathbb{C}^n$ is an automorphism whenever the fibers of $\hat{F}_n = (f_1, \dots, f_{n-1}) : \mathbb{C}^n \to \mathbb{C}^{n-1}$ outside $B(\hat{F}_n)$ are simply connected---yielding a direct topological proof of bijectivity for Hubbers' cubic-homogeneous families in $\mathbb{C}^4$ \cite{BraunDiasVenatoSantos2020}.
+
+\subsection{Intersection Homology and $L_\infty$-Cohomology of Valette Varieties}
+
+Standard projective compactifications of $F : \mathbb{C}^2 \to \mathbb{C}^2$ discard Euclidean volume preservation ($\det JF \equiv 1$) \cite{ValetteValette2014}. To retain metric geometry at infinity, Anna Valette and Guillaume Valette (\emph{Ann.\ Inst.\ Fourier} 64(5), 2014, 2147--2163; \texttt{arXiv:1007.2394}) pull back the Euclidean metric $\rho$ on the target $\mathbb{R}^4$ to the Riemannian manifold $M_F = (\mathbb{C}^2 \setminus \operatorname{Sing} F,\, F^*\rho)$ \cite{ValetteValette2014}. Covering $M_F$ by finitely many open semi-algebraic sets $U_1, \dots, U_p$ on which $F$ is a diffeomorphism, and selecting sufficiently small Nash separation functions $\psi_1, \dots, \psi_p$ (via Mostowski's separation theorem and the Łojasiewicz inequality), they define a bi-Lipschitz embedding $h_F = (F, \psi_1, \dots, \psi_p) : M_F \to \mathbb{R}^{4 + p}$ and take its topological closure $N_F := \overline{h_F(M_F)}$ \cite{ValetteValette2014}.
+
+The resulting semi-algebraic pseudomanifold $N_F$ has only even-codimensional strata and singular locus $\operatorname{Sing}(N_F) \subset (S_F \cup K_0(F)) \times \{0\}$ \cite{ValetteValette2014}. Their main result (Theorem 3.2, 2014) proves that for a polynomial map $F : \mathbb{C}^2 \to \mathbb{C}^2$ with nonvanishing Jacobian:
+% FIX-10: display was 15.8pt wider than the text block; same formula, broken across two lines
+\begin{multline*}
+  F \text{ is proper (hence an automorphism)} \iff H_2(N_F; \mathbb{R}) = 0 \\
+  \iff IH_2^{\bar{p}}(N_F; \mathbb{R}) = 0 \quad (\text{for any perversity } \bar{p})
+\end{multline*}
+\cite{ValetteValette2014}. Furthermore, because integration on allowable simplices induces an isomorphism $H_\infty^j(\operatorname{Reg}(N_F)) \cong IH_j^{\bar{t}}(N_F)$ between $L_\infty$-cohomology and top-perversity intersection cohomology (Theorem 1.8 / Corollary 3.4), $\mathrm{JC}_2$ is equivalent to the vanishing of $H_\infty^2(M_F)$ \cite{ValetteValette2014}. Thi Bich Thuy Nguyen, A.\ Valette, and G.\ Valette (2013, \emph{J.\ Singul.}\ 7) extended this characterization to $\mathbb{C}^n \to \mathbb{C}^n$ under the hypothesis that parts at infinity of fibers are complete intersections (with a further adaptation to $\mathbb{C}^n \to \mathbb{C}^{n-1}$ by Nguyen and Ruas 2018, \emph{Asian J.\ Math.}\ 22) \cite{NguyenValetteValette2013,NguyenRuas2018}. Crucially, however, Thuy Nguyen (2023, \emph{Matemática Contemporânea}) proved that the \textbf{real analogue fails} for Pinchuk maps, and no effective algorithm or complexity bound currently exists for computing $IH_2(N_F)$ or $H_\infty^2(M_F)$ for general Keller maps \cite{ThuyNguyen2023}.
+
+\subsection{Affine Surface Topology, Homology Planes, and $\mathbb{A}^1$-Homotopy Theory}
+
+Affine algebraic geometry reveals how finely the topology of $\mathbb{C}^2$ separates it from close topological look-alikes. C.\ P.\ Ramanujam (1971, \emph{Ann.\ of Math.}\ 94) proved that $\mathbb{C}^2$ is the unique smooth contractible complex algebraic surface that is simply connected at infinity ($\pi_1^\infty = 1$), and constructed a smooth contractible affine surface not isomorphic to $\mathbb{C}^2$ \cite{Ramanujam1971}; R.\ V.\ Gurjar (1980, \emph{Invent.\ Math.}\ 59; \emph{Comment.\ Math.\ Helv.}\ 55) further constrained the fundamental group and homology of affine varieties dominated by $\mathbb{C}^2$ \cite{Gurjar1980}. Testing whether rational acyclicity alone suffices for global properness, Masayoshi Miyanishi asked whether every étale endomorphism of a $\mathbb{Q}$-acyclic smooth affine surface must be proper, and Adrien Dubouloz and Karol Palka (2018, \emph{Adv.\ Math.}\ 339) proved this is \textbf{false}: non-proper étale self-maps exist on $\mathbb{Q}$-acyclic affine pseudo-planes of negative Kodaira dimension \cite{DuboulozPalka2018}.
+
+On the positive side, Gurjar and Miyanishi (2008, \emph{J.\ Math.\ Kyoto Univ.}\ 48, 757--764) applied finite-map transfer homomorphisms (Lemma 4: any finite analytic map $V \to W$ of normal varieties induces surjections $H_i(V, \mathbb{R}) \to H_i(W, \mathbb{R})$) to prove that for an étale morphism $\varphi : X_u \to X_\ell$ of normal affine surfaces with normalization $\tilde{X}_\ell$, the boundary $\tilde{X}_\ell \setminus X_u$ is a disjoint union of curves isomorphic to $\mathbb{A}^1$, and any singularities of $\tilde{X}_\ell$ outside $X_u$ are cyclic quotient singularities, at most one per boundary component \cite{GurjarMiyanishi2008}. In Morel--Voevodsky $\mathbb{A}^1$-homotopy theory, replacing the topological interval with $\mathbb{A}^1$ mirrors the dimension-2 versus dimension-3 divide: exotic contractible surfaces such as Ramanujam and tom Dieck--Petrie surfaces are not even $\mathbb{A}^1$-connected (preserving the motivic rigidity of $\mathbb{A}^2$), whereas in dimension $n \ge 3$, deformed Koras--Russell 3-folds are $\mathbb{A}^1$-contractible smooth affine varieties not isomorphic to $\mathbb{A}^3$ (Asok--Østvær; Dubouloz--Pauli--Østvær) \cite{AsokOstvaer2019,DuboulozPauliOstvaer2019}.
+
+\subsection{Zariski-Topological Base-Locus Reformulations}
+
+In the Zariski topology, Cleto B.\ Miranda-Neto (2019, \emph{Proc.\ Edinburgh Math.\ Soc.}\ 62) studied the base ideal $I_F$ of a Keller map and proved that Conjecture C ($I_F \subseteq \langle X_1, \dots, X_n \rangle \implies I_F = \langle X_1, \dots, X_n \rangle$) is equivalent to $\mathrm{JC}_n$ \cite{MirandaNeto2019}. Building on this in an unrefereed November 22, 2026 preprint (\texttt{arXiv:2611.29705v1}), Bartomeu Enrich and Francesc Planas formulated \textbf{Conjecture D}---that for any Keller map $\varphi_F : \mathbb{k}^n \to \mathbb{k}^n$ in characteristic zero, its base locus $V_F$ is irreducible in the Zariski topology---proving equivalence with $\mathrm{JC}_n$ for each fixed $n$ and exhibiting a counterexample for $n = 3$ via Alpöge's map \cite{EnrichPlanas2026}.
+
+% ==============================================================================
+% SECTION 4
+% ==============================================================================
+\section{Combining Topology and Geometry to Approach the Planar Jacobian Conjecture}
+
+Because purely topological arguments are defeated by Vitushkin/Egorov/Orevkov/Dubouloz--Palka constructions and purely algebraic/combinatorial attacks stall at infinite candidate families, the sharpest leverage on $\mathrm{JC}_2$ comes from \textbf{coupling topological constraints directly to algebro-geometric rigidity}. The shared geometric arena is the resolution of indeterminacy of a hypothetical non-proper Keller map $F : \mathbb{A}^2 \to \mathbb{A}^2$ viewed as a rational map $X = \mathbb{P}^2 \dashrightarrow Y = \mathbb{P}^2$ \cite{Borisov2020}. Blowing up indeterminacy points on the line at infinity $L_\infty$ produces a smooth projective surface $Z$ (with projection $\pi : Z \to X$ and regular lift $\phi : Z \to Y$) whose complement $D = Z \setminus \mathbb{A}^2$ is a connected tree of smooth rational curves \cite{Borisov2020,Le2008}. Dicritical boundary curves in $D$ project onto irreducible components of Jelonek's non-properness curve $S_F$ inside the target affine plane $\mathbb{A}^2$---the exact locus where preimage sheets escape to infinity---while Stein factorization $\phi = \rho \circ \tau$ splits the lift into a birational contraction $\tau : Z \to W$ collapsing non-dicritical boundary chains onto cyclic quotient (rational) singularities of a normal intermediate surface $W$, followed by a finite branched cover $\rho : W \to Y$ \cite{Borisov2015,Borisov2020}. Five hybrid frameworks systematically exploit this topology--geometry interface.
+
+% ------------------------------------------------------------------------------
+% FIGURE 3 (Vector TikZ reconstruction of )
+% ------------------------------------------------------------------------------
+\begin{figure}[!htbp]
+\centering
+\begin{figframe}
+  {\normalsize\color{inkprimary}Resolution at Infinity Couples \textbf{Boundary Tree Topology} to Dicritical Geometry and Stein Factorization\par}
+  \vspace{6pt}
+
+  \noindent\resizebox{\linewidth}{!}{% FIX-9: scale over-wide figure to the box width
+  \begin{tikzpicture}[x=1cm, y=1cm]
+    % Panel Z: Top-left (0..5.8, 3.3..6.5)
+    \filldraw[fill=bgsubtle, draw=trueborder, rounded corners=4pt, line width=0.9pt] (0, 3.35) rectangle (5.85, 6.55);
+    \node[anchor=north west, font=\scriptsize\bfseries, text=truetext] at (0.18, 6.42) {Smooth Resolution $Z = \mathbb{A}^2 \cup D$};
+    \node[anchor=north west, font=\tiny, text=inksecondary] at (0.18, 6.08) {Connected tree $D = Z \setminus \mathbb{A}^2$ of smooth $\mathbb{P}^1$'s};
+
+    % Mini boundary tree inside Z
+    \coordinate (tL)  at (1.25, 5.10);
+    \coordinate (t2a) at (2.35, 5.35);
+    \coordinate (t2b) at (3.45, 5.45);
+    \coordinate (tD1) at (4.60, 5.45);
+    \coordinate (t4a) at (2.45, 4.40);
+    \coordinate (tD2) at (3.80, 4.25);
+    \draw[inksecondary, thick] (tL)--(t2a)--(t2b)--(tD1) (tL)--(t4a)--(tD2);
+    \filldraw[fill=trueaccent, draw=surface, line width=0.7pt] (tL) circle (0.14);
+    \filldraw[fill=borderstrong, draw=inksecondary, line width=0.6pt] (t2a) circle (0.12) (t2b) circle (0.12) (t4a) circle (0.12);
+    \filldraw[fill=openaccent, draw=opentext, line width=0.7pt] (tD1) circle (0.15) (tD2) circle (0.15);
+    \node[below, font=\tiny, text=truetext] at (1.25, 4.92) {Type 1};
+    \node[below, font=\tiny, text=inksecondary] at (2.90, 5.30) {Type 2 chain}; % FIX-8a: was [above] at (2.90,5.52), collided with the panel subtitle
+    \node[below, font=\tiny, text=inksecondary] at (2.45, 4.24) {Type 4};
+    \node[right, font=\tiny\bfseries, text=opentext] at (4.76, 5.45) {Type 3};
+    \node[right, font=\tiny\bfseries, text=opentext] at (3.96, 4.25) {Dicritical};
+    \node[anchor=south west, font=\tiny, text=inksecondary] at (0.18, 3.45) {Affine interior $\mathbb{A}^2 \subset Z$ (unramified)};
+
+    % Panel W: Top-right (10.15..16.85, 3.35..6.55)
+    \filldraw[fill=bgsubtle, draw=borderstrong, rounded corners=4pt, line width=0.9pt] (10.15, 3.35) rectangle (16.85, 6.55);
+    \node[anchor=north west, font=\scriptsize\bfseries, text=inkprimary] at (10.33, 6.42) {Normal Stein Surface $W$};
+    \node[anchor=north west, font=\tiny, text=inksecondary] at (10.33, 6.08) {Types 2 \& 4 contracted to cyclic quotient singularities};
+
+    % Schematic curves on W
+    \draw[trueaccent, line width=1.4pt] (10.65, 5.25) .. controls (12.0, 5.45) and (13.6, 5.45) .. (15.10, 5.25);
+    \draw[openaccent, line width=1.4pt] (12.15, 5.38) .. controls (12.35, 4.65) and (12.85, 4.35) .. (13.65, 4.15);
+    \draw[openaccent, line width=1.4pt] (13.85, 5.35) .. controls (14.20, 4.75) and (14.70, 4.45) .. (15.55, 4.25);
+    \filldraw[fill=falseaccent, draw=surface, line width=0.6pt] (12.15, 5.38) circle (0.11) (13.85, 5.35) circle (0.11);
+    \node[right, font=\tiny\bfseries, text=truetext] at (15.14, 5.25) {Type 1};
+    \node[right, font=\tiny\bfseries, text=opentext] at (15.58, 4.25) {Ample $\bar{R}$};
+    \node[anchor=south west, font=\tiny, text=inkprimary] at (10.33, 3.48) {$\bar{K}_W = \rho^*(\bar{K}_Y) + \bar{R}, \quad \bar{R} = \sum_{\text{Type }3} e_i E_i$};
+
+    % Panel X: Bottom-left (0..5.85, 0..2.15)
+    \filldraw[fill=surface, draw=borderhairline, rounded corners=4pt, line width=0.9pt] (0, 0) rectangle (5.85, 2.15);
+    \node[anchor=north west, font=\scriptsize\bfseries, text=inkprimary] at (0.18, 2.02) {Source $X = \mathbb{P}^2 = \mathbb{A}^2 \cup L_\infty$};
+    \draw[trueaccent, line width=1.3pt] (0.50, 1.05) -- (5.35, 1.05);
+    \filldraw[fill=falseaccent, draw=surface, line width=0.6pt] (1.90, 1.05) circle (0.11) (3.95, 1.05) circle (0.11);
+    \node[above, font=\tiny, text=truetext] at (0.85, 1.08) {$L_\infty$};
+    \node[below, font=\tiny, text=falsetext] at (2.92, 0.96) {Indeterminacy centers ($\le 2$ pts)};
+    \node[anchor=south west, font=\tiny, text=inksecondary] at (0.18, 0.12) {Domain $\mathbb{A}^2 \subset \mathbb{P}^2$, $\det JF \in \mathbb{C}^*$};
+
+    % Panel Y: Bottom-right (10.15..16.85, 0..2.15)
+    \filldraw[fill=surface, draw=borderhairline, rounded corners=4pt, line width=0.9pt] (10.15, 0) rectangle (16.85, 2.15);
+    \node[anchor=north west, font=\scriptsize\bfseries, text=inkprimary] at (10.33, 2.02) {Target $Y = \mathbb{P}^2 = \mathbb{A}^2 \cup L_\infty$};
+    \draw[trueaccent, line width=1.3pt] (10.55, 1.38) -- (16.45, 1.38);
+    \node[below, font=\tiny, text=truetext] at (10.75, 1.36) {$L_\infty$}; % FIX-8b: was [above] at (11.00,1.39), collided with the panel title
+    \draw[falseaccent, line width=1.35pt] (11.30, 0.68) .. controls (12.40, 1.16) and (13.30, 0.62) .. (14.40, 1.10) .. controls (15.00, 1.24) and (15.60, 0.83) .. (16.25, 0.71); % FIX-8c: same curve, y compressed (y -> 0.62+0.6(y-0.25)) so it no longer runs through the Jelonek label
+    \node[anchor=south west, font=\tiny\bfseries, text=falsetext] at (10.33, 0.12) {Jelonek curve $S_F = \bigcup \phi(E_{\text{Type }3}) \cap \mathbb{A}^2$ (escaping sheets)};
+
+    % Morphism Arrows
+    % pi: Z -> X
+    \draw[inkprimary, line width=1.15pt, -{Stealth[length=5pt]}] (2.92, 3.35) -- node[left, font=\scriptsize\bfseries]{$\pi$} node[right, font=\tiny, text=inksecondary, align=left]{sequence of\\blow-ups at $\infty$} (2.92, 2.15);
+    % tau: Z -> W
+    \draw[inkprimary, line width=1.15pt, -{Stealth[length=5pt]}] (5.85, 4.95) -- node[above, font=\scriptsize\bfseries]{$\tau$} node[below, font=\tiny, text=inksecondary, align=center]{birational contraction\\(Types 2 \& 4)} (10.15, 4.95);
+    % rho: W -> Y
+    \draw[trueaccent, line width=1.2pt, -{Stealth[length=5pt]}] (13.50, 3.35) -- node[left, font=\scriptsize\bfseries, text=truetext]{$\rho$} node[right, font=\tiny, text=inksecondary, align=left]{finite branched\\cover ($\deg = N$)} (13.50, 2.15);
+    % F: X ---> Y
+    \draw[falseaccent, dashed, line width=1.15pt, -{Stealth[length=5pt]}] (5.85, 1.05) -- node[above, font=\scriptsize\bfseries, text=falsetext]{$F : \mathbb{P}^2 \dashrightarrow \mathbb{P}^2$} node[below, font=\tiny, text=inksecondary]{hypothetical non-proper Keller map} (10.15, 1.05);
+    % phi = rho o tau diagonal
+    \draw[openaccent, line width=1.05pt, -{Stealth[length=5pt]}] (5.85, 3.55) -- node[sloped, above, font=\scriptsize\bfseries, text=opentext]{$\phi = \rho \circ \tau$} (10.15, 1.95);
+
+    % Legend strip
+    \node[anchor=west, font=\tiny, text=inksecondary] at (0.0, -0.52) {%
+      \tikz[baseline=-0.5ex]{\fill[trueaccent] (0,0) circle (0.09);} Type 1 (maps to $L_\infty$)\hspace{10pt}%
+      \tikz[baseline=-0.5ex]{\fill[borderstrong, draw=inksecondary] (0,0) circle (0.09);} Types 2 \& 4 (contracted by $\tau$)\hspace{10pt}%
+      \tikz[baseline=-0.5ex]{\fill[openaccent] (0,0) circle (0.09);} Type 3 dicritical (maps onto $S_F$)\hspace{10pt}%
+      \tikz[baseline=-0.5ex]{\fill[falseaccent] (0,0) circle (0.09);} Indeterminacy / cyclic quotient singularity%
+    };
+  \end{tikzpicture}}% FIX-9 end
+\end{figframe}
+\caption{Geometric and topological anatomy of a hypothetical non-proper planar Keller map. Blowing up indeterminacy points on the line at infinity produces a smooth compact surface bounded by a connected tree of rational curves. Dicritical curves project onto the non-properness curve inside the target plane where preimage sheets escape to infinity, while Stein factorization contracts the remaining boundary chains onto cyclic quotient singularities of a normal intermediate surface.}
+\label{fig:resolution-infinity}
+\end{figure}
+
+\subsection{Architecture 1: Minimal Compactifications, Log-MMP, and Belyi Dessins}
+
+In Alexander Borisov's birational program (\texttt{arXiv:0912.4803}; \emph{J.\ Algebr.\ Comb.}\ 39, 2014; \emph{Beitr.\ Algebra Geom.}\ 56, 2015; \emph{Electron.\ J.\ Combin.}\ 27, 2020), every irreducible boundary component $E \subset D$ on the resolution $Z$ falls into one of four types: \textbf{Type 1} ($\phi(E)$ is a curve at infinity, $\phi(E) \cap \mathbb{A}^2 = \emptyset$), \textbf{Type 2} ($\phi(E)$ is a point at infinity), \textbf{Type 3 / dicritical} ($\phi(E)$ is a curve meeting $\mathbb{A}^2$, tracing a component of $S_F$), and \textbf{Type 4} ($\phi(E)$ is a point inside $\mathbb{A}^2$) \cite{Borisov2009,Borisov2014,Borisov2015,Borisov2020}.
+
+Passing to the Stein factorization $W$ (which contracts Types 2 and 4) injects sharp arithmetic rigidity into the topological boundary tree via Mumford's intersection theory and the log-ramification formula. Defining the augmented canonical class $\bar{K}_W = K_W + \sum E_i$ (summed over Types 1 and 3), the unramified condition on $\mathbb{A}^2$ forces
+\begin{equation*}
+  \bar{K}_W = \rho^*(\bar{K}_Y) + \bar{R}, \qquad \bar{R} = \sum_{\text{Type } 3} e_i E_i,
+\end{equation*}
+where $e_i$ is the ramification index along the dicritical curve $E_i$ \cite{Borisov2020}. Each boundary curve carries two $\operatorname{Aut}(\mathbb{A}^2)$-invariants: its \textbf{$\bar{K}$-label} (starting at $-2$ for $L_\infty$, adding $+1$ on a free blow-up and summing parents on an intersection blow-up, obeying $\bar{K}(E_i) = e_i \bar{K}(F_i)$ on Type 1 curves and uniquely fixing self-intersection $-E^2 = \frac{1}{a}(\sum a_i - k + 2)$ whenever $a = \bar{K}(E) \neq 0$) and its \textbf{determinant label} \cite{Borisov2014,Borisov2020}. Borisov established three main structural constraints: fixing both integer invariants leaves only \textbf{finitely many families} of divisorial valuations at infinity up to $\operatorname{Aut}(\mathbb{A}^2)$ (2014); in the Stein factorization of any 2D Keller map, all curves at infinity pass through a single point and the dicritical log-ramification divisor $\bar{R}$ is \textbf{ample} (2015); and encoding the Picard-group constraints yields combinatorial \textbf{frameworks} whose branched covers over forked target boundary curves correspond to \textbf{Belyi maps (dessins d'enfants)} (2020) \cite{Borisov2014,Borisov2015,Borisov2020}.
+
+Notably, Borisov's ``Three-dessin framework''---built from three rational Belyi maps, the third being the degree-5 map $t(x) = \frac{1}{108} x^3 (x - 5)^2$ (with ramification $(5)$ over $\infty$, $(3, 2)$ over $0$, and $(2, 1, 1, 1)$ over $1$ via the critical point $x = 3$)---produces a hypothetical Keller map of degree pair \textbf{$(108, 72)$}, numerically the transpose of the single degree pair $(72, 108)$ left open below 125 by the independent algebraic Newton-polygon program of Guccione, Guccione, Horruitiner, and Valqui \cite{Borisov2020,GGHV2022}. The coincidence is not a convergence of the two programs: Borisov's framework sits at GGHV corner $(9, 27)$, which GGHV discard separately, not at the $(8, 28)$ split of GGHV Proposition 4.3. Borisov's frameworks also stall because Picard-group obstructions are inequality-type and permit infinitely many combinatorial solutions (starting at topological degree $N \ge 16$) \cite{Borisov2020}.
+
+\subsection{Architecture 2: Links at Infinity, Splice Diagrams, and Newton--Puiseux Charts}
+
+A plane curve $C = \{f = 0\} \subset \mathbb{C}^2$ intersects a sufficiently large 3-sphere $S_R^3$ in an iterated cabled torus link---its \textbf{link at infinity}---which is an isotopy invariant under $\operatorname{Aut}(\mathbb{C}^2)$ \cite{Neumann1989}. Eisenbud and Neumann (1985) and Walter Neumann (1989, \emph{Invent.\ Math.}\ 98) encoded these links in unique minimal \textbf{splice diagrams} with strictly negative edge determinants, directly reading off the embedded topology of generic fibers and Puiseux expansions at infinity \cite{EisenbudNeumann1985,Neumann1989}. Orevkov (1987) and Domrina--Orevkov (1998, 2000) translated compactified Keller maps into morphisms of unimodular weighted trees / splice diagrams, applying canonical-divisor determinant inequalities to eliminate all topological degrees $N \le 4$ \cite{Orevkov1987,DomrinaOrevkov1998,Domrina2000}.
+
+Henryk Żołądek (2008, \emph{Topology} 47, 431--469) explicitly unified this topological formalism with Abhyankar's algebraic Newton-polygon gradation theory via \textbf{Newton--Puiseux charts}---multi-valued local coordinates centered near resolution divisors at infinity in both source and target spaces \cite{Zoladek2008}. In these charts, Newton-polygon edges correspond directly to boundary divisors, the Jacobian equation takes a simplified form, and the non-properness curve decomposes explicitly as $S(P) = \bigcup_k \hat{P} \circ \pi(D_{i_k} \setminus \infty)$ \cite{Zoladek2008}.
+
+\textbf{Epistemic Calibration and Literature Audit:} While Żołądek's Theorem 6.12 ($N \le 5$) is cited across the literature (including Borisov 2020) as establishing the current topological-degree bound $N \ge 6$ \cite{Zoladek2008,Borisov2020}, his algebraic claims on $B = \gcd(\deg f, \deg g)$ contain a \textbf{documented mathematical gap}. As established by Christian Valqui, Jorge A.\ Guccione, and Juan J.\ Guccione (2017, \emph{J.\ Algebra} 471, 13--74, p.\ 15), Żołądek's proof of Theorem 4.12 ($B \neq 2p$) and his claimed bounds $B > 16$ and $B > 33$ rely on Lemma 4.10, which asserts without proof an inclusion $I_2 \subset \frac{1}{m}\Gamma(f_2)$ that cannot be proven true \cite{VGG2017}. Along the GCD yardstick, successive rigorous milestones exclude $B = 1$ (Magnus 1955), $B \le 2$ (Nakai--Baba 1977), $B \le 8$ and all primes (Appelgate--Onishi 1985; repaired and extended by Nagata 1988), and $B \le 15$ (Heitmann 1990), with Valqui, Guccione, and Guccione (2017) supplying a rigorous elementary proof of both $B \ge 16$ and $B \neq 2p$ for primes $p$ \cite{AppelgateOnishi1985,Nagata1988,Heitmann1990,VGG2017}. Along the maximum algebraic degree yardstick, Stuart Wang's degree-2 bound (1980) and T.-T.\ Moh's classic 1983 bound excluding degrees up to 100 (extended immediately to 101 since 101 is prime) were raised in peer-reviewed print to exclude degrees up to 104 by Thuy Nguyen (2025, \emph{Quaestiones Mathematicae} 48(2), 1--15) using non-proper variables and Newton polygons \cite{Wang1980,Moh1983,ThuyNguyen2025}. In an earlier preprint, Guccione, Guccione, Horruitiner, and Valqui (\texttt{arXiv:2204.14178}, 2022) raised the bound to exclude degrees up to 108 and discarded all cases below 125 \emph{except} $(72, 108)$ \cite{GGHV2022}. Unrefereed 2026 formal-verification work (B.\ D.\ McCrary with AI research agents, Lean 4 and Singular) eliminated the $(8, 28)$ split of GGHV Proposition 4.3 in Lean, while explicitly noting that unconditional exclusion of $(72, 108)$ still rests on GGHV exhaustiveness and the unformalized reduction chain \cite{McCrary2026}.
+
+% ------------------------------------------------------------------------------
+% FIGURE 4 ()
+% ------------------------------------------------------------------------------
+\begin{figure}[!htbp]
+\centering
+\begin{figframe}
+  {\normalsize\color{inkprimary}Proven Planar Lower Bounds: a Counterexample Needs \textbf{Algebraic Degree $\ge 105$, Topological Degree $\ge 6$, and GCD $\ge 16$}\par}
+  \vspace{5pt}
+
+  % Legend matching 
+  \noindent\tikz[baseline=-0.4ex]{\fill[trueaccent, rounded corners=1pt] (0,0) rectangle (0.34,0.22);} {\scriptsize\color{inksecondary}Peer-Reviewed Proved}\hspace{12pt}%
+  \tikz[baseline=-0.4ex]{\fill[openaccent, rounded corners=1pt] (0,0) rectangle (0.34,0.22);} {\scriptsize\color{inksecondary}Preprint / Conditional / Framework}\hspace{12pt}%
+  \tikz[baseline=-0.4ex]{
+    \fill[hatchbg, rounded corners=1pt] (0,0) rectangle (0.34,0.22);
+    \fill[pattern=north east lines, pattern color=hatchstripe] (0,0) rectangle (0.34,0.22);
+    \draw[hatchborder, densely dashed, line width=0.6pt, rounded corners=1pt] (0,0) rectangle (0.34,0.22);
+  } {\scriptsize\color{inksecondary}Documented Gap --- Not Established}
+  \vspace{4pt}
+  {\color{borderhairline}\hrule height 0.6pt}
+  \vspace{6pt}
+
+  % ==================== PANEL A ====================
+  \noindent\tcbox[on line, boxsep=1pt, left=4pt, right=4pt, colback=tagbg, colframe=tagbg, arc=2pt, boxrule=0pt]{\tiny\bfseries\color{tagtext}PANEL A}\hspace{5pt}%
+  {\footnotesize\bfseries Maximum Algebraic Degree Excluded}\hspace{5pt}{\scriptsize\color{inksecondary}$\max(\deg P, \deg Q)$}
+  \vspace{3pt}
+
+  \noindent\begin{tikzpicture}[x=1cm, y=1cm]
+    % Plot area: x0=4.65, width=8.00 (maxX=130 -> 0.0615385 cm/unit)
+    \def\xzero{4.65}
+    \def\unit{0.0615385}
+    % Gridlines & ticks: 0, 25, 50, 75, 100, 125
+    \foreach \t in {0, 25, 50, 75, 100, 125} {
+      \pgfmathsetmacro{\tx}{\xzero + \t*\unit}
+      \ifnum\t=0
+        \draw[axisbase, line width=0.9pt] (\tx, 0) -- (\tx, 3.15);
+      \else
+        \draw[gridline, line width=0.6pt] (\tx, 0) -- (\tx, 3.15);
+      \fi
+      \node[below, font=\tiny, text=inksecondary] at (\tx, -0.05) {\t};
+    }
+    \draw[axisbase, line width=0.9pt] (\xzero, 0) -- ({\xzero + 8.00}, 0);
+
+    % Bars (top to bottom)
+    % 1. Wang (1980): 2
+    \node[anchor=east, font=\scriptsize, text=inkprimary] at ({\xzero - 0.16}, 2.82) {Wang (1980)};
+    \fill[trueaccent, rounded corners=1.2pt] (\xzero, 2.62) rectangle ({\xzero + 2*\unit}, 3.02);
+    \node[anchor=west, font=\scriptsize, text=inkprimary] at ({\xzero + 2*\unit + 0.14}, 2.82) {$2$};
+
+    % 2. Moh (1983): 100
+    \node[anchor=east, font=\scriptsize, text=inkprimary] at ({\xzero - 0.16}, 2.20) {Moh (1983)};
+    \fill[trueaccent, rounded corners=1.2pt] (\xzero, 2.00) rectangle ({\xzero + 100*\unit}, 2.40);
+    \node[anchor=west, font=\scriptsize, text=inkprimary] at ({\xzero + 100*\unit + 0.14}, 2.20) {$100$};
+
+    % 3. Thuy Nguyen (2025): 104
+    \node[anchor=east, font=\scriptsize, text=inkprimary] at ({\xzero - 0.16}, 1.58) {Thuy Nguyen (2025)};
+    \fill[trueaccent, rounded corners=1.2pt] (\xzero, 1.38) rectangle ({\xzero + 104*\unit}, 1.78);
+    \node[anchor=west, font=\scriptsize\bfseries, text=inkprimary] at ({\xzero + 104*\unit + 0.14}, 1.58) {$104 \to \deg \ge 105$};
+
+    % 4. GGHV (2022 preprint): 108
+    \node[anchor=east, font=\scriptsize, text=inkprimary] at ({\xzero - 0.16}, 0.96) {GGHV (2022 preprint)};
+    \fill[openaccent, rounded corners=1.2pt] (\xzero, 0.76) rectangle ({\xzero + 108*\unit}, 1.16);
+    \node[anchor=west, font=\scriptsize\bfseries, text=opentext] at ({\xzero + 108*\unit + 0.14}, 0.96) {$108$ (preprint)};
+
+    % 5. GGHV (2022) excl. (72, 108): 124
+    \node[anchor=east, font=\scriptsize, text=inkprimary] at ({\xzero - 0.16}, 0.34) {GGHV (2022) excl.\ $(72, 108)$};
+    \fill[openaccent, rounded corners=1.2pt] (\xzero, 0.14) rectangle ({\xzero + 124*\unit}, 0.54);
+    \node[anchor=west, font=\scriptsize\bfseries, text=opentext] at ({\xzero + 124*\unit + 0.14}, 0.34) {$124$ except $(72, 108)$};
+  \end{tikzpicture}
+
+  \vspace{4pt}{\color{borderhairline}\hrule height 0.5pt}\vspace{6pt}
+
+  % ==================== PANEL B ====================
+  \noindent\tcbox[on line, boxsep=1pt, left=4pt, right=4pt, colback=tagbg, colframe=tagbg, arc=2pt, boxrule=0pt]{\tiny\bfseries\color{tagtext}PANEL B}\hspace{5pt}%
+  {\footnotesize\bfseries Topological Degree $N$ Excluded}\hspace{5pt}{\scriptsize\color{inksecondary}field extension degree $[\mathbb{C}(x, y) : \mathbb{C}(P, Q)]$}
+  \vspace{3pt}
+
+  \noindent\resizebox{\linewidth}{!}{% FIX-9: scale over-wide figure to the box width
+  \begin{tikzpicture}[x=1cm, y=1cm]
+    % Plot area: x0=4.65, width=8.00 (maxX=18 -> 0.444444 cm/unit)
+    \def\xzero{4.65}
+    \def\unit{0.444444}
+    \foreach \t in {0, 3, 6, 9, 12, 15, 18} {
+      \pgfmathsetmacro{\tx}{\xzero + \t*\unit}
+      \ifnum\t=0
+        \draw[axisbase, line width=0.9pt] (\tx, 0) -- (\tx, 2.55);
+      \else
+        \draw[gridline, line width=0.6pt] (\tx, 0) -- (\tx, 2.55);
+      \fi
+      \node[below, font=\tiny, text=inksecondary] at (\tx, -0.05) {\t};
+    }
+    \draw[axisbase, line width=0.9pt] (\xzero, 0) -- ({\xzero + 8.00}, 0);
+
+    % Bars
+    \node[anchor=east, font=\scriptsize, text=inkprimary] at ({\xzero - 0.16}, 2.20) {Classical};
+    \fill[trueaccent, rounded corners=1.2pt] (\xzero, 2.00) rectangle ({\xzero + 2*\unit}, 2.40);
+    \node[anchor=west, font=\scriptsize, text=inkprimary] at ({\xzero + 2*\unit + 0.14}, 2.20) {$2$};
+
+    \node[anchor=east, font=\scriptsize, text=inkprimary] at ({\xzero - 0.16}, 1.58) {Orevkov (1987)};
+    \fill[trueaccent, rounded corners=1.2pt] (\xzero, 1.38) rectangle ({\xzero + 3*\unit}, 1.78);
+    \node[anchor=west, font=\scriptsize, text=inkprimary] at ({\xzero + 3*\unit + 0.14}, 1.58) {$3$};
+
+    \node[anchor=east, font=\scriptsize, text=inkprimary] at ({\xzero - 0.16}, 0.96) {Domrina--Orevkov / Domrina (1998--2000)};
+    \fill[trueaccent, rounded corners=1.2pt] (\xzero, 0.76) rectangle ({\xzero + 4*\unit}, 1.16);
+    \node[anchor=west, font=\scriptsize, text=inkprimary] at ({\xzero + 4*\unit + 0.14}, 0.96) {$4$};
+
+    \node[anchor=east, font=\scriptsize, text=inkprimary] at ({\xzero - 0.16}, 0.34) {Żołądek (2008, Thm 6.12)};
+    \fill[trueaccent, rounded corners=1.2pt] (\xzero, 0.14) rectangle ({\xzero + 5*\unit}, 0.54);
+    \node[anchor=west, font=\scriptsize\bfseries, text=inkprimary] at ({\xzero + 5*\unit + 0.14}, 0.34) {$5 \to$ counterexample $N \ge 6$};
+
+    % Vertical reference marker at N = 16
+    \pgfmathsetmacro{\rx}{\xzero + 16*\unit}
+    \draw[openaccent, line width=1.2pt, densely dashed] (\rx, 0) -- (\rx, 2.55);
+    \fill[openaccent] (\rx, 2.52) circle (0.07);
+    \node[anchor=west, font=\scriptsize\bfseries, text=opentext] at ({\rx + 0.16}, 2.24) {Borisov (2020) frameworks};
+    \node[anchor=west, font=\tiny\bfseries, text=inksecondary] at ({\rx + 0.16}, 1.92) {$\min N \ge 16$};
+  \end{tikzpicture}}% FIX-9 end
+
+  \vspace{4pt}{\color{borderhairline}\hrule height 0.5pt}\vspace{6pt}
+
+  % ==================== PANEL C ====================
+  \noindent\tcbox[on line, boxsep=1pt, left=4pt, right=4pt, colback=tagbg, colframe=tagbg, arc=2pt, boxrule=0pt]{\tiny\bfseries\color{tagtext}PANEL C}\hspace{5pt}%
+  {\footnotesize\bfseries Degree GCD $B$ Excluded}\hspace{5pt}{\scriptsize\color{inksecondary}$B = \gcd(\deg P, \deg Q)$}
+  \vspace{3pt}
+
+  \noindent\begin{tikzpicture}[x=1cm, y=1cm]
+    % Plot area: x0=4.65, width=8.00 (maxX=36 -> 0.222222 cm/unit)
+    \def\xzero{4.65}
+    \def\unit{0.222222}
+    \foreach \t in {0, 6, 12, 18, 24, 30, 36} {
+      \pgfmathsetmacro{\tx}{\xzero + \t*\unit}
+      \ifnum\t=0
+        \draw[axisbase, line width=0.9pt] (\tx, 0) -- (\tx, 3.15);
+      \else
+        \draw[gridline, line width=0.6pt] (\tx, 0) -- (\tx, 3.15);
+      \fi
+      \node[below, font=\tiny, text=inksecondary] at (\tx, -0.05) {\t};
+    }
+    \draw[axisbase, line width=0.9pt] (\xzero, 0) -- ({\xzero + 8.00}, 0);
+
+    % Bars
+    \node[anchor=east, font=\scriptsize, text=inkprimary] at ({\xzero - 0.16}, 2.82) {Magnus (1955)};
+    \fill[trueaccent, rounded corners=1.2pt] (\xzero, 2.62) rectangle ({\xzero + 1*\unit}, 3.02);
+    \node[anchor=west, font=\scriptsize, text=inkprimary] at ({\xzero + 1*\unit + 0.14}, 2.82) {$1$};
+
+    \node[anchor=east, font=\scriptsize, text=inkprimary] at ({\xzero - 0.16}, 2.20) {Nakai--Baba (1977)};
+    \fill[trueaccent, rounded corners=1.2pt] (\xzero, 2.00) rectangle ({\xzero + 2*\unit}, 2.40);
+    \node[anchor=west, font=\scriptsize, text=inkprimary] at ({\xzero + 2*\unit + 0.14}, 2.20) {$2$};
+
+    \node[anchor=east, font=\scriptsize, text=inkprimary] at ({\xzero - 0.16}, 1.58) {Appelgate--Onishi / Nagata (1985--88)};
+    \fill[trueaccent, rounded corners=1.2pt] (\xzero, 1.38) rectangle ({\xzero + 8*\unit}, 1.78);
+    \node[anchor=west, font=\scriptsize, text=inkprimary] at ({\xzero + 8*\unit + 0.14}, 1.58) {$8$ (+ all primes)};
+
+    \node[anchor=east, font=\scriptsize, text=inkprimary] at ({\xzero - 0.16}, 0.96) {Heitmann (1990) / Valqui--GG (2017)};
+    \fill[trueaccent, rounded corners=1.2pt] (\xzero, 0.76) rectangle ({\xzero + 15*\unit}, 1.16);
+    \node[anchor=west, font=\scriptsize\bfseries, text=inkprimary] at ({\xzero + 15*\unit + 0.14}, 0.96) {$15 \to B \ge 16$ (and $\neq 2p$)};
+
+    % Hatched Gapped Bar: Zoladek 33
+    \node[anchor=east, font=\scriptsize\itshape, text=inksecondary] at ({\xzero - 0.16}, 0.34) {Żołądek (2008, claimed)};
+    \fill[hatchbg, rounded corners=1.2pt] (\xzero, 0.14) rectangle ({\xzero + 33*\unit}, 0.54);
+    \fill[pattern=north east lines, pattern color=hatchstripe] (\xzero, 0.14) rectangle ({\xzero + 33*\unit}, 0.54);
+    \draw[hatchborder, line width=0.9pt, densely dashed, rounded corners=1.2pt] (\xzero, 0.14) rectangle ({\xzero + 33*\unit}, 0.54);
+    \node[anchor=west, font=\scriptsize, text=inksecondary] at ({\xzero + 33*\unit + 0.14}, 0.34) {$33$ [GAP in Lemma 4.10]};
+  \end{tikzpicture}
+\end{figframe}
+\caption{Verified exclusion thresholds for a hypothetical minimal 2D counterexample $(P, Q)$. Blue bars mark peer-reviewed theorems; orange bars indicate preprint or structural-framework thresholds (including the GGHV 2022 preprint leaving only $(72, 108)$ below 125); light gray hatched bar marks Żołądek's claimed $B > 33$, which relies on a documented gap in Lemma 4.10 and is excluded from established bounds.}
+\label{fig:lower-bounds}
+\end{figure}
+
+\subsection{Architecture 3: Fibration Topology Paired with Minimal-Compactification Dicriticals}
+
+Rather than compactifying the full map $(f, g) : \mathbb{P}^2 \dashrightarrow \mathbb{P}^2$, Lê Dũng Tráng and Claude Weber (1994), Neumann and Norbury (2002, \emph{Pacific J.\ Math.}\ 204), Nguyen Van Chau (2007, \emph{Ann.\ Polon.\ Math.}\ / \texttt{arXiv:0711.3894}), and Lê (2008, \emph{Publ.\ RIMS} 44, 641--659) study the \textbf{minimal compactification of a single coordinate polynomial} $f : \mathbb{C}^2 \to \mathbb{C}$ extended to $\tilde{f} : Z \to \mathbb{P}^1$ \cite{LeWeber1994,NeumannNorbury2002,NguyenVanChau2007,Le2008}. Two structural theorems bind the topology and geometry of this minimal resolution. First, by the Connectedness and Bamboo Theorems (Lê--Weber 1994; Lê 2008, Thm.\ 1.4), the fiber over infinity $D_\infty = \tilde{f}^{-1}(\infty)$ is connected, the intersection graph of $D = Z \setminus \mathbb{C}^2$ is a tree, and the closures of connected components of $D \setminus D_\infty$ are disjoint linear chains (``bamboos''), each containing a unique dicritical (horizontal) component intersecting $D_\infty$ \cite{LeWeber1994,Le2008}. Second, calling $f$ \emph{simple} if the restriction of $\tilde{f}$ to every horizontal (dicritical) curve has degree 1, Lê (2008, Thm.\ 3.2) and Nguyen Van Chau (2007, Thm.\ 1) proved that no simple polynomial with atypical values at infinity can belong to a Jacobian pair: all finite fibers of $\tilde{f}$ are reduced and intersect dicritical curves transversally, non-general fibers over atypical values are normal-crossing divisors whose infinite components have self-intersection $\le -2$, and a direct topological-geometric contradiction forces $B_\infty(f) = \emptyset$, making $f$ a coordinate and $(f, g)$ an automorphism \cite{Le2008,NguyenVanChau2007}.
+
+This approach stalls precisely when dicritical components of $f$ have \textbf{degree $\ge 2$} ($\tilde{f}|_\ell : \ell \to \mathbb{P}^1$ is ramified), permitting atypical fibers at infinity even when affine critical points are absent \cite{Le2008}. Notably, a subsequent 2008 preprint by Nguyen Van Chau targeting the general rational-polynomial case (\texttt{arXiv:0801.4138}) was withdrawn.
+
+\subsection{Architecture 4: Normalization Surfaces, Homology Transfer, and De Rham Residue Obstructions}
+
+For a non-automorphic Keller pair $A = \mathbb{C}[p, q] \subset B = \mathbb{C}[x, y]$, $B$ is not integral over $A$. Taking the integral closure $\overline{A}$ of $A$ in $B$ factors the étale map $\mathbb{A}^2 = \operatorname{Spec}(B) \to \operatorname{Spec}(A) = \mathbb{A}^2$ into an open immersion $\mathbb{A}^2 \hookrightarrow V = \operatorname{Spec}(\overline{A})$ followed by a finite morphism $V \to \mathbb{A}^2$ \cite{Wright1997,RodriguezDiaz2024}. This factorization creates one of the tightest couplings between topology, surface geometry, and differential forms in the 2D literature.
+
+First, by Gurjar--Miyanishi's homology-transfer theorem (2008), $V \setminus \mathbb{A}^2$ is a disjoint union of curves isomorphic to $\mathbb{A}^1$, with at most one cyclic quotient singularity per component \cite{GurjarMiyanishi2008}. When $V$ is smooth and $V \setminus \mathbb{A}^2$ is a single smooth reduced fiber $F$ of an $\mathbb{A}^1$-bundle $V \to \mathbb{P}^1$, David Wright (1997, \emph{Illinois J.\ Math.}\ 41, 589--605) showed that $V$ is a \textbf{Danilov--Gizatullin surface} realized as the complement of an ample section $S$ in a Hirzebruch surface $\mathbb{F}_n$, with explicit coordinate ring $\Gamma(V) = \mathbb{C}[t_0, \dots, t_m]$ where $t_k = x^k y + \alpha_1 x^{k-1} + \dots + \alpha_k$ ($m \ge 2$) \cite{Wright1997}. Second, because $dx \wedge dy = dp \wedge dq$ on $\mathbb{C}^2$ (assuming $[p, q] = 1$), the 1-form $x\,dy - p\,dq$ is closed on the contractible plane $\mathbb{C}^2$, hence exact: $x\,dy - p\,dq = dh$ for some $h \in \mathbb{C}[x, y]$ \cite{Wright1997}. Expanding along the boundary fiber $F$ shows that a nonzero leading shift coefficient $\alpha_1 \neq 0$ produces a simple-pole residue obstruction incompatible with exactness, proving Wright's Conjecture 3.2 whenever $\alpha_1 \neq 0$ (Theorem 3.3) \cite{Wright1997}.
+
+Third, applying Antoni Rangachev's Noetherian valuation theorem (\emph{Michigan Math.\ J.}\ 73, 2023), Lázaro O.\ Rodríguez Díaz (\texttt{arXiv:2403.02219v2}, April 2024 preprint---explicitly correcting an error in v1 Lemma 2.3 and conditioning the main theorem accordingly) argued that if $\overline{A}$ is a \textbf{primary $\overline{A}$-submodule of $B$} (equivalently, $\overline{A} = B \cap A_{\mathfrak{p}}$ for a single height-1 prime $\mathfrak{p}$), then $\operatorname{Spec}(\overline{A})$ is automatically smooth and forced to be a Danilov--Gizatullin surface of index $m = 3$ with $\alpha_1 = 0$, i.e., $\overline{A} = \mathbb{C}[y, xy, x^2 y, x^3 y + \alpha x]$ \cite{Rangachev2023,RodriguezDiaz2024}. Under the primary hypothesis the problem therefore reduces to the single index-3 ring $\mathbb{C}[y, xy, x^2 y, x^3 y - c x]$ with $c \neq 0$, which is Wright's simplest unresolved case. The preprint's final step (Theorem 3.12), which seeks to eliminate this ring by a weighted-grading argument, has a gap: it changes linear coordinates and then reuses the normal form of Proposition 3.10, a statement in the structural coordinates of Wright's Theorem 3.1, which are fixed only up to $y \mapsto \lambda y + h(x)$. For example, the coordinate change $(x, y + 5x)$, which has Jacobian 1 and preserves the fibration, carries the ring to one containing $y + 5x$, which is regular in both variables. This is a gap in the proof, not a counterexample; the conditional reduction survives, but the conditional integrality claim does not follow from the argument as written (arXiv lists only v1 and v2) \cite{RodriguezDiaz2024}. As Wright explicitly cautioned in 1997 (Theorem 4.3 and subsequent remark), full $\mathrm{JC}_2$ remains open precisely when $\overline{A}$ involves multiple valuation rings (non-primary), cyclic quotient singularities on $V$, or singular/non-reduced boundary fibers $F$ \cite{Wright1997}.
+
+\subsection{Architecture 5: Valuative Trees, Pullback Metrics, and Formalized Bridges}
+
+Two emerging interfaces seek to remove coordinate dependence from 2D Newton-polygon and blow-up methods. Charles Favre and Mattias Jonsson (\emph{Lecture Notes in Math.}\ 1853, 2004; \emph{Ann.\ Math.}\ 173, 2011, 211--249) organized all valuations centered at infinity on $\mathbb{C}^2$ into a canonical compact rooted tree $V_\infty$ equipped with skewness and thinness metrics: a polynomial map $F$ is proper if and only if $d(F, \nu) = -\min\{\nu(P), \nu(Q), 0\} > 0$ for all $\nu \in V_\infty$, and boundary points of $\{d(F, \nu) > 0\}$ map to curve valuations of rational curves with one place at infinity \cite{FavreJonsson2004,FavreJonsson2011}. Pinaki Mondal (\texttt{arXiv:1308.3286}; \texttt{arXiv:1510.00998}) linked $V_\infty$ directly to normal compactifications of $\mathbb{C}^2$ with irreducible boundary \cite{Mondal2013}. However, a substantial \textbf{material gap} remains: Favre--Jonsson (2011) focuses on dynamical iteration (eigenvaluations and degree growth), and no complete, coordinate-free dictionary yet translates GGHV's $(\rho, \sigma)$-Newton-polygon directions for a single non-proper map into canonical points or ends of $V_\infty$.
+
+In parallel, metric completions like Valette--Valette's $N_F$ retain the pullback metric $F^*\rho$ but lose integer divisibility and polynomial coefficient rigidity \cite{ValetteValette2014}. Within formal mathematics, 2026 verification records identify one immediately actionable algebraic-topology target: formalizing the covering-space endgame (étaleness + Jelonek pure codimension-1 $S_F$ + simple connectivity of $\mathbb{C}^2 \implies$ automorphism once dicriticals are excluded) in Lean 4 / Mathlib. Crucially, an October 2026 unrefereed claim (``no Keller map admits two dicritical divisors'') was subsequently audited as \textbf{false as worded} and incomplete in its proof; its corrected reformulation (\textbf{Theorem R}: the pencil of a Keller map has at most one dicritical divisor at infinity) is equivalent to full $\mathrm{JC}_2$ and remains open. In the same unrefereed programme (the author working with AI research agents), the dicritical depth is shown to be $\ge 2$ and every candidate dicritical $E_S$ is shown to have depth $\ge 4$ (both at grade B in the author's HLRE grading), and the slot case $a_0 = -1$ is closed by a theorem checked in the Lean kernel; none of this proves Theorem R.
+
+\clearpage % FIX-11: keep the 4.6 heading with Table 1
+\subsection{Comparative Matrix of Topology--Geometry Hybrid Approaches to $\mathrm{JC}_2$}
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}L{2.8cm} L{2.8cm} L{3.2cm} Y Y@{}}
+  \toprule
+  \textbf{Hybrid Architecture} & \textbf{Topological Input} & \textbf{Geometric / Analytic Engine} & \textbf{Sharpest Verified 2D Reach} & \textbf{Exact Stalling Obstruction} \\
+  \midrule
+  \textbf{Compactification \& Log-MMP} (Lê--Weber, Borisov) &
+    Tree topology of $D = Z \setminus \mathbb{A}^2$; connectedness of $D_\infty$ &
+    Stein factorization $W$; Mumford $\bar{K}_W = \rho^*\bar{K}_Y + \bar{R}$; ample $\bar{R}$; Belyi dessins &
+    Finite valuation families for fixed $(\bar{K}, \det)$ labels; single infinity-point theorem; $(108, 72)$ Three-dessin framework at GGHV corner $(9, 27)$ \cite{Borisov2014,Borisov2015,Borisov2020} &
+    Inequality-type Picard constraints yield infinitely many frameworks; local-at-infinity data satisfiable (Orevkov 2001) \cite{Borisov2020,Orevkov2001} \\
+  \addlinespace[4pt]
+  \textbf{Splice Diagrams \& Newton--Puiseux} (Orevkov, Domrina, Żołądek, GGHV) &
+    Links at infinity $C \cap S_R^3$; splice diagrams with negative edge determinants &
+    Multi-valued Newton--Puiseux charts; approximate roots; Newton-polygon corners &
+    Topological degree $N \le 5$ excluded; $\gcd \le 15$ and $\neq 2p$; $\max \deg \le 104$ (peer-reviewed) and $\le 108$ / $< 125$ excl.\ $(72, 108)$ (preprint) \cite{Zoladek2008,VGG2017,ThuyNguyen2025,GGHV2022} &
+    Combinatorial explosion with $N$ and degree; gap in Żołądek Lemma 4.10; $(72, 108)$ unclosed unconditionally \cite{VGG2017,McCrary2026} \\
+  \addlinespace[4pt]
+  \textbf{Fibrations \& Vanishing Cycles} (Hà--Lê, Kaliman, Lê, Nguyen Van Chau) &
+    Euler-characteristic jump $\lambda_c > 0$; locally trivial fibrations; irreducible fibers WLOG &
+    Abhyankar--Moh rectifiability; minimal compactification bamboos &
+    $\mathrm{JC}_2$ proved for simple polynomials (dicritical degree 1) and equal-genus irreducible fibers; Vitushkin cover excluded \cite{Le2008,NguyenVanChau1999,NguyenVanChau2012} &
+    Higher-degree dicriticals ($\deg \tilde{f}|_\ell \ge 2$) allow non-coordinate non-critical polynomials \cite{Le2008} \\
+  \addlinespace[4pt]
+  \textbf{Normalization Surfaces \& De Rham} (Wright, Gurjar--Miyanishi, Rangachev, Rodríguez Díaz) &
+    Transfer surjectivity on $H_i(\cdot, \mathbb{R})$; $\mathbb{A}^1$-boundary components &
+    Hirzebruch / Danilov--Gizatullin surfaces; exactness of $x\,dy - p\,dq = dh$ (zero residue) &
+    Wright Conj.\ 3.2 proved for $\alpha_1 \neq 0$; preprint reduces $\mathrm{JC}_2$, when $\overline{A} \subset B$ is a primary submodule, to the index-3 ring $m = 3, \alpha_1 = 0$ (its elimination step has a gap) \cite{Wright1997,RodriguezDiaz2024} &
+    Non-primary integral closures (multiple valuations), cyclic quotient singularities on $V$, and singular or non-reduced boundary fibers \cite{Wright1997} \\
+  \addlinespace[4pt]
+  \textbf{Pullback Metric \& Intersection Homology} (Valette--Valette, Nguyen) &
+    Singular homology $H_2(N_F)$, intersection homology $IH_2^{\bar{p}}(N_F)$ &
+    Pullback Euclidean metric $F^*\rho$; Nash separation; $L_\infty$-cohomology $H_\infty^2(M_F)$ &
+    Exact characterization $F$ non-proper $\iff IH_2^{\bar{p}}(N_F) \neq 0$ in $\mathbb{C}^2$ (and $\mathbb{C}^n$ under complete-intersection infinity) \cite{ValetteValette2014,NguyenValetteValette2013} &
+    No algorithmic/complexity handle on $IH_2(N_F)$; real analogue fails for Pinchuk maps; loses integer-degree rigidity \cite{ThuyNguyen2023} \\
+  \bottomrule
+\end{tabularx}
+\caption{Comparative matrix of the five primary topology--geometry hybrid approaches to the planar Jacobian Conjecture ($\mathrm{JC}_2$).}
+\label{tab:hybrid-matrix}
+\end{table}
+
+% ==============================================================================
+% SECTION 5
+% ==============================================================================
+\FloatBarrier % FIX-11
+\section{Diagnostic Obstructions and an Actionable Blueprint for a Combined 2D Program}
+
+Synthesizing the record from Kraus (1884) through the 2026 refutation of $\mathrm{JC}_n$ ($n \ge 3$) yields four mandatory diagnostic filters for evaluating---or constructing---any topology-plus-geometry strategy on $\mathrm{JC}_2$:
+
+\begin{enumerate}[leftmargin=18pt, itemsep=4pt]
+  \item \textbf{The Orevkov At-Infinity Filter:} Because Orevkov (2001) constructed a non-injective meromorphic immersion of a $(+1)$-pair whose boundary immersion $S^3 \to \mathbb{C}^2$ is regularly homotopic to an embedding, \emph{no} purely local-at-infinity topological, knot-theoretic, or holomorphic-germ criterion can prove $\mathrm{JC}_2$ \cite{Orevkov2001}. Any viable argument must couple boundary data at infinity to a \emph{global} affine invariant (such as global exactness of $x\,dy - p\,dq$ on $\mathbb{C}^2$, polynomiality of the full coordinate ring $\mathbb{C}[x, y]$, or global intersection numbers).
+
+  \item \textbf{The Pseudo-Plane and Pinchuk Filters:} Because non-proper étale self-maps exist on $\mathbb{Q}$-acyclic pseudo-planes (Dubouloz--Palka 2018) and non-injective positive-Jacobian polynomial maps exist on $\mathbb{R}^2$ (Pinchuk 1994), any valid 2D proof must break on \emph{both} pseudo-planes (invoking $\pi_1^\infty = 1$, $\mathbb{A}^1$-connectedness, or the exact complex symplectic form $dx \wedge dy$) and real Pinchuk maps (using constancy of $\det JF \in \mathbb{C}^\times$, not merely non-vanishing on $\mathbb{R}^2$) \cite{DuboulozPalka2018,Pinchuk1994}.
+
+  \item \textbf{The 3D-Specialization Filter:} Because Alpöge's 2026 counterexample constructs an unramified 3-to-1 self-map of $\mathbb{A}^3$ using an iterated $\mathbb{A}^1$-bundle complement inside $\mathbb{P}^1 \times \operatorname{Sym}^2(\mathbb{P}^1)$, any candidate proof of $\mathrm{JC}_2$ must rely on a theorem that is \textbf{genuinely two-dimensional}---such as Jung--van der Kulk tameness of $\operatorname{Aut}(\mathbb{C}^2)$, Abhyankar--Moh line rectifiability, Ramanujam's $\pi_1^\infty = 1$ surface characterization, the surface log-MMP / Kodaira classification, or the absence of wild automorphisms and exotic $\mathbb{A}^2$'s \cite{SBS2026,Ramanujam1971,AbhyankarMoh1975}. Dimension-free tools (stabilization, formal inversion trees, general Mathieu--Zhao spaces) cannot separate $n = 2$ from $n = 3$.
+
+  \item \textbf{The Compactification-Loss Filter:} Naive projective compactification $\mathbb{P}^2 \dashrightarrow \mathbb{P}^2$ discards exact symplectic area preservation $dx \wedge dy = dP \wedge dQ$ \cite{ValetteValette2014}, whereas metric completions such as $N_F$ lose discrete lattice and divisibility constraints on Newton polygons.
+\end{enumerate}
+
+\subsection{Concrete Hybrid Research Directions with High Leverage}
+
+To convert topology and geometry from a descriptive taxonomy into an exclusion engine for $\mathrm{JC}_2$, four concrete hybrid couplings directly target the active bottlenecks:
+
+\begin{enumerate}[leftmargin=18pt, itemsep=4pt]
+  \item \textbf{Couple Exact Point-Corrected Monodromy to Borisov's Stein Factorization and Belyi Dessins:} Borisov's frameworks currently encode Picard-group intersections and Belyi ramification over boundary curves at infinity, leaving infinitely many inequality solutions \cite{Borisov2020}. Overlaying the global fundamental-group constraint $\pi_1(\mathbb{C}^2 \setminus S_F) \twoheadrightarrow G \subset S_N$ (computed via Zariski--van Kampen on the nodal/cuspidal Jelonek curve $S_F$, subject to Jelonek's 2022 self-intersection necessity and Nguyen Van Chau's 1999 exclusion of unibranch single curves \cite{Jelonek2022,NguyenVanChau1999}) together with the exact point-defect Euler identity $d - 1 = \sum_j t_j \chi_c(S_j) + \sum_{p \in P}(t_p - \sum_{j:\, p \in S_j} t_j)$ adds non-abelian group-theoretic obstructions directly onto admissible Belyi dessin triples. Testing this coupling on Borisov's $(108, 72)$ Three-dessin framework provides a concrete benchmark for Borisov's geometry; since that framework sits at GGHV corner $(9, 27)$, a separate benchmark is needed for GGHV's surviving degree pair $(72, 108)$ \cite{Borisov2020,GGHV2022}.
+
+  \item \textbf{Extend Wright's De Rham Residue Obstruction Beyond Primary Integral Closures:} Rodríguez Díaz's 2024 preprint shows that Gurjar--Miyanishi's topological boundary theorem plus Rangachev's valuation decomposition collapses the primary (single-valuation) case to a single Danilov--Gizatullin surface of index 3, whose elimination remains open because the preprint's final step has a gap \cite{RodriguezDiaz2024}. The natural next step is extending the exact 1-form obstruction $x\,dy - p\,dq = dh$ (and logarithmic differentials on cyclic quotient singularities) to \textbf{multi-component} boundary complements $V \setminus \mathbb{A}^2 = \bigsqcup_{i=1}^r F_i$ ($F_i \cong \mathbb{A}^1$, each carrying at most one cyclic quotient singularity by Gurjar--Miyanishi 2008 \cite{GurjarMiyanishi2008}) and to non-reduced fibers using orbifold or log de Rham cohomology on the singular normal surface $V$.
+
+  \item \textbf{Construct the Missing Dictionary Between GGHV Newton Polygons and the Favre--Jonsson Valuative Tree $V_\infty$:} Newton-polygon elimination (Abhyankar, Moh, Thuy Nguyen, GGHV) is coordinate-dependent and vulnerable to case proliferation, whereas Favre--Jonsson's valuative tree $V_\infty$ is coordinate-free but was built for iteration rather than single non-proper Keller maps \cite{FavreJonsson2011}. Formalizing an exact map sending GGHV's regular corners and $(\rho, \sigma)$-edges to skewness/thinness intervals and dicritical boundary points of $\{d(F, \nu) = 0\} \subset V_\infty$---and testing whether the Jacobian bracket $[P, Q] = 1$ enforces a global monotone invariant along paths in $V_\infty$---would determine whether obstructions such as $(72, 108)$ are coordinate artifacts or intrinsic valuative invariants \cite{FavreJonsson2011}.
+
+  \item \textbf{Exploit Low-Dimensional Hessian and $\mathcal{D}$-Module Bridges:} If Qiyue Tang's unrefereed November 2026 claim $\mathrm{HC}_4 \iff \mathrm{JC}_2$ withstands peer review \cite{Tang2026}, it opens a four-dimensional geometric attack on $\mathrm{JC}_2$ via polynomials with constant Hessian determinant, connecting to Gordan--Noether loci, congruences of lines, and Legendre potentials. Independently, in the Weyl-algebra direction, the November 2026 preprint \texttt{arXiv:2610.33919v2} connects $\mathrm{DC}_1'$ and $\mathrm{DC}_2 \implies \mathrm{JC}_2$ to $\mathcal{D}$-module arithmetic supports and Berest--Wilson invariants \cite{KanelBelov2026}, highlighting an algebraic-geometric route that explicitly leverages dimension-two holonomic rigidity.
+\end{enumerate}
+
+Across all four routes, the falsification criterion is sharp: any combined topological--geometric proposal must produce a global planar rigidity invariant that simultaneously eliminates Orevkov's 2001 $(+1)$-pair immersions, distinguishes $\mathbb{C}^2$ from Dubouloz--Palka pseudo-planes and Pinchuk maps, and fails in dimension three where Alpöge's iterated $\mathbb{A}^1$-bundle counterexample lives \cite{Orevkov2001,DuboulozPalka2018,SBS2026,Pinchuk1994}. Without all four discriminators, a proposed approach will inevitably hit one of the established topological or combinatorial ceilings.
+
+% ==============================================================================
+% REFERENCES
+% ==============================================================================
+\begin{thebibliography}{99}\urlstyle{same}
+\footnotesize
+\setlength{\itemsep}{2pt}
+
+\bibitem{Abhyankar1977} S.\ S.\ Abhyankar, \emph{Expansion Techniques in Algebraic Geometry}, Tata Inst.\ Fund.\ Research, Bombay, 1977.
+\bibitem{AbhyankarMoh1975} S.\ S.\ Abhyankar and T.-T.\ Moh, ``Embeddings of the line in the plane,'' \emph{J.\ Reine Angew.\ Math.}\ 276 (1975), 148--166.
+\bibitem{Alpoge2026} L.\ Alpöge, Explicit three-variable counterexample to the Jacobian Conjecture, public announcement, July 19--20, 2026.
+\bibitem{AppelgateOnishi1985} H.\ Appelgate and H.\ Onishi, ``The Jacobian Conjecture in two variables,'' \emph{J.\ Pure Appl.\ Algebra} 37 (1985), 215--227.
+\bibitem{ArtalBartolo1994} E.\ Artal Bartolo, P.\ Cassou-Noguès, and I.\ Luengo Velasco, ``On polynomials whose fibers are irreducible with no critical points,'' \emph{Math.\ Ann.}\ 299 (1994), 477--490.
+\bibitem{AsokOstvaer2019} A.\ Asok and P.\ A.\ Østvær, ``$\mathbb{A}^1$-homotopy theory and contractible varieties: a survey,'' \href{https://arxiv.org/abs/1903.07851}{\texttt{arXiv:\nolinkurl{1903.07851}}}, 2019.
+\bibitem{BajbarStein2018} T.\ Bajbar and O.\ Stein, ``On globally diffeomorphic polynomial maps via Newton polytopes and circuit numbers,'' \emph{Math.\ Z.}\ 288 (2018), 915--933.
+\bibitem{BCW1982} H.\ Bass, E.\ H.\ Connell, and D.\ Wright, ``The Jacobian conjecture: reduction of degree and formal expansion of the inverse,'' \emph{Bull.\ Amer.\ Math.\ Soc.}\ 7 (1982), 287--330.
+\bibitem{BelovKanelKontsevich2007} A.\ Belov-Kanel and M.\ Kontsevich, ``The Jacobian conjecture is stably equivalent to the Dixmier conjecture,'' \emph{Moscow Math.\ J.}\ 7 (2007), 209--218.
+\bibitem{BialynickiBirulaRosenlicht1962} A.\ Białynicki-Birula and M.\ Rosenlicht, ``Injective morphisms of real algebraic varieties,'' \emph{Proc.\ Amer.\ Math.\ Soc.}\ 13 (1962), 200--203.
+\bibitem{Borisov2009} A.\ Borisov, ``A geometric approach to the two-dimensional Jacobian Conjecture,'' \href{https://arxiv.org/abs/0912.4803}{\texttt{arXiv:\nolinkurl{0912.4803}}}, 2009.
+\bibitem{Borisov2014} A.\ Borisov, ``On two invariants of divisorial valuations at infinity,'' \emph{J.\ Algebr.\ Comb.}\ 39 (2014), 691--710.
+\bibitem{Borisov2015} A.\ Borisov, ``On the Stein factorization of resolutions of two-dimensional Keller maps,'' \emph{Beitr.\ Algebra Geom.}\ 56 (2015), 299--312.
+\bibitem{Borisov2020} A.\ Borisov, ``Frameworks for two-dimensional Keller maps,'' \emph{Electron.\ J.\ Combin.}\ 27(3) (2020), P3.54.
+\bibitem{BraunDiasVenatoSantos2020} F.\ Braun, L.\ R.\ G.\ Dias, and J.\ Venato-Santos, ``On topological approaches to the Jacobian conjecture in $\mathbb{C}^n$,'' \emph{Proc.\ Edinburgh Math.\ Soc.}\ 63 (2020), 666--675.
+\bibitem{BraunDiasVenatoSantos2022} F.\ Braun, L.\ R.\ G.\ Dias, and J.\ Venato-Santos, ``A counterexample to a conjecture of Nollet and Xavier,'' \emph{Proc.\ Amer.\ Math.\ Soc.}\ 150 (2022), 1795--1798.
+\bibitem{Broughton1988} S.\ A.\ Broughton, ``Milnor numbers and the topology of polynomial hypersurfaces,'' \emph{Invent.\ Math.}\ 92 (1988), 217--241.
+\bibitem{Campbell2011} L.\ A.\ Campbell, ``The asymptotic variety of a Pinchuk map as a polynomial curve,'' \emph{Appl.\ Math.\ Lett.}\ 24 (2011), 62--65.
+\bibitem{CimaGasullManosas1996} A.\ Cima, A.\ Gasull, and F.\ Mañosas, ``Injectivity of polynomial local homeomorphisms of $\mathbb{R}^n$,'' \emph{Nonlinear Anal.}\ 26 (1996), 877--885.
+\bibitem{CimaEtAl1997} A.\ Cima, A.\ van den Essen, A.\ Gasull, E.\ Hubbers, and F.\ Mañosas, ``A polynomial counterexample to the Markus--Yamabe conjecture,'' \emph{Adv.\ Math.}\ 131 (1997), 453--457.
+\bibitem{CoboGutierrezLlibre2002} M.\ Cobo, C.\ Gutierrez, and J.\ Llibre, ``On the injectivity of $C^1$ maps of the real plane,'' \emph{Canad.\ J.\ Math.}\ 54 (2002), 1187--1201.
+\bibitem{CynkRusek1991} S.\ Cynk and K.\ Rusek, ``Injective endomorphisms of algebraic and analytic sets,'' \emph{Ann.\ Polon.\ Math.}\ 56 (1991), 29--35.
+\bibitem{deBondt2015} M.\ de Bondt, ``Polynomials with constant Hessian determinants in dimension three,'' \emph{J.\ Pure Appl.\ Algebra} 219 (2015), 3743--3754.
+\bibitem{deBondt2026} M.\ de Bondt, ``Alpöge's counterexample to the JC, Economic Stabilization, and Zhao's Vanishing Conjecture,'' \href{https://arxiv.org/abs/2610.24889}{\texttt{arXiv:\nolinkurl{2610.24889}}}, October 2026.
+\bibitem{Domrina2000} A.\ V.\ Domrina, ``On four-sheeted polynomial mappings of $\mathbb{C}^2$. II,'' \emph{Izv.\ Math.}\ 64(1) (2000), 1--33.
+\bibitem{Domrina2006} A.\ V.\ Domrina, ``A restriction on the combinatorial structure of counterexamples to the Jacobian Conjecture at infinity,'' \emph{Proc.\ Steklov Inst.\ Math.}\ 253 (2006), 51--56.
+\bibitem{DomrinaOrevkov1998} A.\ V.\ Domrina and S.\ Yu.\ Orevkov, ``Four-sheeted polynomial mappings of $\mathbb{C}^2$. I,'' \emph{Mat.\ Zametki} 64(6) (1998), 847--862.
+\bibitem{DuboulozPalka2018} A.\ Dubouloz and K.\ Palka, ``The Jacobian Conjecture fails for pseudo-planes,'' \emph{Adv.\ Math.}\ 339 (2018), 248--284.
+\bibitem{DuboulozPauliOstvaer2019} A.\ Dubouloz, S.\ Pauli, and P.\ A.\ Østvær, ``$\mathbb{A}^1$-contractibility of affine modifications,'' \emph{Int.\ J.\ Math.}\ 30 (2019), 1950069.
+\bibitem{Egorov2002} G.\ V.\ Egorov, ``An example of a five-sheeted exotic covering over $\mathbb{C}^2$,'' \emph{Math.\ Notes} 71(4) (2002), 532--547.
+\bibitem{Egorov2004} G.\ V.\ Egorov, ``Branched coverings over $\mathbb{C}^2$ and the Jacobian Conjecture,'' \emph{Math.\ Notes} 76(2) (2004), 161--169.
+\bibitem{EisenbudNeumann1985} D.\ Eisenbud and W.\ D.\ Neumann, \emph{Three-Dimensional Link Theory and Invariants of Plane Curve Singularities}, Princeton Univ.\ Press, 1985.
+\bibitem{EnrichPlanas2026} B.\ Enrich and F.\ Planas, ``Around the base ideal of Keller maps,'' \href{https://arxiv.org/abs/2611.29705v1}{\texttt{arXiv:\nolinkurl{2611.29705v1}}}, November 2026.
+\bibitem{FavreJonsson2004} C.\ Favre and M.\ Jonsson, \emph{The Valuative Tree}, Lecture Notes in Math.\ 1853, Springer, 2004.
+\bibitem{FavreJonsson2011} C.\ Favre and M.\ Jonsson, ``Dynamical compactifications of $\mathbb{C}^2$,'' \emph{Ann.\ of Math.}\ 173 (2011), 211--249.
+\bibitem{AFP2026} A.\ Freitas Ramos, D.\ Barros Hulak, and R.\ J.\ G.\ B.\ de Queiroz, ``Formal verification of an explicit counterexample to the Jacobian Conjecture,'' \emph{Archive of Formal Proofs}, July 20, 2026.
+\bibitem{GaleNikaido1965} D.\ Gale and H.\ Nikaido, ``The Jacobian matrix and global univalence of mappings,'' \emph{Math.\ Ann.}\ 159 (1965), 81--93.
+\bibitem{Gao2026} S.\ Gao, Tangent-envelope analysis of three-dimensional Keller maps, \href{https://arxiv.org/abs/2608.00222v1}{\texttt{arXiv:\nolinkurl{2608.00222v1}}}, July 2026.
+\bibitem{Gordon1972} W.\ B.\ Gordon, ``On the diffeomorphisms of Euclidean space,'' \emph{Amer.\ Math.\ Monthly} 79 (1972), 755--759.
+\bibitem{GGHV2022} J.\ A.\ Guccione, J.\ J.\ Guccione, R.\ Horruitiner, and C.\ Valqui, ``Increasing the degree of a possible counterexample to the Jacobian conjecture from 100 to 108,'' \href{https://arxiv.org/abs/2204.14178}{\texttt{arXiv:\nolinkurl{2204.14178}}}, 2022.
+\bibitem{Gurjar1980} R.\ V.\ Gurjar, ``Topology of affine varieties dominated by an affine space,'' \emph{Invent.\ Math.}\ 59 (1980), 221--225.
+\bibitem{GurjarMiyanishi2008} R.\ V.\ Gurjar and M.\ Miyanishi, ``The Jacobian problem for singular surfaces,'' \emph{J.\ Math.\ Kyoto Univ.}\ 48(4) (2008), 757--764.
+\bibitem{Gutierrez1995} C.\ Gutierrez, ``A solution to the bidimensional global asymptotic stability conjecture,'' \emph{Ann.\ Inst.\ H.\ Poincaré Anal.\ Non Linéaire} 12 (1995), 627--671.
+\bibitem{GutierrezMaquera2006} C.\ Gutierrez and C.\ Maquera, ``Foliations and polynomial diffeomorphisms of $\mathbb{R}^3$,'' \href{https://arxiv.org/abs/math/0607393}{\texttt{arXiv:\nolinkurl{math/0607393}}}, 2006.
+\bibitem{HaLe1984} H.\ V.\ Hà and D.\ T.\ Lê, ``Sur la topologie des polynômes complexes,'' \emph{Acta Math.\ Vietnam.}\ 9 (1984), 21--32.
+\bibitem{Hadamard1906} J.\ Hadamard, ``Sur les transformations ponctuelles,'' \emph{Bull.\ Soc.\ Math.\ France} 34 (1906), 71--84.
+\bibitem{Heitmann1990} R.\ C.\ Heitmann, ``On the Jacobian conjecture,'' \emph{J.\ Pure Appl.\ Algebra} 64 (1990), 35--72.
+\bibitem{HuqKuruvilla2026} I.\ Huq-Kuruvilla, ``An explicit characteristic-2 counterexample to the Separable Jacobian Conjecture,'' \href{https://arxiv.org/abs/2607.20968v1}{\texttt{arXiv:\nolinkurl{2607.20968v1}}}, July 2026.
+\bibitem{Jelonek1993} Z.\ Jelonek, ``The set of points at which a polynomial map is not proper,'' \emph{Ann.\ Polon.\ Math.}\ 58 (1993), 259--266, \href{https://doi.org/10.4064/ap-58-3-259-266}{doi:\nolinkurl{10.4064/ap-58-3-259-266}}.
+\bibitem{Jelonek1999} Z.\ Jelonek, ``Testing sets for properness of polynomial mappings,'' \emph{Math.\ Ann.}\ 315 (1999), 1--35.
+\bibitem{Jelonek2002} Z.\ Jelonek, ``Geometry of real polynomial mappings,'' \emph{Math.\ Z.}\ 239 (2002), 321--333.
+\bibitem{Jelonek2022} Z.\ Jelonek, ``A note on the Jacobian Conjecture,'' \emph{Colloq.\ Math.}\ 170 (2022), 85--90 (cf.\ \href{https://arxiv.org/abs/2011.03472}{\texttt{arXiv:\nolinkurl{2011.03472}}}, withdrawn at v6).
+\bibitem{JelonekLason2014} Z.\ Jelonek and M.\ Lasoń, ``Quantitative properties of the non-properness set of a polynomial map,'' \href{https://arxiv.org/abs/1411.5011}{\texttt{arXiv:\nolinkurl{1411.5011}}}, 2014.
+\bibitem{JelonekTibar2013} Z.\ Jelonek and M.\ Tibăr, ``Bifurcation locus and global diffeomorphisms,'' \href{https://arxiv.org/abs/1303.6879}{\texttt{arXiv:\nolinkurl{1303.6879}}}, 2013.
+\bibitem{Kaliman1993} S.\ Kaliman, ``On the Jacobian conjecture,'' \emph{Proc.\ Amer.\ Math.\ Soc.}\ 117 (1993), 45--51.
+\bibitem{KanelBelov2026} Preprint on the generalized Dixmier conjecture, arithmetic support, and non-lifting of Long's symplectic endomorphism, \href{https://arxiv.org/abs/2610.33919v2}{\texttt{arXiv:\nolinkurl{2610.33919v2}}}, November 2026.
+\bibitem{Keller1939} O.-H.\ Keller, ``Ganze Cremona-Transformationen,'' \emph{Monatsh.\ Math.\ Phys.}\ 47 (1939), 299--306, \href{https://doi.org/10.1007/BF01695502}{doi:\nolinkurl{10.1007/BF01695502}}.
+\bibitem{KurdykaRusek1988} K.\ Kurdyka and K.\ Rusek, ``Surjectivity of certain injective semialgebraic transformations of $\mathbb{R}^n$,'' \emph{Math.\ Z.}\ 200 (1988), 141--148.
+\bibitem{Le2008} D.\ T.\ Lê, ``Simple rational polynomials and the Jacobian conjecture,'' \emph{Publ.\ RIMS, Kyoto Univ.}\ 44 (2008), 641--659.
+\bibitem{LeWeber1994} D.\ T.\ Lê and C.\ Weber, ``A geometrical approach to the Jacobian conjecture for $n = 2$,'' \emph{Kodai Math.\ J.}\ 17 (1994), 374--381.
+\bibitem{Long2026} C.\ D.\ Long, ``An explicit counterexample to the rank-two Poisson Conjecture,'' \href{https://arxiv.org/abs/2608.23777v1}{\texttt{arXiv:\nolinkurl{2608.23777v1}}}, July 2026.
+\bibitem{McCrary2026} B.\ D.\ McCrary (with AI research agents), GGHV $(72, 108)$ Lean 4 and Singular verification records, Zenodo \href{https://doi.org/10.5281/zenodo.23023490}{\texttt{\nolinkurl{10.5281/zenodo.23023490}}}, 2026.
+\bibitem{MengYang2026} G.\ Meng and L.\ Yang, ``A five-variable counterexample to the Hessian conjecture, and the low-dimensional status of the Jacobian and Hessian conjectures,'' \href{https://arxiv.org/abs/2607.22198v2}{\texttt{arXiv:\nolinkurl{2607.22198v2}}}, July 2026.
+\bibitem{MirandaNeto2019} C.\ B.\ Miranda-Neto, ``An ideal-theoretic approach to Keller maps,'' \emph{Proc.\ Edinburgh Math.\ Soc.}\ 62 (2019), 1033--1044.
+\bibitem{Moh1983} T.-T.\ Moh, ``On the Jacobian conjecture and the configurations of roots,'' \emph{J.\ Reine Angew.\ Math.}\ 340 (1983), 140--212.
+\bibitem{Mondal2013} P.\ Mondal, ``Normal analytic compactifications of $\mathbb{C}^2$,'' \href{https://arxiv.org/abs/1308.3286}{\texttt{arXiv:\nolinkurl{1308.3286}}}, 2013.
+\bibitem{Nagata1988} M.\ Nagata, ``Two-dimensional Jacobian Conjecture,'' \emph{Proc.\ 3rd KIT Mathematics Workshop}, Taejon, 1988, 77--98.
+\bibitem{Neumann1989} W.\ D.\ Neumann, ``Complex algebraic plane curves via their links at infinity,'' \emph{Invent.\ Math.}\ 98 (1989), 445--489.
+\bibitem{NeumannNorbury2002} W.\ D.\ Neumann and P.\ Norbury, ``Rational polynomials of simple type,'' \emph{Pacific J.\ Math.}\ 204 (2002), 177--207.
+\bibitem{NguyenRuas2018} T.\ B.\ T.\ Nguyen and M.\ A.\ S.\ Ruas, ``On singular varieties associated to a polynomial mapping from $\mathbb{C}^n$ to $\mathbb{C}^{n-1}$,'' \emph{Asian J.\ Math.}\ 22 (2018), 1157--1172.
+\bibitem{ThuyNguyen2023} T.\ B.\ T.\ Nguyen, ``A singular variety associated to the smallest degree Pinchuk map,'' \emph{Matemática Contemporânea}, 2023.
+\bibitem{ThuyNguyen2025} T.\ B.\ T.\ Nguyen, ``Some classes satisfying the 2-dimensional Jacobian conjecture and a proof of the complex conjecture until degree 104,'' \emph{Quaestiones Mathematicae} 48(2) (2025), 1--15.
+\bibitem{NguyenValetteValette2013} T.\ B.\ T.\ Nguyen, A.\ Valette, and G.\ Valette, ``On a singular variety associated to a polynomial mapping,'' \emph{J.\ Singul.}\ 7 (2013), 190--204.
+\bibitem{NguyenVanChau1999} Nguyen Van Chau, ``A remark on Vitushkin's covering,'' \emph{Acta Math.\ Vietnam.}\ 24 (1999), 109--116.
+\bibitem{NguyenVanChau2007} Nguyen Van Chau, ``Plane Jacobian conjecture for simple polynomials,'' \emph{Ann.\ Polon.\ Math.}\ / \href{https://arxiv.org/abs/0711.3894}{\texttt{arXiv:\nolinkurl{0711.3894}}}, 2007.
+\bibitem{NguyenVanChau2012} Nguyen Van Chau, ``A note on the plane Jacobian conjecture,'' \emph{Ann.\ Polon.\ Math.}\ 105 (2012), 1--6.
+\bibitem{Orevkov1987} S.\ Yu.\ Orevkov, ``On three-sheeted polynomial mappings of $\mathbb{C}^2$,'' \emph{Math.\ USSR-Izv.}\ 29 (1987), 587--596.
+\bibitem{Orevkov1990} S.\ Yu.\ Orevkov, ``An example in connection with the Jacobian conjecture,'' \emph{Math.\ Notes} 47(1) (1990), 82--88.
+\bibitem{Orevkov1996} S.\ Yu.\ Orevkov, ``Rudolph diagrams and analytic realization of Vitushkin's covering,'' \emph{Mat.\ Zametki} 60(2) (1996), 206--224.
+\bibitem{Orevkov2001} S.\ Yu.\ Orevkov, ``Counterexamples to the `Jacobian Conjecture at Infinity','' \emph{Proc.\ Steklov Inst.\ Math.}\ 235 (2001), 173--201.
+\bibitem{Palais1959} R.\ S.\ Palais, ``Natural operations on differential forms,'' \emph{Trans.\ Amer.\ Math.\ Soc.}\ 92 (1959), 125--141 (global inverse theorem on pp.\ 128--129).
+\bibitem{Palomar2026} Z.\ Blore, ``The Dixmier conjecture implies the Jacobian conjecture, and is false in dimension 3 and above,'' Palomar Registry entry \texttt{PALOMAR-2026-11-06-000008}, November 6, 2026 (not located as of 2026-11-25).
+\bibitem{Parusinski2002} A.\ Parusiński, ``Topology of injective endomorphisms of real algebraic sets,'' \href{https://arxiv.org/abs/math/0211384}{\texttt{arXiv:\nolinkurl{math/0211384}}}, 2002.
+\bibitem{Pinchuk1994} S.\ Pinchuk, ``A counterexample to the strong real Jacobian conjecture,'' \emph{Math.\ Z.}\ 217 (1994), 1--4.
+\bibitem{Plastock1974} R.\ Plastock, ``Homeomorphisms between Banach spaces,'' \emph{Trans.\ Amer.\ Math.\ Soc.}\ 200 (1974), 169--183.
+\bibitem{Rabier1997} P.\ J.\ Rabier, ``Ehresmann fibrations and Palais--Smale conditions for morphisms of Finsler manifolds,'' \emph{Ann.\ of Math.}\ 146 (1997), 647--691.
+\bibitem{Ramanujam1971} C.\ P.\ Ramanujam, ``A topological characterisation of the affine plane as an algebraic variety,'' \emph{Ann.\ of Math.}\ 94 (1971), 69--88.
+\bibitem{Rangachev2023} A.\ Rangachev, ``A valuation theorem for Noetherian rings,'' \emph{Michigan Math.\ J.}\ 73(4) (2023), 843--851.
+\bibitem{RodriguezDiaz2024} L.\ O.\ Rodríguez Díaz, ``On the integrality of étale extensions of polynomial rings,'' \href{https://arxiv.org/abs/2403.02219v2}{\texttt{arXiv:\nolinkurl{2403.02219v2}}}, April 2024.
+\bibitem{RodriguezDiaz2026} L.\ O.\ Rodríguez Díaz, ``On the origin of the Jacobian conjecture,'' \emph{C.\ R.\ Math.\ Acad.\ Sci.\ Paris} 364 (2026), 363--370.
+\bibitem{SBS2026} Secret Blogging Seminar, ``The new counterexample to the Jacobian conjecture'' (discussion with W.\ Sawin, A.\ Jiang, D.\ Speyer, et al.), July 20--27, 2026.
+\bibitem{SiersmaTibar1995} D.\ Siersma and M.\ Tibăr, ``Singularities at infinity and their vanishing cycles,'' \emph{Duke Math.\ J.}\ 80 (1995), 771--783.
+\bibitem{SpherePreimage2026} Preprint on preimages of large spheres and the real/complex Jacobian conjecture, \href{https://arxiv.org/abs/2610.33875v1}{\texttt{arXiv:\nolinkurl{2610.33875v1}}}, October 2026.
+\bibitem{Tang2026} Q.\ Tang, ``Equivalence of the Four-Variable Hessian and Planar Jacobian Conjectures,'' hexagonmath.org preprint 2611.00156v1 (not an arXiv identifier), November 6, 2026; v2, November 16, 2026.
+\bibitem{ValetteValette2014} A.\ Valette and G.\ Valette, ``On the geometry of polynomial mappings at infinity,'' \emph{Ann.\ Inst.\ Fourier (Grenoble)} 64(5) (2014), 2147--2163 (cf.\ \href{https://arxiv.org/abs/1007.2394}{\texttt{arXiv:\nolinkurl{1007.2394}}}).
+\bibitem{VGG2017} C.\ Valqui, J.\ A.\ Guccione, and J.\ J.\ Guccione, ``On the shape of possible counterexamples to the Jacobian conjecture,'' \emph{J.\ Algebra} 471 (2017), 13--74; \href{https://arxiv.org/abs/1401.1784v3}{\texttt{arXiv:\nolinkurl{1401.1784v3}}}.
+\bibitem{vdE2000} A.\ van den Essen, \emph{Polynomial Automorphisms and the Jacobian Conjecture}, Progress in Mathematics 190, Birkhäuser, 2000.
+\bibitem{vdE2026} A.\ van den Essen, ``An elementary way to find a counterexample to the Jacobian Conjecture,'' \href{https://arxiv.org/abs/2609.17795}{\texttt{arXiv:\nolinkurl{2609.17795}}}, September 2026.
+\bibitem{Vitushkin1971} A.\ G.\ Vitushkin, ``Certain examples in connection with the problems about polynomial transformations of $\mathbb{C}^n$,'' \emph{Math.\ USSR-Izv.}\ 5 (1971), 278--288.
+\bibitem{Wang1980} S.\ S.-S.\ Wang, ``A Jacobian criterion for separability,'' \emph{J.\ Algebra} 65 (1980), 453--494.
+\bibitem{Wright1997} D.\ Wright, ``Affine surfaces fibered by affine lines over the projective line,'' \emph{Illinois J.\ Math.}\ 41(4) (1997), 589--605, \href{https://doi.org/10.1215/ijm/1256068982}{doi:\nolinkurl{10.1215/ijm/1256068982}}.
+\bibitem{Zoladek2008} H.\ Żołądek, ``An application of Newton--Puiseux charts to the Jacobian problem,'' \emph{Topology} 47(6) (2008), 431--469.
+
+\end{thebibliography}
+
+\end{document}
