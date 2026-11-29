@@ -34,3 +34,7 @@ The figure files were already in colour (measured: every figure has saturated pi
 
 ## 2026-11-26 — DOIs added (bibliography only)
 DOIs added to five references that had none: Stothers 1981 (10.1093/qmath/32.3.349), Moh 1983 (10.1515/crll.1983.340.140), Białynicki-Birula–Rosenlicht 1962 (10.1090/S0002-9939-1962-0140516-5), Formanek 1987 (10.1007/BF01210711), van den Essen 2000 (10.1007/978-3-0348-8440-2). Each resolves via the doi.org handle API and its Crossref title/author/year match the entry. Moh page range left as 140–212 (Crossref says 140–213; unverified against a scan). No text change; rebuilt clean, 109 pp., 0 errors/undefined/missing characters.
+
+## 2026-11-28/29 — topology-report format and keyword line
+- `b463bbe`: bold author, magenta link block, header/footer labels, geometry, title sizes (Brandon, 2026-11-28 19:01 CST).
+- `290a1b6`: keyword line under the subtitle.
