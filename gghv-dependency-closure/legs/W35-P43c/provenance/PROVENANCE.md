@@ -1,0 +1,112 @@
+# provenance (UM-2.4p) W35-P43c
+
+date: 2026-11-29T17:42:36Z
+
+## binaries
+e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550  /home/brandonmccrary_research2_gmail_c/toolchain/bin/lean
+ccef1bfe9bfeecea65137d94a69033c1a89f360711f50fa3178e7ba3e696fcbe  /home/brandonmccrary_research2_gmail_c/toolchain/bin/leanchecker
+/home/brandonmccrary_research2_gmail_c/toolchain/bin/lean 9024
+/home/brandonmccrary_research2_gmail_c/toolchain/bin/leanchecker 51080
+
+## version probe
+Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+
+## inputs (sources)
+b2089cc9b8c52900591d673bc128070042c69f36d9a454e4a4eb906def48f03e  lean/W35P43c/Ax.lean
+ef5333474f19a993ba84a6cbabb3e412cccf049a246bb27753e7980364d635f2  lean/W35P43c/Items.lean
+402251aa1f3ba9de1d0330ecfaca4af37a664b0f1dc2379ae928d7d9df0eff35  lean/W35P43c/Poly.lean
+f470d75e5902292026f54adfa7ea0c2d3bc1f5d0af2d5b874ffed07b96cb95ee  lean/W35P43c/Query.lean
+58a48c07ff47d3e690323160fe5936f1130aec9ddc05e4341ad1c899c1d64cd6  lean/W35P43c/Red.lean
+5acce74f4699adcba2846897f08bd769932482b8bee2ec3124c53b801e6c4b3b  plants/W35P43cP/PA.lean
+505823c41f51acf8a32ca17e3b6b929351a11dbc7b81ed5d3359a76ad785ebcc  plants/W35P43cP/PB.lean
+4528eb51342430247cd1df422ddab2114e391706662226263cab46bcee4bd44a  plants/W35P43cP/PC.lean
+422c3b768503cee403d0c0e3a3c1d7b39e8020306c818541ff3be73c184d2c54  plants/W35P43cP/PD.lean
+41d42bb0486cb922fc782e5b3f2b81fd39c80f0259eeea7ed90b15f917d63ecb  plants/W35P43cP/PE.lean
+34792d32df62043b0e49f63eed6438960c92dfcb911318d0b798fc19b481e5d8  plants/W35P43cP/PF.lean
+fb7223ca9ac80d0fb66b2bfc65bdbfb0a906208bbd21302f6276d15dbcb6ad61  plants/W35P43cP/PG.lean
+e3fda5bf89a10c84c28c8dbed1817c2e9a0f899afa12f281bd11bc63de710ddd  code/axparse.py
+531e75ea2b6d577a184a51275346ccb50ac5505409f84f7477fd777fcc32384d  code/build.sh
+dfd2741900483ee015b8abcf48719a25c35e34e683c0596ecaf3cbbf3bff8601  code/cap.py
+2a935c98193f1e24cbc7386caebd4b72fd188fc9cb2ebc2a6abfce9d07748bdc  code/gate.sh
+3bd129619e68123632c1c0409167ff0d2f614b22de637238841004e39d2c1e92  code/launch.sh
+28528a37f8213d78e754c51459de00683794bf305b297fdc989d652454ab07ba  code/lcplant.sh
+ee12519b1b1488aeb4d432af4e6bda963c4c2b7c9864bcaf0207531eee5d94fb  code/seq.sh
+
+## outputs
+02e148d49307254d43f7da8b6db6c16bd0abdd4831cd9ecd66dc16e7c337135b  build/W35P43c/Items.olean
+acbd76578b6a05707a2dea760316e701030afaa3216d17398f3ba4b3e7b3dfcd  build/W35P43c/Poly.olean
+9f4250e7b1f1ad4b5b3571dbca84adbe92c2b730a8ef7ae111970dfe4e26ecbf  build/W35P43c/Query.olean
+6a3535f5d5794f2e4f9c28435ed2e13c0df0fe3f712bc646dde5ac76f7748c24  build/W35P43c/Red.olean
+7ddb7d8cc07700d2ecb5c8fd826776673eeedfa542385586e8f9fc992d227695  plants/build/W35P43cP/PG.olean
+
+## logs
+2eba3da571800c71f853315283351bd8451b16998b7e218e7e1c792834ec333c  logs/ax.log
+108e30e9d9dd46c19e5f77aed3425af98aa3ac12e47f24848273c8e426f2a1b8  logs/ax_build.log
+b5d79a0ae219f02b0e0f004aeeeb580d73315e8143c8873a75c78eb8df313358  logs/ax_verdict.log
+1c935a0000441534909ee85878acc097b375c53ddc80c6430608e8272655ab94  logs/b_Items.log
+3213283e41a9b44cffc0cf6ac3ac30ef1be9b547fa199cd72b6657d44c1ca6c8  logs/b_Poly.log
+62877e87431548c07edc8626790f673ffad2bd9eaa5a9b10c7cc03b118521d97  logs/b_Query.log
+f832c816ec7840a9d2eda6e511a162282ab290109bd8265180e1c144d100fa90  logs/b_Red.log
+4c0206fe7ee9f7e63f34054e46fa00794004a2e38e48192f890ac577183f4957  logs/lc_W35P43c_Items.log
+31bf9d25f2e8c7394ea5113e69deccfddaf7d3105b571df5f2a5b0482ea58b0d  logs/lc_W35P43c_Poly.log
+c782d4ced51c236061ec3c86b24647dae1bbf4c1ecc82f5969bbcdebdf09c050  logs/lc_W35P43c_Red.log
+21e9cc7bee34c020c0fa1595f772842a95f76257a4234f1d9e2bd98e1ed82b38  logs/lc_plant_PG.log
+dd9e250f8ce9989b64a181ec6d994c982c5824eac71bd88519bd979a85812969  logs/lc_summary.log
+9a846e9e7a0ffe2d4bf32e40cc6a68d03508483b4a27ad18160a8633fc721299  logs/p_PA.log
+3100fd555f5702bf2fb777589b0e03a5cc1d0d50a3daa02513b17f7e041100b5  logs/p_PB.log
+00f991fad9806ae38631528b3d15f4bf25390bf195395e013e2b5cd2c8cf3696  logs/p_PC.log
+557c32e15fc89eea09d05eeb10da2dc0ba25ab5ef1acfe95e404fcaba2bff115  logs/p_PD.log
+9df7b3cf988903b0d70bcd0ac86d3dae39f87ffccd6b45d336235b2ae4b2b7e1  logs/p_PE.log
+097ae6ef099b83dc1dd2366bb6fc3cd447ce380561bc4100bebd6509b703c077  logs/p_PF.log
+db3f61696f6dc89514531c593bfb3cfa54d5abd3d8ebc8dd4098148dd01e356c  logs/p_PG.log
+141f05bb9dd34a69724049a3927de65014fe1d26cc8bfbb2245be93b4a1f2487  logs/scan_main.log
+953aa2ace9c1abd50c157c45de54bf755e1fe38c5e2d551605d56c88efb433c4  logs/scan_plants.log
+6c732e520c82be6b6cd334ab620c358daa7e36e0cc2fc8b927d6f0f6a7812657  logs/seq_r1.log
+05b72bc4361d2c879d3818e908f9d35738c8216f9c74826d03373d6929395b13  logs/seq_r2.log
+3ae2778964252e6a4f08074b183372216a9d319c1bd1ea76ad1db1836eb6e0df  logs/seq_r3.log
+8bb46628333e268cde9ef63c5e725dd0bafeee15876052138e7c5dbf193df02d  logs/seq_r4.log
+1d1f14c7859770689b0df2bbbd0d42af920050c29ec681779b0627ced60a1ad8  logs/seq_r5.log
+fe31fa7198f015435e4606ecc543ca4c799eb0a0077338705659dadb88bc4307  logs/seq_r6.log
+a0c9fa265b8669ee747c74447cfb732560c3140ab5c3d4a4ed207c53a6b3c055  logs/seq_r7.log
+971bec40ca762911e825c4b8ca3151334ed8d219d495f70082222c0ada1c78ea  logs/seq_r8.log
+
+## observed exit codes
+logs/b_Items.log EXIT=0 PEAK_PRIV_KB=568016 WALL_S=6.0 CAP_KB=12582912 KILLED=False
+logs/b_Poly.log EXIT=0 PEAK_PRIV_KB=524012 WALL_S=134.1 CAP_KB=12582912 KILLED=False
+logs/b_Query.log EXIT=0 PEAK_PRIV_KB=513912 WALL_S=17.1 CAP_KB=12582912 KILLED=False
+logs/b_Red.log EXIT=0 PEAK_PRIV_KB=501784 WALL_S=6.0 CAP_KB=12582912 KILLED=False
+logs/p_PA.log EXIT=0 PEAK_PRIV_KB=333400 WALL_S=4.0 CAP_KB=12582912 KILLED=False
+logs/p_PB.log EXIT=0 PEAK_PRIV_KB=343328 WALL_S=4.0 CAP_KB=12582912 KILLED=False
+logs/p_PC.log EXIT=1 PEAK_PRIV_KB=347748 WALL_S=5.0 CAP_KB=12582912 KILLED=False
+logs/p_PD.log EXIT=1 PEAK_PRIV_KB=323160 WALL_S=4.0 CAP_KB=12582912 KILLED=False
+logs/p_PE.log EXIT=1 PEAK_PRIV_KB=351836 WALL_S=4.0 CAP_KB=12582912 KILLED=False
+logs/p_PF.log EXIT=1 PEAK_PRIV_KB=368228 WALL_S=4.0 CAP_KB=12582912 KILLED=False
+logs/p_PG.log EXIT=0 PEAK_PRIV_KB=468284 WALL_S=5.0 CAP_KB=12582912 KILLED=False
+logs/ax_build.log EXIT=0 PEAK_PRIV_KB=323168 WALL_S=4.0 CAP_KB=12582912 KILLED=False
+AX_EXIT=0
+W35P43c.Poly LC_EXIT=0
+W35P43c.Items LC_EXIT=0
+W35P43c.Red LC_EXIT=0
+GATEDONE
+LC_EXIT=1
+SCAN_MAIN_HITS=0
+SCAN_PLANT_HITS=3
+
+## heavy.txt
+PRE 2026-11-29T17:21:48Z seq.sh r1 full MODS=Poly Items Ax budget=12GiB-cap(cap.py PRIV_CAP_KB=12582912)<=20GB df=21177974784 mem=60236876
+PID 551133 2026-11-29T17:21:52Z seq.sh r1 full
+PRE 2026-11-29T17:26:51Z seq.sh r2 full MODS=Poly Items Ax budget=12GiB-cap(cap.py PRIV_CAP_KB=12582912)<=20GB df=21177368576 mem=59496080
+PID 561789 2026-11-29T17:26:54Z seq.sh r2 full
+PRE 2026-11-29T17:28:02Z seq.sh r3 full MODS=Poly Items Ax budget=12GiB-cap(cap.py PRIV_CAP_KB=12582912)<=20GB df=21174304768 mem=56639636
+PID 565487 2026-11-29T17:28:05Z seq.sh r3 full
+PRE 2026-11-29T17:33:24Z seq.sh r4 full MODS=Items Red Ax budget=12GiB-cap(cap.py PRIV_CAP_KB=12582912)<=20GB df=21169156096 mem=60704856
+PID 576718 2026-11-29T17:33:27Z seq.sh r4 full
+PRE 2026-11-29T17:34:49Z seq.sh r5 full MODS=Items Red Ax budget=12GiB-cap(cap.py PRIV_CAP_KB=12582912)<=20GB df=21168984064 mem=59068604
+PID 579633 2026-11-29T17:34:52Z seq.sh r5 full
+PRE 2026-11-29T17:35:38Z seq.sh r6 full MODS=Items Red Ax budget=12GiB-cap(cap.py PRIV_CAP_KB=12582912)<=20GB df=21168963584 mem=59036584
+PID 581291 2026-11-29T17:35:41Z seq.sh r6 full
+PRE 2026-11-29T17:38:17Z seq.sh r7 full MODS=Red Ax budget=12GiB-cap(cap.py PRIV_CAP_KB=12582912)<=20GB df=21159211008 mem=64994212
+PID 587601 2026-11-29T17:38:20Z seq.sh r7 full
+PRE 2026-11-29T17:40:25Z seq.sh r8 full MODS=Query budget=12GiB-cap(cap.py PRIV_CAP_KB=12582912)<=20GB df=21158187008 mem=64429152
+PID 592855 2026-11-29T17:40:28Z seq.sh r8 full
+PRE 2026-11-29T17:41:56Z lcplant.sh PG v3 budget=12GiB-cap df=21144166400
