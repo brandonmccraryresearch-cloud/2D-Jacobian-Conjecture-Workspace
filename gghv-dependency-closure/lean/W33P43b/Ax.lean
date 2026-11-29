@@ -1,0 +1,35 @@
+import W33P43b.Agree
+import W33P43b.Own.Edge
+#print axioms W33P43b.Own.heightRootP
+#print axioms W33P43b.Own.edgeHasRoot_of_heightRoot
+#print axioms W33P43b.Own.expo_le
+#print axioms W33P43b.Own.expo_inj
+#print axioms W33P43b.Own.lhom_coeff_expo
+#print axioms W33P43b.Own.lhom_pre
+#print axioms W33P43b.Own.pn_lhom
+#print axioms W33P43b.Own.mem_PSub_iff_support
+#print axioms W33P43b.Own.mem_PSub_iff_range
+#print axioms W33P43b.Own.lhomP_mem
+#print axioms W33P43b.Own.half_mem
+#print axioms W33P43b.Own.half_not_range
+#print axioms W33P43b.Own.lhom_two_ne_one
+#print axioms W33P43b.Own.own_exists_root_ram
+#print axioms W33P43b.Own.own_exists_root_mem_subfield
+#print axioms W33P43b.Own.isAlgClosed_own_of_ramBoundN
+#print axioms W33P43b.Own.isAlgClosed_ownPuiseux
+#print axioms W33P43b.Agree.agree_toHahn
+#print axioms W33P43b.Agree.agree_subfield
+#print axioms W33P43b.Agree.agree_type
+#print axioms W33P43b.Agree.agreeEquiv_val
+#print axioms W33P43b.Agree.agree_algebraMap
+#print axioms W33P43b.Agree.mem_subfield_iff_support_own
+#print axioms W33P43b.Agree.same_stmt_mem_subfield_iff_support
+#print axioms W33P43b.Agree.agree_mem_support_prop
+#print axioms W33P43b.Agree.agree_root_prop
+#print axioms W33P43b.Agree.exists_root_mem_subfield_own
+#print axioms W33P43b.Agree.same_stmt_exists_root
+#print axioms W33P43b.Agree.agree_isAlgClosed_iff
+#print axioms W33P43b.Agree.isAlgClosed_puiseux_own
+#print axioms W33P43b.Agree.same_stmt_isAlgClosed
+#print axioms W33P43b.Agree.own_root_from_cureton
+#print axioms W33P43b.Agree.false_agreement_refuted
