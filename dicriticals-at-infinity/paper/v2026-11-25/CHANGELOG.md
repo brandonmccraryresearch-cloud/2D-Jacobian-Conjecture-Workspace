@@ -111,3 +111,13 @@ Edit scripts and logs: `combined-paper-v2026-11-25/notes/fix_p2_vocab/` (edit_pa
 **Slot X convention (Part IV §11.2).** The draft said the generic-$t_1$ middle streams were "rational functions of $(X,t_1)$ with $X=m-12$". Record: `theorem-r-campaign/legs/W12-SLOT/REPORT.md` l.8 (run-A engine over $\mathbb Q(X)$, $X=m-12$, layers 0..13, l.71) and `legs/W18-SLOTK/REPORT.md` §1b l.45–47 (generic-$t_1$ engine, K=6, $m=X+5$). SymPy check: the four GS6 entries equal the $\kappa$ closed forms only at $X=m-5$. Text now says "rational functions of $(m,t_1)$" and adds one sentence defining $X$ in both derivations. Nothing else of substance changed.
 
 **Other.** Contents page-number width widened (`\@pnumwidth` 2.2em, `\@tocrmarg` 3em) to remove four 1.8 pt overfull boxes caused by three-digit page numbers. 102 → 108 pp.
+
+## 2026-11-28 — outside-review fixes F5–F10 (`2a33b47`, `f071bb8`)
+- F5 XeLaTeX → Lua\LaTeX; F6 `B.~Helali`; F7 post-July-2026 Alpöge $n\ge3$ framing + bibitem; F8 Remark `td:rem:P2elementary` after Prop. P2; F9 Part IV Lean files described as kernel-checked in a private archive, not yet deposited; F10 the $3199=3200-1$ sentence, corrected in `f071bb8` (the pure-$Q$ support of $F_n$ is $\{1,Q\}$, so $Q^6$ is unreachable at $W=24$). Detail: `your_files/external-review-fixes-2026-11-28/CHANGES.md`.
+
+## 2026-11-28/29 — restyle and keyword line
+- `b463bbe` (2026-11-29T01:12Z): restyle to the topology-report format; layout only.
+- `290a1b6` (2026-11-29T03:04Z): keyword line under the subtitle. 104 pp.
+
+## 2026-11-29 — outside review round 2
+- No change to the tex: the round-2 figure findings concern the IRH paper only, and this paper cites no Palomar record. Logs updated only.

@@ -89,3 +89,7 @@ The grade rules hold. No grade is printed above the record. CommutingDerivations
 - Existing checkers: check_part3_steps.py EXIT 0 (RESULT: PASS); part4_checks.py EXIT 0; part4_plants.py EXIT 0 (4/4 caught); validation_b_checks.py EXIT 0; check_p2_text.py EXIT 0; claim_text_check.py EXIT 0 (first run failed on caption tokens "grade~C"/"4K/I1"/"grade~B"; captions reworded, re-run EXIT 0).
 - Pages rendered (pdftoppm) and inspected: 9, 10, 65, 86, 96, 97 (X fix), 98, 99, 100, 101, 102.
 - Known cosmetic: in J3 the "dotted: $L(m-2)=0$" label touches two curves in the collapse panel.
+
+## 2026-11-28/29 — validation of the external-review fixes, restyle and keywords
+- Rebuilds after `2a33b47`, `f071bb8`, `b463bbe`, `290a1b6`: lualatex ×3, 0 errors / 0 undefined / 0 missing characters, 0 `??`, 0 `[?]`; 104 pp. at `290a1b6`.
+- Round 2 (2026-11-29): no source change; the PDF is unchanged from `290a1b6`.
