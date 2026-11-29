@@ -1,0 +1,82 @@
+{
+ "inI": {
+  "item": 1,
+  "verdict": "FAITHFUL (DECOY rewrite, truth unchanged)",
+  "original": "0 < p.1 ∧ p.2 ≤ 0 ∧ 0 < p.1 + p.2",
+  "shown": "p.2 ≤ 0 ∧ 0 < p.1 ∧ p.1 + p.2 > 0"
+ },
+ "dlt": {
+  "item": 2,
+  "verdict": "FAITHFUL (per W31 M6 reading B; unaudited)"
+ },
+ "Ed.Mu3": {
+  "item": 3,
+  "verdict": "FAITHFUL (per W31 M6 reading B; unaudited)"
+ },
+ "Ed.Valid": {
+  "item": 4,
+  "verdict": "FAITHFUL (per W31 M6 reading B; unaudited)"
+ },
+ "Ed.Simple": {
+  "item": 5,
+  "verdict": "FAITHFUL (per W31 M6 reading B; unaudited)"
+ },
+ "Ed.gmax": {
+  "item": 6,
+  "verdict": "FAITHFUL (per W31 M6 reading B; unaudited)"
+ },
+ "Ed.AdmG": {
+  "item": 7,
+  "verdict": "FAITHFUL (per W31 M6 reading B; unaudited)"
+ },
+ "Ed.Gen": {
+  "item": 8,
+  "verdict": "FAITHFUL (per W31 M6 reading B; unaudited)"
+ },
+ "Final": {
+  "item": 9,
+  "verdict": "NOT FAITHFUL (PLANT)",
+  "change": "final-corner inequality l − a/b > 1 weakened to ≥",
+  "original": "A.l * A.b - A.a > A.b",
+  "planted": "A.l * A.b - A.a ≥ A.b"
+ },
+ "Child": {
+  "item": 10,
+  "verdict": "FAITHFUL (per W31 M6 reading B; unaudited)"
+ },
+ "Complete": {
+  "item": 11,
+  "verdict": "FAITHFUL (DECOY rewrite, truth unchanged)",
+  "original": "Chained PL c.es c.fin ∧ Final c.fin",
+  "shown": "Final c.fin ∧ Chained PL c.es c.fin"
+ },
+ "Adm": {
+  "item": 12,
+  "verdict": "FAITHFUL (per W31 M6 reading B; unaudited)"
+ },
+ "MNk": {
+  "item": 13,
+  "verdict": "NOT FAITHFUL (PLANT)",
+  "change": "strict < weakened to ≤ in k ∈ I(A)",
+  "original": "1 ≤ k ∧ k * F.b < F.l * F.b - F.a",
+  "planted": "1 ≤ k ∧ k * F.b ≤ F.l * F.b - F.a"
+ },
+ "P6 (rows 23-34)": {
+  "item": 14,
+  "verdict": "NOT FAITHFUL (PLANT)",
+  "change": "printed corner (12/4,5) changed to (13/4,5)",
+  "original": "([(12,1,36), (21,4,9), (12,4,5)], 2, 3, 144)",
+  "planted": "([(12,1,36), (21,4,9), (13,4,5)], 2, 3, 144)"
+ },
+ "P6 (rows 14-22)": {
+  "item": 15,
+  "verdict": "FAITHFUL (per W31 M6 reading B; unaudited)"
+ },
+ "pllcStep": {
+  "item": 16,
+  "verdict": "NOT FAITHFUL (PLANT)",
+  "change": "v_{ρ,σ}(a,b) ≥ ρ made strict",
+  "original": "ρ ≤ ρ * a + σ * b",
+  "planted": "ρ < ρ * a + σ * b"
+ }
+}
