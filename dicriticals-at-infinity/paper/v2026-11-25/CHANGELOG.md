@@ -121,3 +121,9 @@ Edit scripts and logs: `combined-paper-v2026-11-25/notes/fix_p2_vocab/` (edit_pa
 
 ## 2026-11-29 — outside review round 2
 - No change to the tex: the round-2 figure findings concern the IRH paper only, and this paper cites no Palomar record. Logs updated only.
+
+## 2026-11-29 (01:2x CST) — reader note on the Part IV Lean sources (Brandon's order)
+- Part IV, start of §1: new boxed "Note to the reader": the Lean 4 sources behind the Part IV 4K claims will be published alongside the final version; of the files cited, only the obligation-O5 development (`dicriticals-at-infinity/lean-o5-2026-11-22/`, on cloud `main` since the 2026-11-29 merge) is public now; until the rest are deposited, the other 4K grades of Part IV cannot be reproduced from a public source.
+- Part IV §1, third paragraph, and Appendix A (Software and hardware) reworded to match (the "private campaign archive" sentences replaced).
+- Check: `git grep` on cloud `main` f87916a found none of the Part IV Lean namespaces (W6B, W9*, W10*, W12*, W13*, W14*, W15*, W19*) in any public `.lean` file; `O5/O5.lean` holds `binary_form_proportional`, `binary_form_needs_g_ne_zero`.
+- Build: LuaLaTeX ×3, rc 0, 104 pp., 0 undefined references, 0 `??`, 0 `[?]`; page 80 viewed. `notes/validation_b_checks.py`: fails [].
