@@ -270,3 +270,12 @@ Every page was rendered with pdftoppm (`render_final/page-NN.png`, 80 dpi; `fina
    \vspace{4pt}{\color{borderhairline}\hrule height 0.5pt}\vspace{6pt}
  
 ```
+
+## 2026-11-28 — outside-review fixes (branch `paper/external-review-fixes-2026-11-28-topology`, local only)
+- `a503d5e`: journal source as of 2026-11-26 added unchanged. `ebfb330`: F11 define $u(f,h)$; F12 Blore attribution for the Palomar entries; F13 closed irreducible components $S_j$, empty fibre allowed. `28440e3`: Palomar bibitems state the Formal Conjectures targets; repository authorship and commits checked.
+
+## 2026-11-29 — Palomar registry records read directly (round 2)
+- Both machine-readable records fetched (`curl`, HTTP 200, `application/json`, exit 0; copies and sha256 in `research/external-review-2026-11-28/round2/`): status `registered`, Lean `v4.35.0-rc3`, kernels nanoda and con-ron, permitted axioms propext, Quot.sound, Classical.choice, challenge SHA-256 values as cited.
+- l.285: the "recorded as accepted by the Lean, nanoda and con-ron kernels … not read directly here" hedge is replaced by a direct statement from the record. Bibitems PalomarDixmier2026 and PalomarPoisson2026 now cite the JSON record URL, read date and challenge hashes instead of MathWorld/qed.bot.
+- PalomarPoisson2026 title corrected to "fc-poisson-2" (the registered title); the earlier "The Poisson conjecture is false: a Lean proof" is not the registry's title.
+- Rebuild lualatex ×3: 0 errors / 0 undefined / 0 missing characters, 0 `??`, 0 `[?]`; 23 pp.; pages 3 and 23 viewed.

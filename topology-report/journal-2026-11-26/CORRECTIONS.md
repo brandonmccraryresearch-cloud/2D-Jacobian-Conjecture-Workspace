@@ -411,3 +411,11 @@ provides a concrete benchmark for Borisov's geometry; since that framework sits 
 - The three opening paragraphs (main.tex l.317/319/321) moved verbatim, with CORR-10 applied, into the `abstract`, followed by hrule + table of contents + new page.
 - All other style (colours, titlesec, fancyhdr, captions, figframe, tcolorboxes, TikZ) and every FIX-1..FIX-10 kept unchanged.
 - FIX-11 (layout only): Noto Sans is wider than the previous font, so Table 1 no longer fits beside text and moves to a float page. Added `\clearpage` before Subsection 4.6 so its heading is not orphaned from Table 1, `placeins` with a `\FloatBarrier` before Section 5 so the table stays inside Section 4, and top-aligned float pages (`\@fptop=0pt`). Page 17 ends part-empty as a result.
+
+## CORR-26 — Palomar records read directly (2026-11-29)
+Old (l.285): "recorded as accepted by the Lean, nanoda and con-ron kernels; … as reported by Wolfram MathWorld and qed.bot; the registry record itself was not read directly here".
+New: "status `registered`, built with Lean `v4.35.0-rc3` and rechecked by the independent nanoda and con-ron kernels, permitted axioms propext, Quot.sound and Classical.choice, as stated in the registry's machine-readable record".
+Reason: both JSON records load (HTTP 200) and match. Note: the record lists nanoda and con-ron as kernels; Lean is the build toolchain.
+
+## CORR-27 — PalomarPoisson2026 title (2026-11-29)
+Old: "The Poisson conjecture is false: a Lean proof". New: "fc-poisson-2" (title as registered). Source: `PALOMAR-2026-11-01-000002-v1.json`, field `title`.
