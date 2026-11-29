@@ -1,6 +1,6 @@
 % !TEX program = lualatex
 \documentclass[a4paper,11pt]{article}
-\usepackage[a4paper,top=2.5cm,bottom=2.4cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage[a4paper, top=2.2cm, bottom=2.2cm, left=1.7cm, right=1.7cm]{geometry} % restyle 2026-11-28: topology-report geometry
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{fontspec}
 \usepackage{unicode-math}
@@ -20,8 +20,8 @@
 \usepackage{caption}
 \usepackage{hyperref}
 \newcommand{\JSshorttitle}{The GGHV Normal Forms at $(72,108)$ and Theorem~R}
-\newcommand{\JSauthor}{B.\ D.\ McCrary}
-\newcommand{\JSfootline}{Edition of November 25, 2026}
+\newcommand{\JSauthor}{Certified Computational Study}
+\newcommand{\JSfootline}{Elimination of the GGHV Normal Forms at $(72,108)$ \& Local Obstructions for Theorem~R}
 % Allow long filenames to break across lines
 \newcommand{\filename}[1]{\texttt{\seqsplit{#1}}}
 % fvextra Verbatim for Lean listings (Unicode-safe, keeps characters in order)
@@ -183,9 +183,9 @@
 % ---- abstract in a light panel ---------------------------------------------
 \newtcolorbox{jsabstractbox}{enhanced, breakable, colback=bgsubtle,
   colframe=bgsubtle, boxrule=0pt, arc=2pt, borderline west={2.2pt}{0pt}{trueaccent},
-  left=10pt, right=10pt, top=8pt, bottom=8pt}
+  left=10pt, right=10pt, top=6pt, bottom=6pt}
 \renewenvironment{abstract}
-  {\begin{jsabstractbox}{\small\bfseries\color{truetext}\MakeUppercase{Abstract}\par}\vspace{3pt}\small}
+  {\begin{jsabstractbox}{\small\bfseries\color{truetext}\MakeUppercase{Abstract}\par}\vspace{2pt}\small\linespread{1.0}\selectfont}
   {\end{jsabstractbox}}
 
 % ---- title block ------------------------------------------------------------
@@ -195,10 +195,10 @@
   {\color{trueaccent}\hrule height 2.2pt}\vskip 0.3em
   {\color{borderhairline}\hrule height 0.4pt}\vskip 1.6em
   \begin{center}%
-    {\LARGE\bfseries\color{inkprimary}\@title\par}\vskip 1.4em
-    {\normalsize\color{inkprimary}\lineskip .5em\begin{tabular}[t]{c}\@author\end{tabular}\par}\vskip 1em
+    {\LARGE\bfseries\color{inkprimary}\@title\par}\vskip 0.9em
+    {\normalsize\color{inkprimary}\lineskip .5em\begin{tabular}[t]{c}\@author\end{tabular}\par}\vskip 0.5em
     {\small\color{inksecondary}\@date\par}%
-  \end{center}\par\vskip 1.2em}
+  \end{center}\par\vskip 0.4em}
 \makeatother
 
 \makeatletter\renewcommand\@biblabel[1]{\textcolor{truetext}{[#1]}}\makeatother
@@ -220,8 +220,9 @@
 \protected\def⊆{\ifmmode\subseteq\else{\notosansmath\char"2286}\fi}
 \catcode`\ₐ=\active
 \protected\defₐ{\ifmmode{}_{\mathrm{a}}\else{\notosans\char"2090}\fi}
-\setlength{\parskip}{0.55em}
-\linespread{1.06}
+% restyle 2026-11-28: paragraph layout of the topology report
+\setlength{\parskip}{6pt}
+\linespread{1.08}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{3em}
 
@@ -266,17 +267,23 @@
 
 
 \begin{document}
+\pagecolor{surface}
+\color{inkprimary}
+\linespread{1.08}\selectfont
 
-\title{{Elimination of the GGHV Normal Forms at Degree~Pair $(72,108)$, and Local Obstructions for Theorem~R}\\[0.6em]
-\large A certified computational study in four parts}
-\author{Brandon D. McCrary\\[0.25em]
+% ==============================================================================
+% TITLE BLOCK (restyle 2026-11-28): same format as the topology report
+% ==============================================================================
+\title{\textbf{\huge Elimination of the GGHV Normal Forms at Degree~Pair $(72,108)$, and Local Obstructions for Theorem~R}\\[0.6em]
+\Large A Certified Computational Study in Four Parts}
+\author{\textbf{Brandon D. McCrary}\\[0.25em]
 \textit{Independent Researcher}\\[0.25em]
 \href{https://orcid.org/0009-0008-2804-7165}{ORCID: 0009-0008-2804-7165}\\[0.6em]
-\small Computation, Lean and \LaTeX{} source:\\
-\href{https://github.com/brandonmccraryresearch-cloud/2D-Jacobian-Conjecture-Workspace}{\nolinkurl{github.com/brandonmccraryresearch-cloud/}}\\
-\href{https://github.com/brandonmccraryresearch-cloud/2D-Jacobian-Conjecture-Workspace}{\nolinkurl{2D-Jacobian-Conjecture-Workspace}}}
+{\small \parbox{0.92\textwidth}{\centering \textbf{Computation, Lean and \LaTeX{} Source:}\\
+{\color{neonmagenta}\hypersetup{urlcolor=neonmagenta}\href{https://github.com/brandonmccraryresearch-cloud/2D-Jacobian-Conjecture-Workspace}{\nolinkurl{https://github.com/brandonmccraryresearch-cloud/2D-Jacobian-Conjecture-Workspace}}}}}}
 \date{Parts I--III first drafted September 28 -- October 1, 2026; combined edition October 22, 2026; revised November 4 and November 22, 2026; this edition November 25, 2026}
 \maketitle
+\thispagestyle{fancy}
 
 \begin{abstract}
 A Keller map is a polynomial map $(P,Q)$ of the plane over a field of characteristic $0$ whose Jacobian determinant $[P,Q]=P_xQ_y-P_yQ_x$ is a nonzero constant, and the planar Jacobian conjecture asserts that every such map is invertible. Guccione, Guccione, Horruitiner and Valqui raised the lower bound for the degree of a counterexample from $100$ to $108$, leaving open only the degree pair $(72,108)$, and reduced that pair to two normal forms for the Newton polygons of $P$ and $Q$ \cite{GGHV}. In Part~I we prove that the normal form of their case~(2), after their change of variables, admits no polynomials with $[P,Q]=\lambda x^2$ and $\lambda\ne0$. The bracket equation splits into five layers; the top layer is the Davenport--Stothers equation, whose solutions are classified by Belyi maps, and the lower layers are linear systems of known rank. In Part~II we prove the same for the normal form of their case~(1): a descent through the layers reduces the bracket equation to twelve polynomial equations over a quintic number field, and these have no solution. Both results are theorems of Lean~4 whose only axioms are the three standard ones. They exclude $(72,108)$ only on the hypothesis that GGHV's Proposition~4.3 is correct and exhaustive.
@@ -284,10 +291,7 @@ A Keller map is a polynomial map $(P,Q)$ of the plane over a field of characteri
 Part~III studies the pencil $\lambda P+\mu Q$ of a Keller map and its dicritical divisors at infinity. An earlier claim that no Keller map has two dicritical divisors is false and is withdrawn. The corrected statement, Theorem~R, asserts at most one dicritical divisor at infinity; it is equivalent to the planar Jacobian conjecture and is open. We prove that the line at infinity and every first blow-up at infinity are not dicritical, so that a dicritical at infinity lies at depth at least $2$, and we record the remaining obligations. Part~IV reports work of November 2026 on those obligations: the elimination of degree $(56,84)$ in the kernel, a gap at $\lambda=0$ in a published argument at degree $84$ and its exclusion, kernel proofs of results of van den Essen's Chapter~10 including a refutation of one part as printed, the status of the remaining rows of the enumeration, a formal proof of the classical fact that proper Keller maps are automorphisms, and a reduction of the last configuration to a case left open by Wright. Every claim carries an evidence grade, explained in Appendix~\ref{app:methods}. Theorem~R, and with it the conjecture, remains open.
 \end{abstract}
 
-\vspace{0.6cm}
-{\color{borderhairline}\hrule height 0.6pt}
-\vspace{0.6cm}
-
+\clearpage % restyle 2026-11-28: contents start on page 2, as in the topology report
 \tableofcontents
 \newpage
 
@@ -635,7 +639,7 @@ a_{1,0}=a_{8,14}=1,
 and we leave $a_{8,16}$ free. This fixes $\rho$ and $\varepsilon^7$ but not $\varepsilon$ itself: the remaining one-dimensional torus acts through the $y$-weight grading of the layer decomposition (\S\ref{ab:sec:layers}), and its finite subgroup $\mu_7$ of seventh roots of unity gives $7$ chart points in each torus orbit.
 
 \begin{remark}[Lean chart normalization]
-The Lean formalization uses chart coordinates $(a_1,\dots,a_7,b_0,\dots,b_9)$ for $\alpha=A_2/u=1+a_1u+\dots+a_7u^7$ and $\beta=B_3/u^2=b_0+b_1u+\dots+b_9u^9+u^{10}$, with the torus normalization $a_7^3 b_0^2 = 1$ (see \texttt{ChartClassification} in \filename{Jacobian/BranchAbChart.lean}). Once $\alpha_0=1$ and $\beta_{10}=1$ are fixed, the remaining scaling $u\mapsto\kappa u$, followed by the rescaling that restores $\beta_{10}=1$, multiplies $a_i$ by $\kappa^i$ and $b_k$ by $\kappa^{k-10}$. So it acts on $a_7$ with weight~$7$, on $b_0$ with weight~$-10$, and on $a_7^3 b_0^2$ with weight $3\cdot7+2\cdot(-10)=1$. The condition $a_7^3 b_0^2 = 1$ therefore fixes $\kappa$ completely, with no seventh-root ambiguity: the Lean chart meets each torus orbit exactly once, giving $5$ points rather than $35$. The chart~\eqref{ab:eq:normalization} meets each orbit $7$ times. The two charts are related by a torus element that requires a seventh root.
+The Lean formalization uses chart coordinates $(a_1,\dots,a_7,\allowbreak b_0,\dots,b_9)$ for $\alpha=A_2/u=1+a_1u+\dots+a_7u^7$ and $\beta=B_3/u^2=b_0+b_1u+\dots+b_9u^9+u^{10}$, with the torus normalization $a_7^3 b_0^2 = 1$ (see \filename{ChartClassification} in \filename{Jacobian/BranchAbChart.lean}). Once $\alpha_0=1$ and $\beta_{10}=1$ are fixed, the remaining scaling $u\mapsto\kappa u$, followed by the rescaling that restores $\beta_{10}=1$, multiplies $a_i$ by $\kappa^i$ and $b_k$ by $\kappa^{k-10}$. So it acts on $a_7$ with weight~$7$, on $b_0$ with weight~$-10$, and on $a_7^3 b_0^2$ with weight $3\cdot7+2\cdot(-10)=1$. The condition $a_7^3 b_0^2 = 1$ therefore fixes $\kappa$ completely, with no seventh-root ambiguity: the Lean chart meets each torus orbit exactly once, giving $5$ points rather than $35$. The chart~\eqref{ab:eq:normalization} meets each orbit $7$ times. The two charts are related by a torus element that requires a seventh root.
 \end{remark}
 
 \subsection{Vertex conditions used}\label{ab:sec:lower-edge}
