@@ -1136,6 +1136,255 @@ To convert topology and geometry from a descriptive taxonomy into an exclusion e
 Across all four routes, the falsification criterion is sharp: any combined topological--geometric proposal must produce a global planar rigidity invariant that simultaneously eliminates Orevkov's 2001 $(+1)$-pair immersions, distinguishes $\mathbb{C}^2$ from Dubouloz--Palka pseudo-planes and Pinchuk maps, and fails in dimension three where Alpöge's iterated $\mathbb{A}^1$-bundle counterexample lives \cite{Orevkov2001,DuboulozPalka2018,SBS2026,Pinchuk1994}. Without all four discriminators, a proposed approach will inevitably hit one of the established topological or combinatorial ceilings.
 
 % ==============================================================================
+% SECTION 6 (added 2026-12-10): TOPO advances, Theorem R campaign waves 45--53
+% ==============================================================================
+
+\section{Computational Advances on the Topological Programme: Waves 45--53 of the Theorem R Campaign}
+
+This section records, with all work shown in full, what the topological (TOPO) lane of the Theorem R campaign established in waves 45--53 (December 2026). The campaign attacks the corrected dicritical statement---Theorem R, that the pencil of a Keller map has at most one dicritical divisor at infinity---which is equivalent to full $\mathrm{JC}_2$ and remains open; nothing in this section proves Theorem R or $\mathrm{JC}_2$. The TOPO lane tests one topological route toward that statement: whether the fundamental group of the complement of a curve, through its finite-index subgroups, can obstruct a hypothetical non-proper Keller map. Every claim below carries the exact grade assigned in the wave close files, under HLRE v5.1 and UM-1 v3.1; independence is I1 throughout, since all hands are the same model family. A grade of C means a single-tool (or single tool-family) computation with controls; B means two independent tools agreeing; 4K would mean a kernel-checked Lean proof, which no TOPO result here reaches. The status NOTDONE is reported as NOTDONE, never as a result. Sources are the wave close files: the campaign plan (waves 45--53), each wave's coordination STATE and ADJUDICATION, and the TOPO lane REPORT for that wave, together with the wave-53 first-principles close review. Numbers quoted as recomputed for this report were re-derived with Singular 4.4.1 and Python 3.11.16 (conda environment \texttt{jacobian-conjecture-2d}), each run exiting with code 0 and reproducing the recorded values exactly; the recomputation log is filed with the build report for this edition.
+
+\subsection{The transfer problem and its two gaps (wave 45)}
+
+Let $C \subset \mathbb{C}^2$ be a plane curve and $G = \pi_1(\mathbb{C}^2 \setminus C)$ the fundamental group of its complement. Write $M \subset G$ for the set of meridians (loops once around a component of $C$). For a subgroup $H \le G$ of finite index, define
+\begin{equation*}
+  Q_G(H) = H^{\mathrm{ab}} \big/ \langle M \cap H \rangle,
+\end{equation*}
+the abelianization of $H$ with the meridians lying in $H$ filled in (killed). The group $G$ is \emph{FC-rigid} if $Q_G(H)$ is infinite for every subgroup $H$ of index at least $2$. The working principle, labelled T2$'$ in the campaign (hand argument, grade C/I1), is that finite products of FC-rigid groups satisfying a compatibility condition $(\star\star)$ are FC-rigid. Oka--Sakamoto's theorem (literature, grade C) makes the complement group of a generic transverse union of curves a direct product, so the transverse case reduces to T1: the complement group of a one-place rational curve is FC-rigid. The non-transverse case---curves sharing a point at infinity, tangent there, or sharing a singular point---has no product structure, and the campaign attacks it through the finite probes CN, C25, CNT and NT3.
+
+The wave-45 lane tested a degeneration argument on one non-transverse union. Let $C$ be the cusp $y^2 = x^3$ and $N_t$ the nodal cubic $y^2 = (x - t)^2(x + 1)$, and put
+\begin{equation*}
+  F_t = (y^2 - x^3) \cdot (y^2 - (x - t)^2(x + 1)), \qquad t \in \mathbb{C}.
+\end{equation*}
+The nodal cubic $N_t$ has its node at $(t, 0)$ and is parametrized by $(m^2 - 1,\, m(m^2 - 1 - t))$ (lines through the node); at $t = 0$ this is $(m^2 - 1,\, m^3 - m)$. The special fibre $t = 0$ is CNT-type: the node sits at the cusp point $(0, 0)$, with three local branches there and tangent cone $y^2(y - x)(y + x)$. The general fibre $t = 1$ is CN-type: the node is at $(1, 0)$, off the cusp, with four transverse affine meetings and a shared point at infinity $[0 : 1 : 0]$.
+
+Both fibres were verified exactly in Singular 4.3.1 (wave-45 gate PASS). The tangent cone of $F_0$ is $-x^2y^2 + y^4$, factoring as $(x - y)(x + y)y^2$: three distinct tangent directions, the cusp tangent $y$ doubled, so three branches. The origin is the only affine singular point of $F_0$ (singular locus radical $(y, x)$); $N_1$ is singular only at its node $(1, 0)$. The intersection ideal $I_1$ of the two components at $t = 1$ is radical with vector-space dimension $4$: the components meet in four affine points ($x$ satisfies $x^2 + x - 1 = 0$, two values, with $y^2 = x^3$ giving two signs each), each transverse. The intersection at $t = 0$ is concentrated at the origin with multiplicity $4$. B\'ezout's theorem checks for both fibres: $4$ affine $+ 5$ at infinity $= 9 = 3 \cdot 3$. Both components pass through $[0 : 1 : 0]$ in both fibres, and $C(1, 0) = -1$, so the node is off the cusp at $t = 1$ and at the cusp point at $t = 0$. Both fibres satisfy the admissibility conditions (J) (each component is the image of $\mathbb{C}$), (C1) (neither component is isomorphic to $\mathbb{A}^1$; both are singular), and (C2) (the union is connected and $b_1 \ge 1$). This fibre data is graded C/I1. One honesty note is recorded: the $t = 1$ fibre is CN-type, not CN itself---its node is at $(1, 0)$ while CN's is at $(2, 1)$, and no affine automorphism preserving the standard cusp moves $(1, 0)$ to $(2, 1)$---but the degeneration argument needs only the family, not the exact orbit.
+
+The transfer step then fails twice over, and both failures are stated precisely rather than papered over. First, Zariski--van Kampen / Libgober degeneration gives a surjection $\varphi : G_{\mathrm{gen}} \twoheadrightarrow G_{\mathrm{sp}}$ from the general fibre's complement group to the special fibre's, with kernel $N$ normally generated by the vanishing cycles, which are meridians or conjugates of meridians. For $H_{\mathrm{sp}} \le G_{\mathrm{sp}}$ of finite index and $H_{\mathrm{gen}} = \varphi^{-1}(H_{\mathrm{sp}})$, there is a surjection $Q_{G_{\mathrm{gen}}}(H_{\mathrm{gen}}) \twoheadrightarrow Q_{G_{\mathrm{sp}}}(H_{\mathrm{sp}})$---but a surjection from an infinite group can have finite target. The transfer needs the \emph{kernel-control lemma}: for this family, $N \cap H_{\mathrm{gen}}$ is generated as a subgroup by $M \cap H_{\mathrm{gen}}$ for every finite-index $H_{\mathrm{gen}}$. That lemma is false in general, so Gap 1 is the statement that it holds for the node-into-cusp collision, and the sharpest reduced problem is to compute the vanishing cycle of that collision from the certified braid monodromy of the family and test kernel control on it. Second, the family never reaches a transverse member: the general fibre still shares $[0 : 1 : 0]$ with the cusp, so Oka--Sakamoto never applies to it either. The degeneration reduces the non-transversality (from two non-transverse loci---infinity and the cusp point---to one, infinity only) but does not eliminate it. Gap 2 is therefore the need for a pencil to a genuinely transverse union. The transfer claim (CNT under T2$'$ via this degeneration) is NOT VERIFIED; it stays OPEN. The degeneration family data is graded C/I1.
+
+The same wave replaced the T1 test case. The planned curve, the $(6, 4, 3)$ curve $f = y^6 - 2x^2y^3 + x^4 - x$, is not rational: Singular computes projective genus $3$ and an empty affine singular locus (cross-check: the semigroup is $\langle 6, 4, 3 \rangle = \langle 3, 4 \rangle$, whose genus is $(3 - 1)(4 - 1)/2 = 3$). It is rejected as a T1 test case, grade C/I1. The replacement test case is the curve $(t^4,\, t^6 + t^7)$, implicit equation
+\begin{equation*}
+  f = x^7 - x^6 + 4x^5y + 2x^3y^2 - y^4,
+\end{equation*}
+proved genus $0$ with one place at infinity and two Puiseux pairs there, $y \sim x^{3/2} + x^{7/4}$ (pairs $(2, 3)$ then $(4, 7)$), so its link at infinity is an iterated torus knot, not a torus knot. It is accepted as the T1 probe, grade C/I1, with the honest scope that it has two singular points (an origin cusp and a cusp at infinity), so it tests the ``one-place rational'' phrasing of T1, not the ``unicuspidal'' phrasing. T1 itself stays OPEN, pending a certified braid monodromy for this curve and a census with zero passes to index $6$.
+
+\subsection{Gap 2 closed: the transverse pencil (wave 46)}
+
+Wave 46 closed Gap 2 by exhibiting a pencil to a genuinely transverse union. With the same cusp $C : y^2 = x^3$, take the one-parameter family of nodal cubics
+\begin{equation*}
+  N^{(s)} : y^2 = (x - sy - 1)^2(x - sy + 1), \qquad s \in \mathbb{C}.
+\end{equation*}
+At $s = 1$ the member $N_1$ has its node at $(1, 0)$, and $C(1, 0) = -1$, so the node is not on $C$. The singular locus of $N_1$ has dimension $0$ with radical $(x - 1, y)$: the only singularity is the node $(1, 0)$, with tangent cone $Y^2 - 2(X - Y)^2$ of discriminant $8 \ne 0$. At infinity, $N_1$ passes only through $[1 : 1 : 0]$ ($N_{1h}(0, 1, 0) = 1 \ne 0$, $N_{1h}(1, 1, 0) = 0$) while $C$ passes only through $[0 : 1 : 0]$: the common infinity locus is empty (the homogeneous ideal has affine dimension $0$, i.e.\ variety $\{0\}$). The affine intersection $C \cap N_1$ has vector-space dimension $9$, and the tangency ideal has dimension $-1$: nine distinct transverse points. The $s = 0$ member $N_0$ shares $[0 : 1 : 0]$ with $C$, as expected---it is the CN-type fibre. The family's singular locus is exactly the line $(s, 1, 0)$ (dimension $1$, radical $(x - 1, y)$), and the point at infinity of $N^{(s)}$ is $[s : 1 : 0]$ for every $s$ (from the explicit homogenisation $y^2z - (x - sy - z)^2(x - sy + z)$; at $z = 0$ it is $-(x - sy)^3$). The affine tangency discriminant is the polynomial
+\begin{multline*}
+  D(s) = 644972544s^{10} + 690508800s^8 - 944453088s^6 + 575613791s^4 \\
+  + 2501335728s^2 + 2624400,
+\end{multline*}
+with $D(1) = 3470602175 \ne 0$ and $D(0) = 2624400 \ne 0$, so $s = 1$ is affine-transverse (and $s = 0$ is affine-transverse too; its non-transversality is only at infinity). Every value above was computed in Singular 4.3.1 (wave-46 gate PASS) and re-derived for this report in Singular 4.4.1, exit code 0, reproducing each number exactly, including $D(1)$ and $D(0)$. Gap 2 is CLOSED, grade B/I1 (the Singular pencil construction plus a Python census verification of the stated case list). The $s = 1$ transverse union is the positive control for the case list; a tampered case list (the transverse-pencil case removed) fails the coverage check, as it must.
+
+\subsection{The vanishing cycle: Milnor data and exact Rouch\'e bounds (wave 46)}
+
+Gap 1 stayed open in wave 46, but the vanishing cycle itself was put in hand. For $F_0 = (y^2 - x^3)(y^2 - x^2(x + 1))$ (the collision, $t = 0$) and $F_1 = (y^2 - x^3)(y^2 - (x - 1)^2(x + 1))$ (the transverse union, $t = 1$), Singular 4.3.1 gives the critical-point totals (Jacobian ideal, including off-curve Morse points) and on-curve Tjurina totals in Table~\ref{tab:topo-milnor}. All of these numbers were re-derived for this report in Singular 4.4.1, exit code 0, with every value agreeing exactly.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{4.6cm} Y Y@{}}
+  \toprule
+  \textbf{Quantity} & \textbf{Value} & \textbf{Reading} \\
+  \midrule
+  Critical total, cusp $C$ & $2$ & on-curve $+$ off-curve Morse points \\
+  Critical total, node $N_0$ & $2$ & $1$ on-curve $+ 1$ off-curve \\
+  Critical total, node $N_1$ & $2$ & as for $N_0$ \\
+  Critical total, $F_1$ & $11$ & $2 + 1 + 4$ on-curve $+$ Morse \\
+  Critical total, $F_0$ & $11$ & same total, different distribution \\
+  On-curve Tjurina total $\tau(F_1)$ & $7$ & cusp $2 +$ node $1 + 4$ transverse intersections, each quasi-homogeneous so $\mu = \tau$ \\
+  On-curve Tjurina total $\tau(F_0)$ & $9$ & collision raises the total by $2$ \\
+  Local data at the origin for $F_0$ & $\mu = 10$, $\tau = 9$ & tangent cone $y^2(y - x)(y + x)$; three branches, cusp tangent $y$ doubled \\
+  $\delta$ at the origin for $F_0$ & $6$ & $\delta = (\mu + r - 1)/2 = (10 + 3 - 1)/2$ \\
+  Singular locus of $F_1$ & $3$ minimal primes & origin, node $(1, 0)$, one Galois orbit of the $4$ transverse intersections \\
+  \bottomrule
+\end{tabularx}
+\caption{Milnor--Tjurina data for the collision $F_0$ and the transverse union $F_1$ (wave 46, Singular; re-derived for this report, Singular 4.4.1, exit code 0).}
+\label{tab:topo-milnor}
+\end{table}
+
+The reading is that $F_1$'s on-curve Milnor total is $2 + 1 + 4 = 7$ (cusp $+$ node $+$ four transverse intersections), while the collision singularity has $\mu = 10$: the deformation $F_0 \to F_1$ accounts for $7$ of the $10$ vanishing cycles, and \textbf{three cycles are attributable to the node-into-cusp collision itself}. The vanishing cycle was made explicit with exact Rouch\'e bounds (SymPy rationals). In the local model of the node of $N_t$ at $(t, 0)$, $t = 1/2$, smoothed by $\eta = 1/100$, with $g(u) = u^2(1 + t + u) + \eta$ and $u = x - t$: on $|u| = \rho = 1/5$, $|g - f| = 1/125 < 1/20 \le |f|$ for $f(u) = (1 + t)u^2 + \eta$; exactly two roots (the branch points) lie inside $|u| < 1/5$, so the preimage of the circle $|u| = 1/5$ in the $A_1$ Milnor fibre is a single circle (the sheets swap): the vanishing cycle, double-covering $|u| = 1/5$. As $\eta \to 0$ with $\rho = 2\sqrt{\eta}$ it contracts to the node point; as $t \to 0$ the support moves to the origin: the node-into-cusp cycle. The vanishing-cycle and Milnor data are graded C/I1 (Singular Milnor/Tjurina plus SymPy Rouch\'e and parametrisation checks, two tools agreeing).
+
+The same wave fixed a detail of the replacement test case: its global on-curve Tjurina total is $15$ against a local $\tau = 14$ at the origin (local $\mu = 16$, consistent with the value semigroup $\langle 4, 6, 13 \rangle$, gaps $1, 2, 3, 5, 7, 9, 11, 15$, $\delta = 8$, $\mu = 2\delta = 16$). The extra $\tau = 1$ is a second singular point, a node at $(-4, -8)$ (verified: $f(-4, -8) = 0$). The extra affine node does not affect the Puiseux pairs at infinity or the genus-$0$ / one-place data. The Tjurina global-vs-local comparison was reproduced locally in waves 47 and 48 and re-derived for this report (Singular 4.4.1, exit code 0): global $\tau = 15$, local $\tau = 14$, $\mu = 16$ at the origin, tangent cone $-x^2y^2 + y^4$ factoring as $(x - y)(x + y)y^2$.
+
+What blocked Gap 1 in wave 46 was the certificate, not the cycle: four attempts to certify the braid monodromy of $F_1$ with \texttt{cert43.py} (python-flint 0.9.0) failed at the same path-safety check (\texttt{CERTPATHUNSAFE} loop 3 edge 0, distances $3.027 \times 10^{-10}$ and $1.794 \times 10^{-10}$), and a fifth attempt, with a non-real base point $x_0 = 2 + i$, ended in a MemoryError at \texttt{cert43.py} line 223 (6 strands, 9 points, group step done). The diagnosis is that the two critical values $d_3$ and $d_6$ are both real, so for any real base point the approach segment runs along the real axis through $d_6$; a non-real base point moves the approach segments off the real axis. Without the certified braid word, the index-2 subgroup test cannot run, so Gap 1 stays OPEN with the vanishing cycle in hand. The TOPO transfer as a whole stays at the data grade C/I1.
+
+\subsection{Memory-light certified braid monodromy: the streaming route (waves 47--48)}
+
+The fifth certification attempt's MemoryError named the exact wall: \texttt{cert43.py} converts the whole vertex table $V$ of a loop's braid word with \texttt{Fraction(float)} before computing crossings, and that whole-table conversion breaches the memory cap. Wave 47 tested a memory-light route that never forms \texttt{Fraction(float)} values and streams one edge at a time, and wave 48 priced the full run exactly. The test object throughout is the replacement curve $f = x^7 - x^6 + 4x^5y + 2x^3y^2 - y^4$ (the T1 probe of \S6.1), certified from the non-real base point $x_0 = 2 + i$ with shear $\alpha = 1/10 + 1/20\,i$, since real base points put the approach segment on the real axis (wave 46).
+
+The wall was measured first on synthetic data and then on real data. On the real cusp loop ($638$ vertices, $3$ strands), the whole-table \texttt{Fraction(float)} route (FRAC), the integer route (INT, common dyadic denominator, exact integer cross-multiplication), the streaming route (STREAM, one edge at a time, $O(n)$ memory), a reconstruction route (RECON) and a float-with-rigorous-bounds route (BOUNDS) all return the same unreduced word $[1, -1, -2]$, which reduces to $[-2]$, the certified word. The headroom sweep (Table~\ref{tab:topo-wall}) states the wall exactly: whole-table conversion needs between $30{,}720$ KB and $40{,}960$ KB of headroom above the process holding $V$ for $20{,}000$ vertices at $6$ strands, while STREAM fits in at most $1{,}024$ KB of headroom. The wall is holding the whole $V$ table, not the per-entry conversion alone: the whole-table INT route breaches at the same headrooms as FRAC.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{3.4cm} Y Y Y@{}}
+  \toprule
+  \textbf{Headroom above $V$-holding process} & \textbf{FRAC (whole-table)} & \textbf{INT (whole-table)} & \textbf{STREAM} \\
+  \midrule
+  $+1{,}024$ KB (vlen $20{,}000$) & MemoryError & MemoryError & PASS, word $30997$, peak RSS $17.3$ MB \\
+  $+5{,}120$ KB & MemoryError & MemoryError & PASS, word $30997$, peak RSS $17.4$ MB \\
+  $+20{,}480$ KB & MemoryError & MemoryError & PASS, word $30997$, peak RSS $17.2$ MB \\
+  $+30{,}720$ KB & MemoryError & MemoryError & --- \\
+  $+40{,}960$ KB & PASS, peak RSS $56.3$ MB & PASS, peak RSS $48.1$ MB & --- \\
+  $+5{,}120$ KB (vlen $100{,}000$) & --- & --- & PASS, word $159243$, peak RSS $43.4$ MB \\
+  \bottomrule
+\end{tabularx}
+\caption{The memory wall for the whole-table conversion (wave 47, synthetic $V$, $n = 6$; the sweep is filed as an ungated measurement harness, since the gate fails any log containing a \texttt{MemoryError} line and the measured outcome here \emph{is} the exception).}
+\label{tab:topo-wall}
+\end{table}
+
+Wave 48 reproduced the group step locally at small NC (the number of sides of the polygon approximating each loop) and priced the full STREAM run. At NC $= 16$, the replacement curve certifies on $7$ strands with $5$ loops and $190{,}918$ vertices in total; the STREAM word matches the whole-table word on all five loops, after reduction, and the per-loop vertex counts are NC-independent to measurement precision: doubling NC from $16$ to $32$ moves every loop's count by less than $0.4\%$ and the total by $0.01\%$ ($190{,}918 \to 190{,}895$ vertices, words identical), so the NC $= 64$ total is priced at approximately $190{,}900$ vertices (largest loop approximately $55{,}600$) without running NC $= 64$. The vertex count is bisection-dominated, not polygon-dominated: the NC-gon contributes only NC $+ 4$ vertices per loop out of tens of thousands. On the real largest loop ($55{,}498$ vertices, $n = 7$), whole-table FRAC still breaches at $+122{,}880$ KB of headroom (over $2.21$ KB per vertex), whole-table INT passes only at $+122{,}880$ KB after breaching at $+81{,}920$ KB (its wall lies in $(81{,}920, 122{,}880]$ KB), and STREAM fits in at most $1{,}024$ KB at every headroom tested, with the identical word (length $39$) at every headroom. The exact price of the full STREAM run at NC $= 64$ is therefore: approximately $190{,}900$ vertices, STREAM headroom at most $1{,}024$ KB above the $V$-holding process, peak RSS of order $0.5$ GB, all far inside the local $4$ GiB cap. The full run was priced, not attempted, in wave 48: its frozen scope was small NC, and the NC $= 16 \to 32$ measurement already bounds the NC $= 64$ count to $\pm 0.5\%$.
+
+The wave-48 kill test also refined a pattern-seeker proposition rather than confirming it as stated. Loop $1$'s discriminant point is exactly $(-3.2, +0.4)$, the pre-registered node-cluster centre for the node $(-4, -8)$, and loop $3$'s point is exactly $(0, 0)$, the cusp centre, so the node loop and the cusp loop are identified with certainty. The node signature (two consecutive equal generators, $\sigma^2$) fires only on loop $1$, raw and reduced ($-2, -2$). But the cusp signature (three consecutive equal generators, $\sigma^3$, modelled on the $y^2 = x^3$ cusp) fires on no loop's reduced word, including the cusp loop itself (loop $3$: a $27$-letter product over $\sigma_3, \dots, \sigma_6$ with no repeated adjacent generator); it fires only on loop $1$'s raw word as a reduction artifact. And the mixed-strands clause is vacuous as coded: the cusp strand set $[2, 3, 4, 5, 6]$ is a subset of the node strand set $[1, 2, 3, 4, 5, 6]$, so meeting both sets is automatic. No single loop contains the collision in its reduced word: in a single fibre the node and the cusp are distinct points, and no single $x$-plane loop encircles both. The collision is a two-singularity phenomenon, encoded by the pair (node loop $1$, cusp loop $3$) and their product in the group step---which is exactly what the subgroup test of \S6.5 acts on. The coverage the proposition wanted is delivered differently: exact STREAM matches on both members of the node/cusp pair, and a price dominated by loop $0$ ($55{,}498$ vertices, the largest), not by cusp-only data. Both waves are graded C/I1. Gap 1 stays OPEN: the full certificate still needs the VM replacement test case data, which is gone with the machine lean-build-4.
+
+\subsection{The full NC $= 64$ certificate and the subgroup tests (waves 49--50)}
+
+Wave 49 ran the full STREAM run at NC $= 64$ on the replacement curve: five per-loop CERT\_ONLY runs of the spliced dump (the STREAM crossings route in place of whole-table \texttt{crossings()}, a one-line change, with the whole $V$ table never formed), $190{,}894$ vertices in total, total word length $134$, words byte-identical to the NC $= 32$ words on all five loops. Wave 50 re-ran the chain with per-loop peak-RSS measurement and reproduced every per-loop output byte-identically (merged \texttt{rep64\_V.json}, sha $89b35484\ldots$, $190{,}894$ vertices, total length $134$). The per-loop data are in Table~\ref{tab:topo-nc64}. The five certified braid words, in full, are
+\begin{multline*}
+  w_0 = (-3, -6, -5, -4, -5, -6, -5, -3, -4, -5, 2, 3, 4, -2, -3, -2, 5, \\
+  -2, -1, 2, -5, 2, 3, 2, -4, -3, -2, 5, 4, 3, 5, 6, 5, 4, 5, 6, 3),
+\end{multline*}
+\begin{multline*}
+  w_1 = (-3, -4, -5, -6, -5, -4, -5, -3, -4, -5, -3, -4, 2, 3, 4, 5, -2, -2, \\
+  -5, -4, -3, -2, 4, 3, 5, 4, 3, 5, 4, 5, 6, 5, 4, 3),
+\end{multline*}
+\begin{multline*}
+  w_2 = (-6, -5, -6, -3, -4, -5, -6, -3, -4, -5, 2, -4, -3, 4, -2, 5, 4, 3, \\
+  6, 5, 4, 3, 6, 5, 6),
+\end{multline*}
+\begin{multline*}
+  w_3 = (-3, -4, -5, -6, -4, -5, -4, -3, -4, -5, -3, -4, -3, -5, -4, -3, -5, \\
+  -4, -3, -4, -5, -4, -3, 6, 5, 4, 3),
+\end{multline*}
+\begin{equation*}
+  w_4 = (4, -3, -4, -5, -6, 4, 5, 4, 3, -5, -4).
+\end{equation*}
+Here $w_1$ is the NODE loop (discriminant point exactly $(-3.2, +0.4)$) and $w_3$ is the CUSP loop (discriminant point exactly $(0, 0)$); $w_0$, $w_2$ and $w_4$ are the other-cluster loops. A generator entry $k$ means $\sigma_{|k|}^{\mathrm{sgn}(k)}$, the Artin generator on strands $|k|, |k| + 1$ to the power $\pm 1$.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{1.9cm} Y Y Y Y Y@{}}
+  \toprule
+  \textbf{Loop} & \textbf{Vertices} & \textbf{Word length (raw)} & \textbf{Pure} & \textbf{Peak RSS} & \textbf{Gate} \\
+  \midrule
+  $0$ & $55{,}540$ & $37$ ($39$) & false & $185.2$ MB & PASS \\
+  $1$ (NODE) & $52{,}611$ & $34$ ($36$) & true & $178.3$ MB & PASS \\
+  $2$ & $33{,}164$ & $25$ ($27$) & false & $138.2$ MB & PASS \\
+  $3$ (CUSP) & $17{,}673$ & $27$ ($27$) & false & $106.8$ MB & PASS \\
+  $4$ & $31{,}906$ & $11$ ($17$) & false & $135.9$ MB & PASS \\
+  \midrule
+  Total & $190{,}894$ & $134$ & --- & max $185.2$ MB & 5/5 PASS \\
+  \bottomrule
+\end{tabularx}
+\caption{The full NC $= 64$ STREAM certificate for the replacement curve (waves 49--50). Vertex totals: $55{,}540 + 52{,}611 + 33{,}164 + 17{,}673 + 31{,}906 = 190{,}894$, recomputed for this report. Peak RSS is the per-loop production cost on the STREAM route, far inside the $4$ GiB cap.}
+\label{tab:topo-nc64}
+\end{table}
+
+The subgroup test was pre-registered in wave 49, because no frozen definition of ``the index-2 subgroup test'' existed locally. It has two components. S1 (primary, acting on the product word): the braid group $B_7$ has a unique index-2 subgroup, $\ker(B_7 \to \{\pm 1\})$, the exponent-sum mod $2$ kernel (equivalently the preimage of $A_7$ under the permutation map, since each generator is a transposition, so the permutation sign is $(-1)^{\text{exponent sum}}$). The group-step product is $w = \mathrm{red}(w_{\mathrm{node}} \cdot w_{\mathrm{cusp}}) = \mathrm{red}(w_1 \cdot w_3)$, with membership reported as parity EVEN (in the subgroup) or ODD (outside), computed two ways that must agree: exponent sum mod $2$, and the sign of the induced permutation. S2 (the established FC machinery): the Zariski--van Kampen presentation $G = \langle x_1, \dots, x_7 \mid x_j = \beta_i(x_j) \rangle$ from all five loop braids $\beta_i$, with subgroups $H$ of index $2$ enumerated up to conjugacy and tested for FC$_{\mathrm{ab}}$: $H^{\mathrm{ab}}$ modulo the lifts of meridian conjugates lying in $H$ is $0$. FC$_{\mathrm{ab}}$ is a necessary condition for FC, so FC$_{\mathrm{ab}}$ failing on every index-2 subgroup means FC itself fails at index $2$ for this presentation.
+
+The S1 parities, recomputed for this report from the merged NC $= 64$ word file (Python 3.11.16, exit code 0, every value agreeing with the wave-49 log), are in Table~\ref{tab:topo-parity}. The product $w = \mathrm{red}(w_1 \cdot w_3)$ has length $53$ (34 $+$ 27 $=$ 61 letters in, 8 cancelled at the junction), exponent sum $-21$, parity ODD---outside the unique index-2 subgroup of $B_7$---with induced permutation $[0, 1, 2, 6, 5, 3, 4]$ and sign $-1$; the reverse product cusp $\times$ node is also length $53$, exponent sum $-21$, ODD. The negative controls pass on both products: deleting letter $0$ (exponent sum $-21 \to -20$) and appending $\sigma_1$ (exponent sum $-21 \to -20$) each flip the parity to EVEN.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{2.2cm} Y Y Y Y@{}}
+  \toprule
+  \textbf{Loop} & \textbf{Cluster} & \textbf{Length} & \textbf{Exponent sum} & \textbf{Parity / permutation} \\
+  \midrule
+  $0$ & OTHER & $37$ & $-1$ & ODD, $[5, 1, 2, 3, 4, 0, 6]$, sign $-1$ \\
+  $1$ & NODE & $34$ & $-2$ & EVEN, identity, sign $+1$ \\
+  $2$ & OTHER & $25$ & $-1$ & ODD, $[0, 4, 2, 3, 1, 5, 6]$, sign $-1$ \\
+  $3$ & CUSP & $27$ & $-19$ & ODD, $[0, 1, 2, 6, 5, 3, 4]$, sign $-1$ \\
+  $4$ & OTHER & $11$ & $-1$ & ODD, $[0, 1, 6, 3, 4, 5, 2]$, sign $-1$ \\
+  \midrule
+  $w_1 \cdot w_3$ & node $\times$ cusp & $53$ & $-21$ & ODD, $[0, 1, 2, 6, 5, 3, 4]$, sign $-1$ \\
+  \bottomrule
+\end{tabularx}
+\caption{S1 parities of the NC $= 64$ certified words (wave 49; recomputed for this report from \texttt{rep64\_V.json}, Python 3.11.16, exit code 0). Exponent sum counts $+1$ for each positive generator letter and $-1$ for each negative letter; exponent-sum parity and permutation sign agree on every loop.}
+\label{tab:topo-parity}
+\end{table}
+
+The S2 results are measurements only: the local record states no interpretation of the FC results for the kernel-control step, and none is offered here. At index $2$ (wave 49, single-tool Python; GAP is absent locally): the full presentation has exactly $1$ index-2 subgroup ($1$ class), normal, $H^{\mathrm{ab}} = [0]$, FC$_{\mathrm{ab}} = $ false, so FC$_{\mathrm{ab}}$ passes $0$; the pair presentation (loops $1, 3$ only) has $15$ index-2 classes, $0$ pass; the single-product-braid presentation has $15$ classes, $0$ pass. The unique index-2 subgroup is the parity kernel; no meridian conjugate lies in it, so $H^{\mathrm{ab}} = \mathbb{Z}$ survives unquotiented and FC$_{\mathrm{ab}}$ fails. At index $3$ (wave 50): the full presentation has $1$ subgroup ($1$ class), $0$ pass; the pair and product presentations each have $625$ subgroups in $235$ classes, $0$ pass. Both waves are graded C/I1. Gap 1 stays OPEN: it needs the VM data for the $F_1$ certificate, which is gone with the machine, and the local record does not state what parity or FC$_{\mathrm{ab}}$ outcome would close or kill the kernel-control step, so the test results are recorded as measurements.
+
+\subsection{Index 4 and the whole-table pricing (wave 51)}
+
+Wave 51 priced the index-4 subgroup test before running it, and priced a new measured route for Gap 1. The counting method is the backtracking enumeration of standard coset tables from the earlier low-index code, with the Smith-normal-form analysis removed from the counting stage, plus a node counter and a $600$ s wall-clock cap per presentation. It was calibrated at index $3$ (light, no lock): it reproduces the measured counts exactly (FULL $1$ subgroup / $1$ class; PAIR $625$ / $235$; PROD $625$ / $235$) and its Smith-normal-form sample matches the wave-50 log's first line exactly. The capped counting pass at index $4$ then gives: FULL is COUNT-COMPLETE with $1$ subgroup in $1$ class ($12{,}678{,}270$ nodes, $566.3$ s, peak RSS $347.7$ MB); PAIR is PRICED-OUT at the cap (over $13{,}893$ subgroups found when the cap fired at $600.1$ s, $27{,}893{,}760$ nodes); PROD is PRICED-OUT at the cap (over $1{,}875$ subgroups, $35{,}926{,}016$ nodes, $600.0$ s). The PAIR/PROD counts are lower bounds (tables found when the cap fired), not totals, and no Smith-normal-form phase runs for them. The index-4 test run on the only presentation that priced in, FULL, gives $1$ subgroup in $1$ class with FC$_{\mathrm{ab}}$ passing $0$ (line: normal, $H^{\mathrm{ab}} = [0]$, FC$_{\mathrm{ab}} = $ false, $|\mathrm{img}| = 4$), cross-validated by the counting pass's Smith-normal-form sample, which matches the subgroup run's line exactly. This extends the wave-49/50 record (index $2$: full $0/1$, pair $0/15$, product $0/15$; index $3$: full $0/1$, pair $0/235$, product $0/235$). Grade C/I1; no interpretation for the kernel-control step.
+
+The same wave priced the whole-table route at NC $= 64$ by a streaming first chunk at small NC plus a whole-table chunk on the same loop's $V$, read against growth laws stated before running. Law V (vertex count vs.\ NC): $V(\mathrm{NC}) = V_\infty$, constant, with a per-loop noise band of $\pm 0.5\%$ (evidence: totals $190{,}918$ at NC $= 16$, $190{,}895$ at NC $= 32$, $190{,}894$ at NC $= 64$; per-loop maximum change $0.35\%$). Law H (whole-table headroom vs.\ table size): $H = h \cdot E$ with $E = 7V$ entries and $h \in [0.21, 0.34]$ KB/entry. The measured chunk is loop $3$, the smallest: at NC $= 8$ it has $17{,}728$ vertices and at NC $= 16$ it has $17{,}674$ vertices, both inside the predicted band $[17{,}585, 17{,}761]$, both STREAM words byte-identical to the NC $= 64$ loop-$3$ cert word, with measured $h = 0.3321$ KB/entry (NC $= 8$) and $h = 0.3316$ KB/entry (NC $= 16$), agreeing with each other to $0.2\%$ and with the earlier bound $h > 0.32$ KB/entry, and whole-table wall $2.6$ s at both NC values. The predicted merged NC $= 64$ whole-table conversion is therefore: headroom $H_{\mathrm{FRAC}} = 0.332 \times 1{,}336{,}258 \approx 444$ MB (recomputed for this report: $0.332 \times 1{,}336{,}258 = 443{,}638$ KB); holding RSS approximately $150$--$460$ MB, giving a predicted total of approximately $0.9$ GiB, under the $4$ GiB cap; wall $2.6\,\mathrm{s} / 17{,}674$ vertices $= 0.147$ ms/vertex, times $190{,}894$ vertices giving approximately $28$ s (recomputed: $28.06$ s), under $1800$ s. All four pricing conditions hold, so the whole-table route PRICES IN as a feasibility pricing, grade C/I1---a single-tool extrapolated pricing, not a run of the NC $= 64$ whole-table route, which stays forbidden by the frozen experiment and was NOT run. Gap 1 stays OPEN.
+
+\subsection{The wall law falsified, then resolved: load, not scatter (waves 52--53)}
+
+Wave 52 lifted the frozen-experiment ban for a staged per-loop whole-table conversion at NC $= 64$, loop $0$ first, each loop compared against desk predictions stated before any conversion ran (headroom from Law H, wall from $0.147$ ms/vertex), with a frozen $2\times$ stop rule: any loop breaching twice its predicted peak headroom or twice its predicted wall stops the run and records PRICED-OUT. Loops $0$, $1$ and $2$ converted inside their predicted bands (headroom ratios $1.00007$, $1.0005$, $0.9973$; wall ratios $1.25$, $1.02$, $1.13$; all words agreeing with the STREAM cert words). Loop $3$ converted with headroom inside ($40{,}892$ KB vs.\ $41{,}072$ KB predicted, ratio $0.9956$) but wall $5.6$ s vs.\ $2.60$ s predicted---ratio $2.15$, over the $2\times$ stop line of $5.20$ s---so the frozen rule fired mechanically and the run stopped; loop $4$ did not run. The merged NC $= 64$ whole-table conversion is therefore PRICED-OUT on the wall leg as frozen, grade C/I1 as a negative measurement. The scope of the falsification was stated plainly at the time: what is falsified is the frozen per-loop wall prediction ($0.147$ ms/vertex with a $2\times$ band) on loop $3$; what is NOT falsified is the merged-wall substance---even at the worst measured slope (loop $3$, $5.6/17{,}673 = 0.317$ ms/vertex) the merged wall projects to approximately $60$ s, and at the four-loop mean slope ($29.2/158{,}988 = 0.184$ ms/vertex) to approximately $35$ s, both far under $1800$ s. The headroom law held on all four loops run, with per-loop $h = 0.3320$, $0.3322$, $0.3311$, $0.3305$ KB/entry. The same loop at the same vertex count had taken $2.6$ s in the wave-51 chunk and $5.6$ s here, same code, same $V$ size---but \texttt{crossings\_wall} is wall-clock time, so load on the shared $1.5$-CPU box during the run was a live, unverified confound, and no re-measurement was run (none is provided for in the frozen experiment).
+
+Wave 53 decided that question with CPU accounting. Every loop was re-measured with process time, thread time, context switches and a load census, under the decision rule stated before running: CPU time at most $5.20$ s means LOAD, over $5.20$ s means SCATTER. The results are in Table~\ref{tab:topo-cpu}. Loop $3$ re-measured at CPU $3.009$ s vs.\ the $2.60$ s law (ratio $1.157$, inside the $2\times$ line), while wall was $6.981$ s (wall/CPU $2.32$, $629$ involuntary context switches) with another programme's job at approximately $94\%$ CPU holding the heavy lock and a second process at $53$--$67\%$ CPU on the $1.5$-vCPU box. The same-session control (NC $= 16$ loop $3$) took CPU $2.982$ s---within $1\%$ of the NC $= 64$ value. The kill test is DECIDED: LOAD, not scatter, grade C/I1. The five-loop NC $= 64$ CPU total is $31.722$ s over $190{,}894$ vertices, $0.1662$ ms/vertex (recomputed for this report), with per-loop scatter $0.161$--$0.170$ ms/vertex ($\pm 3\%$); the frozen wall law $0.147$ ms/vertex is restated as a CPU law of approximately $0.166$ ms/vertex with $\pm 15\%$ variation between sessions. A wall-clock law on a shared $1.5$-vCPU box is load-contaminated by $1.5$--$2.5\times$; price on CPU time, with a load census.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{1.2cm} Y Y Y Y Y Y@{}}
+  \toprule
+  \textbf{Loop} & \textbf{Vertices} & \textbf{CPU (s)} & \textbf{CPU/pred} & \textbf{Wall (s)} & \textbf{Wall/CPU} & \textbf{Headroom/pred} \\
+  \midrule
+  $0$ & $55{,}540$ & $9.165$ & $1.123$ & $13.902$ & $1.517$ & $1.0011$ \\
+  $1$ & $52{,}611$ & $8.940$ & $1.157$ & $15.017$ & $1.680$ & $1.0019$ \\
+  $2$ & $33{,}164$ & $5.335$ & $1.093$ & $11.783$ & $2.209$ & $0.9987$ \\
+  $3$ & $17{,}673$ & $3.009$ & $1.157$ & $6.981$ & $2.320$ & $1.0005$ \\
+  $3^{\ast}$ & $17{,}674$ & $2.982$ & $1.147$ & $7.313$ & $2.452$ & $0.9956$ \\
+  $4$ & $31{,}906$ & $5.273$ & $1.124$ & $11.711$ & $2.221$ & $1.0002$ \\
+  \bottomrule
+\end{tabularx}
+\caption{Whole-table conversion with CPU accounting (wave 53). All five words agree with the merged cert words (lengths $37$, $34$, $25$, $27$, $11$). CPU total $31.722$ s over $190{,}894$ vertices $= 0.1662$ ms/vertex, recomputed for this report. Under the day's load the wall-clock leg breaches its $2\times$ line on loops $2$, $3$ and $4$; on CPU time every loop sits at $1.09$--$1.16\times$ the law, inside the band. The starred row is the same-session control: loop $3$ at NC $= 16$.}
+\label{tab:topo-cpu}
+\end{table}
+
+Loop $4$ was converted in wave 53 for the first time: $31{,}906$ vertices, word length $11$ equal to the cert word, headroom $74{,}168$ KB vs.\ $74{,}150$ KB predicted (ratio $1.0002$), CPU $5.273$ s ($1.124\times$ the law). All five whole-table words are byte-equal to the merged \texttt{cert\_word} and to the \texttt{cert43} braids in the per-loop files. The merged NC $= 64$ whole-table route is COMPLETE, grade C/I1 (one tool family; the whole-table and STREAM routes share the crossing logic, so their agreement is a self-consistency check of one tool family, not a second independent tool). A planted control---the loop-$3$ file with the last cert generator negated---was caught: word agreement $0$, assertion error, gate FAIL as expected.
+
+\subsection{Gap 1 stays open: the object mismatch (wave 53)}
+
+With the whole-table conversion complete, wave 53 stated plainly that Gap 1 cannot be decided from these words at all. The replacement curve $f = x^7 - x^6 + 4x^5y + 2x^3y^2 - y^4$, whose words were converted in waves 47--53, is the T1 probe of \S6.1, not the Gap-1 object. Gap 1 is the kernel-control lemma for the specialization $\varphi : G_{\mathrm{gen}} = \pi_1(\mathbb{C}^2 \setminus F_1) \twoheadrightarrow G_{\mathrm{sp}} = \pi_1(\mathbb{C}^2 \setminus F_0)$ of the family $F_t = (y^2 - x^3)(y^2 - (x - t)^2(x + 1))$; the $F_1$ braid certificate was never produced (four \texttt{CERTPATHUNSAFE} failures and a MemoryError in wave 46; the fifth attempt's MemoryError taken from the frozen experiment in wave 47). Waves 46--52 carried the replacement-curve conversion under the Gap-1 label, and with the virtual machine gone permanently the deferral reason is void, but the target has not moved back to $F_1$. The FC-interpretation ban STANDS; no FC interpretation is drawn. Because the five whole-table words are byte-identical to the cert words, the FC measurements already on record for the replacement curve apply to them without re-running: FULL FC$_{\mathrm{ab}}$ passes $0/1$ at index $2$, $0/1$ at index $3$, $0/1$ at index $4$; PAIR/PROD $0/15$ at index $2$, $0/235$ at index $3$. What that FC check measures is the T1 census---a certified braid word for the replacement curve plus a census with $0$ passes to index $6$ would verify FC-rigidity for this one non-torus example---still at index $4$ only. It is NOT the Gap-1 kernel-control step.
+
+The wave-53 lane drafted, as a proposal for the coordinator (not a silent experiment patch), the kernel-control specification that would decide Gap 1: (K-a) certify the braid monodromy of $F_1$ ($6$ strands, $9$ points) and $F_0$ locally by the validated STREAM route, measured first chunk; (K-b) build the Zariski--van Kampen presentations, the surjection $\varphi$ and the vanishing-cycle words $N = \langle\langle v_1, v_2, v_3 \rangle\rangle$ (three cycles attributable to the collision, \S6.3); (K-c) for each $H_{\mathrm{sp}}$ of index at most $k$ ($k = 2, 3, 4$), form $H_{\mathrm{gen}}$ and test whether the image of $N \cap H_{\mathrm{gen}}$ in $H_{\mathrm{gen}}^{\mathrm{ab}}$ lies in the span of the filling classes ($M \cap H_{\mathrm{gen}}$). Outcomes: all pass to index $k$ gives kernel control verified to index $k$ (a finite census, not the lemma); one failure refutes the kernel-control lemma for this family (the transfer route is dead, Gap 1 killed as stated); a certificate or Smith-normal-form computation not completing gives neither. A plant---a deliberately non-meridian product inserted in $N$---must fail (K-c). Adopting this specification, and so lifting the FC ban for $F_t$, is the coordinator's call, not this lane's. The sharpest next attack is therefore to certify the braid monodromy of $F_1$ locally by the STREAM route, then $F_0$, then the kernel-control test under that decision table once adopted. In parallel (T1, not Gap 1): FC$_{\mathrm{ab}}$ on the $14{,}120$ PAIR/PROD index-4 classes (priced in, at most $1{,}271$ s each at the $0.09$ s/class bound) and FULL at index $5$--$6$ for the wave-45 T1 census.
+
+The same wave also counted the PAIR/PROD index-4 subgroups exactly, settling the wave-51 price-out. Both presentations have \textbf{$54{,}335$ subgroups of index $4$ in $14{,}120$ conjugacy classes}, by two methods agreeing: (A) presentation-only backtracking over images of $x_1, \dots, x_7$ in $S_4$, cutting on each relator as soon as its generators are assigned; (B) a structural reduction, checked not assumed---in PAIR and PROD the generators $x_1, x_2, x_3$ occur in no relator, and $H = \langle x_4, \dots, x_7 \mid R \rangle$ maps to $S_N$ ($N \le 4$) only by constant tuples, so $\mathrm{Hom}(G, S_N) = \mathrm{Hom}(F_4, S_N)$: the wave-51 $600$ s price-out was a free-factor artefact, not a hard count. The count was recomputed for this report (Python 3.11.16, exit code 0, $13.70$ s wall, $8.74$ s CPU, $349{,}225$ nodes, methods agreeing, $331{,}776$ homomorphisms, $326{,}010$ transitive). The desk prediction of $54{,}335$ subgroups, stated before the run, was exact. A second, independent low-index implementation (SymPy 1.14 \texttt{low\_index\_subgroups}) reproduces the PAIR class counts at index $2$ and $3$ ($15$, $235$); the index-4 numbers remain single-tool (two methods), grade C/I1. A corruption plant (relator $0$ with its first letter dropped) is detected by both methods disagreeing, as designed.
+
+Table~\ref{tab:topo-status} summarizes the TOPO lane's standing at the close of wave 53.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{2.0cm} L{6.2cm} Y Y@{}}
+  \toprule
+  \textbf{Wave} & \textbf{Result} & \textbf{Grade} & \textbf{Status} \\
+  \midrule
+  45 & Degeneration family data; transfer fails (two gaps); $(6,4,3)$ curve rejected; replacement curve accepted as T1 probe & C/I1 & Transfer OPEN; T1 OPEN \\
+  46 & Gap 2 CLOSED (transverse pencil); vanishing cycle in hand ($\mu = 10$, $3$ collision cycles); kernel control BLOCKED & B/I1 (Gap 2); C/I1 (data) & Gap 1 OPEN \\
+  47 & STREAM route validated; whole-table wall measured; full certificate DEFERRED & C/I1 & Gap 1 OPEN; no verdict \\
+  48 & Small-NC reproduction; STREAM matches whole-table on all $5$ loops; full STREAM run priced ($\approx 190{,}900$ vertices) & C/I1 & Gap 1 OPEN \\
+  49 & Full NC $= 64$ STREAM word ($190{,}894$ vertices, length $134$); subgroup test: product ODD; FC$_{\mathrm{ab}}$ $0$ at index $2$ & C/I1 & Gap 1 OPEN \\
+  50 & Per-loop RSS measured (max $185.2$ MB); FC$_{\mathrm{ab}}$ $0$ at index $3$ & C/I1 & Gap 1 OPEN \\
+  51 & Index $4$ FULL COUNT-COMPLETE ($1/1$), FC$_{\mathrm{ab}}$ $0$; whole-table route PRICES IN ($\approx 0.9$ GiB, $\approx 28$ s) as feasibility & C/I1 & Gap 1 OPEN; conversion never run \\
+  52 & First whole-table NC $= 64$ measurements (loops $0$--$3$); wall pricing falsified on loop $3$ (ratio $2.15$) & C/I1 & PRICED-OUT (frozen rule); loop $4$ not run \\
+  53 & Kill test DECIDED: LOAD, not scatter; whole-table conversion COMPLETE; PAIR/PROD index $4$ counted ($54{,}335$ / $14{,}120$) & C/I1 & Gap 1 OPEN (object mismatch) \\
+  \bottomrule
+\end{tabularx}
+\caption{The TOPO lane across waves 45--53: what was established, at what grade, and what stays open. Theorem R and $\mathrm{JC}_2$ stay open throughout.}
+\label{tab:topo-status}
+\end{table}
+
+\subsection{First-principles review: scaling does not apply to TOPO (wave 53)}
+
+The wave-53 first-principles close review, which changes no verdict, grade, packet or recount, asked of every lane whether its result breaks down further, whether a dimensionless or scaling form applies, which assumptions were inherited rather than checked, and what to test next. For TOPO the answer on scaling is negative, and it is worth recording because the same review found scaling applicable (or applicable in principle) to other lanes. The weighted-homogeneity analysis of the Theorem R line finds that TOPO's objects are braid and subgroup enumeration counts (index-4 $S_4$ classes, certified braid words on $7$ strands): there is no polynomial system to grade, so no diagonal torus and no weighted-homogeneous normal form applies. The review's TOPO items are: the FC census results on PAIR/PROD ($0/15$ and $0/235$) are forced by the free factor $F_3$ in the partial presentations (grade D/I1, a desk count, kill test not run); an Alexander-polynomial abelian kernel-control test, which needs no braid certificate, is a desk item of about one hour and was not run; and a SageMath braid-monodromy route was not run---the install, several GB, must be priced and reported first. Gap 1 stays OPEN; its object is the $F_t$ family, not the replacement curve. The kept idea becomes the wave-54 lane TOPO-KC (the kernel-control specification of \S6.8, the Alexander-polynomial test, and the earlier proposition that the census is forced by the free factor).
+
+% END SECTION 6
+
+
+% ==============================================================================
 % REFERENCES
 % ==============================================================================
 \begin{thebibliography}{99}\urlstyle{same}
