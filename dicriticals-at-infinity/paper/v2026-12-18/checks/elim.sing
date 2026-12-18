@@ -1,0 +1,15 @@
+ring r=0,(x3,x2,x1,t),dp;
+poly F1=(1+x1*x2)^3*x3 + x2^2*(1+x1*x2)*(4+3*x1*x2);
+poly F2=x2 + 3*x1*(1+x1*x2)^2*x3 + 3*x1*x2^2*(4+3*x1*x2);
+poly F3=2*x1 - 3*x1^2*x2 - x1^3*x3;
+ideal I=F1-t,F2-2*t,F3-3*t;
+ideal L=eliminate(I,x3*x2);
+short=0; "eliminant:"; L;
+"factorize:"; factorize(L[1]);
+ring s=0,(x1,x2,x3),dp;
+poly G1=(1+x1*x2)^3*x3 + x2^2*(1+x1*x2)*(4+3*x1*x2);
+poly G2=x2 + 3*x1*(1+x1*x2)^2*x3 + 3*x1*x2^2*(4+3*x1*x2);
+poly G3=2*x1 - 3*x1^2*x2 - x1^3*x3;
+short=0; "det JF:"; det(jacob(ideal(G1,G2,G3)));
+ideal Fib=std(ideal(G1,G2-2,G3)); "vdim fibre over (0,2,0):"; vdim(Fib);
+quit;

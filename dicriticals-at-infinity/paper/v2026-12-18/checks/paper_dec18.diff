@@ -1,0 +1,259 @@
+271a272
+> \newtheorem*{remarkintro}{Remark}
+291c292
+< \date{Parts I--III first drafted September 28 -- October 1, 2026; combined edition October 22, 2026; revised November 4, November 22 and November 25, 2026; this edition December 17, 2026}
+---
+> \date{Parts I--III first drafted September 28 -- October 1, 2026; combined edition October 22, 2026; revised November 4, November 22, November 25 and December 17, 2026; this edition December 18, 2026}
+298c299
+< Part~III studies the pencil $\lambda P+\mu Q$ of a Keller map and its dicritical divisors at infinity. An earlier claim that no Keller map has two dicritical divisors is false and is withdrawn. The corrected statement, Theorem~R, asserts at most one dicritical divisor at infinity; it is equivalent to the planar Jacobian conjecture and is open. We prove that the line at infinity and every first blow-up at infinity are not dicritical, so that a dicritical at infinity lies at depth at least $2$, and we record the remaining obligations. Part~IV reports work of November 2026 on those obligations: the elimination of degree $(56,84)$ in the kernel, a gap at $\lambda=0$ in a published argument at degree $84$ and its exclusion, kernel proofs of results of van den Essen's Chapter~10 including a refutation of one part as printed, the status of the remaining rows of the enumeration, a formal proof of the classical fact that proper Keller maps are automorphisms, and a reduction of the last configuration to a case left open by Wright. Section~13 adds the December 2026 waves 45--53, including five new kernel theorems --- two in wave 45 (the SPW4L $\kappa_5=0$ identity and the T-3b coverage theorems, both 4K/I1) and three in wave 46 (P2, THR and the SPW4L $\kappa_7/\kappa_{10}$ identities, all 4K/I1) --- and kernel-grade re-checks of existing modules in waves 52 and 53: wave 53 at 4K/I1 scratch, and wave 52 at 4K/I1 scratch for Lemma M, \texttt{per\_k\_vanishing}, S1--S4, with S5 withdrawn by erratum W52-C1 (2026-12-10). Section~\ref{rp:sec:waves5464} adds waves 54--64 (December 10--16, 2026): new scratch kernel theorems, among them the repaired $\kappa(6),\kappa(7),\kappa(8)$ theorem with a non-vacuousness witness that replaces S5; a correction of a depth-$5$ coefficient whose zero locus is two lines, not a quadric; the residual extension problem at $(a,b,M)=(3,4,4)$ through depth $7$; and a correction found in wave 64: the engine used at depths $8$ and $9$ omitted a term of the defining equation, so every result of waves 59--64 at those depths is withdrawn to a statement about that engine, including the claim that the family $\mathcal A$ survives through depth $9$. At the level of the defining equation, one necessary depth-$8$ condition has no real or rational point on $\mathcal A$ in the filed capped ansatz and gauge (only `no rational point' is robust to the sign convention, and that sign and gauge may be fixed without loss of generality is unproved); this is not an elimination over $\mathbb{C}$. Every claim carries an evidence grade, explained in Appendix~\ref{app:methods}. Theorem~R, and with it the conjecture, remains open.
+---
+> Part~III studies the pencil $\lambda P+\mu Q$ of a Keller map and its dicritical divisors at infinity. An earlier claim that no Keller map has two dicritical divisors is false and is withdrawn. The corrected statement, Theorem~R, asserts at most one dicritical divisor at infinity; it is equivalent to the planar Jacobian conjecture and is open. We prove that the line at infinity and every first blow-up at infinity are not dicritical, so that a dicritical at infinity lies at depth at least $2$, and we record the remaining obligations. Part~IV reports work of November 2026 on those obligations: the elimination of degree $(56,84)$ in the kernel, a gap at $\lambda=0$ in a published argument at degree $84$ and its exclusion, kernel proofs of results of van den Essen's Chapter~10 including a refutation of one part as printed, the status of the remaining rows of the enumeration, a formal proof of the classical fact that proper Keller maps are automorphisms, and a reduction of the last configuration to a case left open by Wright. Section~13 adds the December 2026 waves 45--53, including five new kernel theorems --- two in wave 45 (the SPW4L $\kappa_5=0$ identity and the T-3b coverage theorems, both 4K/I1) and three in wave 46 (P2, THR and the SPW4L $\kappa_7/\kappa_{10}$ identities, all 4K/I1) --- and kernel-grade re-checks of existing modules in waves 52 and 53: wave 53 at 4K/I1 scratch, and wave 52 at 4K/I1 scratch for Lemma M, \texttt{per\_k\_vanishing}, S1--S4, with S5 withdrawn by erratum W52-C1 (2026-12-10). Section~\ref{rp:sec:waves5464} adds waves 54--64 (December 10--16, 2026): new scratch kernel theorems, among them the repaired $\kappa(6),\kappa(7),\kappa(8)$ theorem with a non-vacuousness witness that replaces S5; a correction of a depth-$5$ coefficient whose zero locus is two lines, not a quadric; the residual extension problem at $(a,b,M)=(3,4,4)$ through depth $7$; and a correction found in wave 64: the engine used at depths $8$ and $9$ omitted a term of the defining equation, so every result of waves 59--64 at those depths is withdrawn to a statement about that engine, including the claim that the family $\mathcal A$ survives through depth $9$. At the level of the defining equation, one necessary depth-$8$ condition has no real or rational point on $\mathcal A$ in the filed capped ansatz and gauge (only `no rational point' is robust to the sign convention, and that sign and gauge may be fixed without loss of generality is unproved); this is not an elimination over $\mathbb{C}$. The general introduction records that a recent claimed proof of the planar conjecture (arXiv:2612.15156v1) is invalid as written; both counterexamples are worked out in Appendix~\ref{app:charbonnel}, and this refutes the proof, not the statement. Every claim carries an evidence grade, explained in Appendix~\ref{app:methods}. Theorem~R, and with it the conjecture, remains open.
+312a314,333
+> \begin{remarkintro}[A claimed proof of JC(2)]
+> Charbonnel (arXiv:2612.15156v1, 9 Dec 2026) \cite{Charbonnel2026} claims a proof that an
+> étale polynomial endomorphism of $\mathbb C^2$ is a polynomial
+> automorphism. The proof as written is invalid: its Proposition 3.2
+> is false (counterexample: the branch of $\sqrt z$ on
+> $\mathbb D\setminus i\mathbb R_-$ with
+> $\operatorname{Re}w+\operatorname{Im}w>0$, whose one-sided boundary
+> values on $-i\mathbb R_+$ differ although its restriction to the
+> left half-disc extends holomorphically across the slit), and its
+> Proposition 1.1(i)/8.10(i) is false in dimension three (for
+> Alpöge's Keller map \cite{Alpoge2026} the relevant integral curve satisfies an
+> absolutely irreducible cubic over $\mathbb C(t)$, so it has no
+> rational extension). The dimension-two argument (Thm 10.4) invokes
+> Prop. 8.10(i), whose proof depends through Cor. 8.8 and Lemma 8.9 on
+> Prop. 3.2. This refutes the proof, not the statement: the plane
+> Jacobian conjecture remains open.
+> 
+> Appendix~\ref{app:charbonnel} writes out both counterexamples and the dependency chain, with every step of the arithmetic. The grade of the refutation is B/I1: the computations are exact and agree in two programs (SymPy and Singular), the hand arguments are complete and elementary, and the check was made within one line of work, without a kernel proof.
+> \end{remarkintro}
+> 
+3771c3792
+< Wave 65 was frozen and launched on December 16 at about 22:32Z, to compute the corrected joint system (lane 65-A, over $\mathbb{Q}$, $\mathbb{R}$ and $\mathbb{C}$ separately), to build an independent driver with a checker-held planted error (65-B), to sweep the $58$ dependency rows and test the $x^{-2}$ convention (65-D), and, conditionally, to study the complex pieces (65-C) and the gauge question (65-F). When this edition was assembled (December 17, about 04:00Z) lane reports had been filed but the wave had not been adjudicated, reviewed or closed. No wave-65 result is quoted in this paper, H65-1 has not opened, and every drop-$\ge8$ statement above keeps its filed-engine scope.
+---
+> Wave 65 was frozen and launched on December 16 at about 22:32Z, to compute the corrected joint system (lane 65-A, over $\mathbb{Q}$, $\mathbb{R}$ and $\mathbb{C}$ separately), to build an independent driver with a checker-held planted error (65-B), to sweep the $58$ dependency rows and test the $x^{-2}$ convention (65-D), and, conditionally, to study the complex pieces (65-C) and the gauge question (65-F). When the December 17 edition was assembled (December 17, about 04:00Z) lane reports had been filed but the wave had not been adjudicated, reviewed or closed. No wave-65 result is quoted in this paper, H65-1 has not opened, and every drop-$\ge8$ statement above keeps its filed-engine scope.
+3963c3984,3986
+< \paragraph{Corrections in Part~IV (December 10--17, 2026).} The present edition (December 17, 2026) adds \S\ref{rp:sec:waves5464} and Table~\ref{rp:tab:status5464}, and records the following corrections to statements of the research record that bear on Part~IV; none was printed as a result in the November 25 edition except S5, whose erratum W52-C1 is retained in \S\ref{rp:sec:w52}. (i) S5 (\texttt{kappa8\_leak\_value\_354}) stays withdrawn; the repaired theorem \texttt{kappa678\_repaired}, with its witness, is a different theorem (\S\ref{rp:sec:w55}). (ii) The exact depth-$5$ coefficient proposed by the wave-57 review is withdrawn; it is replaced by $c_7=-(3f_2-5)(36f_2-27ga_2-40)/378$, whose zero locus is two lines (wave 58, \S\ref{rp:sec:w5758}). (iii) The CERT-L13 tamper test of wave 56 is struck from the record (W56-C4) and is not cited as evidence; the seven replay grades stand independently (\S\ref{rp:sec:w56}). (iv) The IND $F$-form predicted in wave 55 is refuted (W55-C5); the S-2b gap sequence is corrected (W55-C10); a script exit code misfiled as $0$ is corrected to $1$ (W57-C3). (v) The engine of waves 60--64 omits $+S$ at drops $8$ and $9$ (W64-C1, with W64-C7 and W64-C9); every depth-$\ge8$ result of waves 59--64 is reclassified to a filed-engine statement, and ``$\mathcal A$ survives through depth $9$'' is withdrawn as a statement about the defining equation (\S\ref{rp:sec:w64}). (vi) The wording ``only this row checked, so not an elimination'' is replaced by W64-C8: no real or rational point of $\mathcal A$ satisfies header-level $B_8$ in the filed gauge, which is not an elimination over $\mathbb{C}$. (vii) Smaller record corrections cited in \S\ref{rp:sec:waves5464}: W63-C1, W63-C2, W64-C2..C6 and W64-C10..C13. The full list, with the source file of each change, is in \filename{CHANGES.md}, distributed with the source.
+---
+> \paragraph{Corrections in Part~IV (December 10--17, 2026).} The edition of December 17, 2026 adds \S\ref{rp:sec:waves5464} and Table~\ref{rp:tab:status5464}, and records the following corrections to statements of the research record that bear on Part~IV; none was printed as a result in the November 25 edition except S5, whose erratum W52-C1 is retained in \S\ref{rp:sec:w52}. (i) S5 (\texttt{kappa8\_leak\_value\_354}) stays withdrawn; the repaired theorem \texttt{kappa678\_repaired}, with its witness, is a different theorem (\S\ref{rp:sec:w55}). (ii) The exact depth-$5$ coefficient proposed by the wave-57 review is withdrawn; it is replaced by $c_7=-(3f_2-5)(36f_2-27ga_2-40)/378$, whose zero locus is two lines (wave 58, \S\ref{rp:sec:w5758}). (iii) The CERT-L13 tamper test of wave 56 is struck from the record (W56-C4) and is not cited as evidence; the seven replay grades stand independently (\S\ref{rp:sec:w56}). (iv) The IND $F$-form predicted in wave 55 is refuted (W55-C5); the S-2b gap sequence is corrected (W55-C10); a script exit code misfiled as $0$ is corrected to $1$ (W57-C3). (v) The engine of waves 60--64 omits $+S$ at drops $8$ and $9$ (W64-C1, with W64-C7 and W64-C9); every depth-$\ge8$ result of waves 59--64 is reclassified to a filed-engine statement, and ``$\mathcal A$ survives through depth $9$'' is withdrawn as a statement about the defining equation (\S\ref{rp:sec:w64}). (vi) The wording ``only this row checked, so not an elimination'' is replaced by W64-C8: no real or rational point of $\mathcal A$ satisfies header-level $B_8$ in the filed gauge, which is not an elimination over $\mathbb{C}$. (vii) Smaller record corrections cited in \S\ref{rp:sec:waves5464}: W63-C1, W63-C2, W64-C2..C6 and W64-C10..C13. The full list, with the source file of each change, is in \filename{CHANGES.md}, distributed with the source.
+> 
+> \paragraph{Changes in the edition of December 18, 2026.} The General introduction now contains a remark recording that the claimed proof of JC(2) in \cite{Charbonnel2026} is invalid as written, and the abstract says so in one sentence. The new Appendix~\ref{app:charbonnel} writes out both counterexamples (a branch of $\sqrt z$ against Proposition~3.2 there; Alpöge's map \cite{Alpoge2026} against Propositions~1.1(i) and~8.10(i) there in dimension three) and the dependency chain of Theorem~10.4 there, with every step of the arithmetic shown before its reduced form, including a hand derivation of $\det JF=-2$ and of the eliminant. Every number in it was recomputed in SymPy and Singular (scripts in \filename{checks/}). Grade B/I1. The refutation concerns the proof, not the statement; JC(2) remains open. No other mathematical statement of the paper changed.
+3969a3993,4202
+> \section{A claimed proof of JC(2): the two counterexamples in full}\label{app:charbonnel}
+> 
+> This appendix supports the remark on \cite{Charbonnel2026} in the General introduction. We follow the numbering of \cite{Charbonnel2026}; line numbers refer to its \LaTeX{} source \filename{jac.tex} as distributed with arXiv version~1 (1778 lines). Every number printed below was recomputed by the script \filename{checks/check\_charbonnel\_insert.py} (SymPy 1.14.0; 54 checks, all passing, and 4 planted false variants, all rejected), and the determinant, the elimination, the factorisation and the fibre count were recomputed independently by \filename{checks/elim.sing} (Singular 4.4.1). Both files are distributed with the source of this edition. The grade of the refutation is B/I1. Nothing here proves or refutes JC(2), which remains open.
+> 
+> \subsection{Proposition 3.2 and a branch of \texorpdfstring{$\sqrt z$}{sqrt z}}\label{app:ch:sqrt}
+> 
+> \emph{The statement} (\cite{Charbonnel2026}, l.~567--578 and 658--666). Let $\mathbb D$ be the open unit disc, $i\mathbb R_-=\{is: s\le 0\}$ and $O=\mathbb D\setminus i\mathbb R_-$. Let $\varphi$ be holomorphic on $O$ with
+> (1) $\varphi$ semialgebraic;
+> (2) there is a continuous function $\lambda_+$ on $]-1,0[$ such that for every $t\in\,]0,1[$, $\varphi(z)\to\lambda_+(-t)$ as $z\to -it$ with $\operatorname{Re}z>0$;
+> (3) the same with $\lambda_-$ and $\operatorname{Re}z<0$.
+> Put $O_*=\{x+is\in O: x<0,\ -1<s<0\}$. Proposition~3.2 asserts: if $\varphi|_{O_*}$ has a holomorphic extension to an open subset of $\mathbb D$ containing $]-1,0[\,i=\{is:-1<s<0\}$, then $\lambda_+=\lambda_-$ and $\varphi$ has a meromorphic extension to $\mathbb D^*=\mathbb D\setminus\{0\}$ whose only pole is $0$.
+> 
+> \emph{Step 1: the definition is consistent.} For $z\in O$ let $\pm w$ be the two roots of $w^2=z$, and write $w=u+iv$. The quantity $\operatorname{Re}w+\operatorname{Im}w=u+v$ takes the values $u+v$ and $-(u+v)$ on the two roots. It vanishes on a root exactly when $v=-u$, that is $w=u(1-i)$, and then
+> \[
+> z=w^2=u^2(1-i)^2=u^2(1-2i+i^2)=u^2(-2i)=-2iu^2\in i\mathbb R_- .
+> \]
+> Such $z$ are not in $O$. Hence for every $z\in O$ exactly one root satisfies $u+v>0$, and we define $\varphi(z)$ to be that root.
+> 
+> \emph{Step 2: $\varphi$ is holomorphic.} The sign of $u+v$ cannot change along a path in $O$ (it would have to pass through $0$, which Step~1 excludes), so $\varphi$ is a continuous choice of square root on $O$. A continuous square root on an open set not containing $0$ is holomorphic, with $\varphi'=1/(2\varphi)$, by the holomorphic inverse function theorem applied to $w\mapsto w^2$, whose derivative $2w$ does not vanish there.
+> 
+> \emph{Step 3: $\varphi$ is semialgebraic.} Write $z=x+is$. In the real coordinates $(x,s,u,v)$ the graph of $\varphi$ is
+> \[
+> \{\,u^2-v^2=x,\ \ 2uv=s,\ \ u+v>0,\ \ x^2+s^2<1,\ \ (x\ne0\ \text{or}\ s>0)\,\},
+> \]
+> a set defined by polynomial equations and inequalities. So condition~(1) holds.
+> 
+> \emph{Step 4: the boundary values.} Write $\sqrt{\ }$ for the principal branch, with argument in $]-\pi/2,\pi/2]$, holomorphic on $\mathbb C\setminus\,]-\infty,0]$.
+> On the right half-plane $\operatorname{Re}z>0$ we have $\arg z\in\,]-\pi/2,\pi/2[$, so $\arg\sqrt z\in\,]-\pi/4,\pi/4[$, hence $u>|v|$ and $u+v>0$: there $\varphi=\sqrt{\ }$.
+> On the third quadrant $\operatorname{Re}z<0$, $\operatorname{Im}z<0$ we have $\arg z\in\,]-\pi,-\pi/2[$, so $\arg\sqrt z\in\,]-\pi/2,-\pi/4[$, hence $u>0$, $v<0$, $|v|>u$ and $u+v<0$: there $\varphi=-\sqrt{\ }$.
+> Fix $t\in\,]0,1[$. Near $-it$ the points with $\operatorname{Re}z<0$ have $\operatorname{Im}z<0$, so they lie in the third quadrant. The principal branch is continuous at $-it=t\,e^{-i\pi/2}$, where it takes the value
+> \[
+> \sqrt{-it}=\sqrt t\,e^{-i\pi/4}=\sqrt t\,\Bigl(\cos\tfrac{\pi}{4}-i\sin\tfrac{\pi}{4}\Bigr)=\frac{\sqrt t\,(1-i)}{\sqrt2}.
+> \]
+> As a check, $\bigl(\sqrt t(1-i)/\sqrt2\bigr)^2=t(1-i)^2/2=t(-2i)/2=-it$. Therefore
+> \[
+> \lambda_+(-t)=\lim_{\substack{z\to-it\\ \operatorname{Re}z>0}}\sqrt z=\frac{\sqrt t\,(1-i)}{\sqrt2}=\sqrt t\,e^{-i\pi/4},
+> \qquad
+> \lambda_-(-t)=\lim_{\substack{z\to-it\\ \operatorname{Re}z<0}}\bigl(-\sqrt z\bigr)=\frac{\sqrt t\,(-1+i)}{\sqrt2}=\sqrt t\,e^{3i\pi/4}.
+> \]
+> Both are continuous functions of $t$, so conditions~(2) and~(3) hold.
+> 
+> \emph{Step 5: the hypothesis of Proposition~3.2 holds.} The set $O_*$ lies in the third quadrant, so $\varphi=-\sqrt{\ }$ on $O_*$ by Step~4. The function $-\sqrt{\ }$ is holomorphic on $\mathbb D\setminus\,]-1,0]$, an open subset of $\mathbb D$ that contains every point $is$ with $-1<s<0$ (none of them is a nonpositive real number). It extends $\varphi|_{O_*}$.
+> 
+> \emph{Step 6: the conclusion fails.} For $t\in\,]0,1[$,
+> \[
+> \lambda_+(-t)-\lambda_-(-t)=\frac{\sqrt t\,(1-i)}{\sqrt2}-\frac{\sqrt t\,(-1+i)}{\sqrt2}
+> =\frac{\sqrt t\,\bigl((1-i)+(1-i)\bigr)}{\sqrt2}
+> =\frac{2\sqrt t\,(1-i)}{\sqrt2}
+> =\sqrt2\,\sqrt t\,(1-i).
+> \]
+> In reduced form, $\lambda_+(-t)-\lambda_-(-t)=\sqrt2\sqrt t\,(1-i)\neq0$, of modulus $\sqrt2\cdot\sqrt t\cdot|1-i|=\sqrt2\cdot\sqrt t\cdot\sqrt2=2\sqrt t$. So $\lambda_+\ne\lambda_-$. Nor does $\varphi$ extend meromorphically to $\mathbb D^*$: such an extension $g$ would satisfy $g^2=z$ on $O$, hence on $\mathbb D^*$ by the identity theorem, so $g$ would be holomorphic and nowhere zero on $\mathbb D^*$; along a circle $|z|=r$ the winding number of $g^2=z$ about $0$ would then be $1$ and also twice the winding number of $g$, which is impossible.
+> 
+> \emph{Where the proof fails.} At l.~732--737 the proof treats the holomorphic extendability of the one-sided restriction $\varphi|_{O_*}$ as if it forced the jump across the slit of the Cauchy-type integral $\xi_r$ to vanish. A one-sided restriction extends across the slit whenever the jump is the restriction of an analytic function, as it is here.
+> 
+> \subsection{Proposition 1.1(i) and Proposition 8.10(i) in dimension three}\label{app:ch:alpoge}
+> 
+> \emph{The statements.} For an étale polynomial map $\Phi$ of $\mathbb C^n$ and $x,y\in\mathbb C^n$, \cite{Charbonnel2026} considers the vector field $X_x(z)=\Phi'(z)^{-1}x$ and its maximal integral curve $\gamma_{x,y}$ with $\gamma_{x,y}(0)=y$. Differentiating, $\frac{d}{dt}\Phi(\gamma(t))=\Phi'(\gamma(t))\,\gamma'(t)=\Phi'(\gamma(t))\,\Phi'(\gamma(t))^{-1}x=x$, so
+> \[
+> \Phi(\gamma_{x,y}(t))=\Phi(y)+tx .
+> \]
+> Proposition~1.1(i) (l.~284--296) asserts that $\gamma_{x,y}$ has a rational extension to $\mathbb C$. Proposition~8.10(i) (l.~1473--1478) asserts that the extension $\varphi_{x,y}$ of $\gamma_{x,y}$ is regular on a Zariski-open subset $U\subset\mathbb C$. Either assertion makes the first coordinate of $\gamma_{x,y}$ the restriction of a rational function of $t$. Both are stated for every $n$.
+> 
+> \emph{The map.} Alpöge's map \cite{Alpoge2026} is $F=(F_1,F_2,F_3)\colon\mathbb C^3\to\mathbb C^3$,
+> \begin{align*}
+> F_1&=(1+x_1x_2)^3x_3+x_2^2(1+x_1x_2)(4+3x_1x_2),\\
+> F_2&=x_2+3x_1(1+x_1x_2)^2x_3+3x_1x_2^2(4+3x_1x_2),\\
+> F_3&=2x_1-3x_1^2x_2-x_1^3x_3 .
+> \end{align*}
+> Its total degrees are $(7,6,4)$: the terms $(1+x_1x_2)^3x_3$, $3x_1(1+x_1x_2)^2x_3$ and $x_1^3x_3$ have degrees $3\cdot2+1=7$, $1+2\cdot2+1=6$ and $3+1=4$, and every other term has lower degree.
+> 
+> \emph{Step 1: two identities.} Put $q=x_1x_2$ and $p=1+q$. Multiplying $F_1$ by $3x_1/p$ gives $3x_1F_1/p=3x_1p^2x_3+3x_1x_2^2(4+3q)$, which is $F_2-x_2$. Hence, wherever $p\ne0$,
+> \begin{equation}\label{app:ch:id2}
+> F_2=x_2+\frac{3x_1}{p}\,F_1 .
+> \end{equation}
+> Solving $F_1$ for $x_3$ gives $x_3=\bigl(F_1-x_2^2p(4+3q)\bigr)/p^3$. Substituting into $F_3$,
+> \[
+> F_3=2x_1-3x_1q-\frac{x_1^3F_1}{p^3}+\frac{x_1^3x_2^2(4+3q)}{p^2}
+> =\frac{x_1\bigl[(2-3q)p^2+q^2(4+3q)\bigr]}{p^2}-\frac{x_1^3F_1}{p^3}.
+> \]
+> The bracket expands as $(2-3q)(1+2q+q^2)+4q^2+3q^3=(2+4q+2q^2-3q-6q^2-3q^3)+4q^2+3q^3=2+q$. Hence
+> \begin{equation}\label{app:ch:id3}
+> F_3=\frac{x_1(2+q)}{p^2}-\frac{x_1^3}{p^3}\,F_1 .
+> \end{equation}
+> 
+> \emph{Step 2: $\det JF=-2$.} Let $G(x_1,x_2,x_3)=(x_1,x_2,F_1)$, so $\det JG=\partial F_1/\partial x_3=p^3$. By~\eqref{app:ch:id2} and~\eqref{app:ch:id3}, on $p\ne0$ we have $F=H\circ G$ with
+> \[
+> H(x_1,x_2,u)=\Bigl(u,\ \ x_2+3u\frac{x_1}{p},\ \ \frac{x_1(2+q)}{p^2}-u\frac{x_1^3}{p^3}\Bigr).
+> \]
+> The first row of $JH$ is $(0,0,1)$, so expanding along it, $\det JH=H_{2,x_1}H_{3,x_2}-H_{2,x_2}H_{3,x_1}$. We need four derivatives, using $p_{x_1}=x_2$ and $p_{x_2}=x_1$:
+> \begin{align*}
+> \partial_{x_1}\frac{x_1}{p}&=\frac{1\cdot p-x_1\cdot x_2}{p^2}=\frac{p-q}{p^2}=\frac1{p^2},\\
+> \partial_{x_2}\frac{x_1}{p}&=\frac{0\cdot p-x_1\cdot x_1}{p^2}=-\frac{x_1^2}{p^2},\\
+> \partial_{x_1}\frac{x_1(2+q)}{p^2}&=\frac{2p\cdot p^2-x_1(2+q)\cdot2p\,x_2}{p^4}=\frac{2(p^2-2q-q^2)}{p^3}=\frac{2}{p^3},\\
+> \partial_{x_2}\frac{x_1(2+q)}{p^2}&=\frac{x_1^2\cdot p^2-x_1(2+q)\cdot2p\,x_1}{p^4}=\frac{x_1^2\bigl(p-2(2+q)\bigr)}{p^3}=-\frac{x_1^2(3+q)}{p^3},\\
+> \partial_{x_1}\frac{x_1^3}{p^3}&=\frac{3x_1^2\cdot p^3-x_1^3\cdot3p^2x_2}{p^6}=\frac{3x_1^2(p-q)}{p^4}=\frac{3x_1^2}{p^4},\\
+> \partial_{x_2}\frac{x_1^3}{p^3}&=\frac{0\cdot p^3-x_1^3\cdot3p^2x_1}{p^6}=-\frac{3x_1^4}{p^4},
+> \end{align*}
+> where we used $p-q=1$, $\partial_{x_1}\bigl(x_1(2+q)\bigr)=2+2q=2p$, $\partial_{x_2}\bigl(x_1(2+q)\bigr)=x_1^2$, $p^2-2q-q^2=(1+2q+q^2)-2q-q^2=1$ and $p-2(2+q)=1+q-4-2q=-(3+q)$. With $v=3ux_1^2$ this gives
+> \[
+> H_{2,x_1}=\frac{3u}{p^2},\quad H_{2,x_2}=\frac{p^2-v}{p^2},\quad H_{3,x_1}=\frac{2p-v}{p^4},\quad H_{3,x_2}=-\frac{x_1^2\bigl((3+q)p-v\bigr)}{p^4}.
+> \]
+> Therefore
+> \begin{align*}
+> p^6\det JH&=-3ux_1^2\bigl((3+q)p-v\bigr)-(p^2-v)(2p-v)\\
+> &=-v(3+q)p+v^2-\bigl(2p^3-p^2v-2pv+v^2\bigr)\\
+> &=-2p^3+vp\,\bigl(-(3+q)+p+2\bigr)=-2p^3+vp\,(p-1-q)=-2p^3,
+> \end{align*}
+> since $p-1-q=0$. So $\det JH=-2/p^3$, and by the chain rule $\det JF=(\det JH\circ G)\cdot\det JG=(-2/p^3)\cdot p^3=-2$ on $p\ne0$. Both sides are polynomials, so $\det JF=-2$ identically. SymPy and Singular both return $-2$ for the full $3\times3$ determinant.
+> 
+> \emph{Step 3: $F$ is not injective.} At $(-1,2,8)$: $q=-2$, $p=-1$, so $F_1=(-1)^3\cdot8+4\cdot(-1)\cdot(4-6)=-8+8=0$, $F_2=2+3(-1)(1)(8)+3(-1)(4)(4-6)=2-24+24=2$, $F_3=-2-3\cdot1\cdot2-(-1)\cdot8=-2-6+8=0$. At $(0,2,-16)$: $q=0$, $p=1$, so $F_1=-16+4\cdot1\cdot4=0$, $F_2=2$, $F_3=0$. At $(1,-1,5)$: $q=-1$, $p=0$, so $F_1=0+1\cdot0=0$, $F_2=-1+0+3\cdot1\cdot1\cdot(4-3)=2$, $F_3=2+3-5=0$. The three points map to $(0,2,0)$, and the fibre ideal over $(0,2,0)$ has vector-space dimension $3$ (Singular, \texttt{vdim}), so the fibre is exactly these three points.
+> 
+> \emph{Step 4: the integral curve and its eliminant.} Take $\Phi=F$, $y=0$ (note $F(0)=0$) and $x=a=(1,2,3)$. The curve $\gamma=\gamma_{a,0}$ satisfies $F(\gamma(t))=ta$, that is $F_1=t$, $F_2=2t$, $F_3=3t$, with $\gamma(0)=0$, so $p=1$ at $t=0$ and $p\ne0$ for small $|t|$. Insert $F_1=t$ into~\eqref{app:ch:id2} and~\eqref{app:ch:id3}. The first gives $2t=x_2+3x_1t/p$; multiplying by $x_1$ and using $q=p-1$, $p-1=2tx_1-3tx_1^2/p$, that is
+> \begin{equation}\label{app:ch:I}
+> \mathrm{(I)}\qquad p^2-(1+2tx_1)p+3tx_1^2=0 .
+> \end{equation}
+> The second gives $3t=x_1(2+q)/p^2-x_1^3t/p^3$; multiplying by $p^3$ and using $2+q=1+p$,
+> \begin{equation}\label{app:ch:II}
+> \mathrm{(II)}\qquad 3tp^3-x_1p^2-x_1p+tx_1^3=0 .
+> \end{equation}
+> We eliminate $p$. From (I), $p^2=(1+2tx_1)p-3tx_1^2$, and then
+> \[
+> p^3=(1+2tx_1)p^2-3tx_1^2p=\bigl[(1+2tx_1)^2-3tx_1^2\bigr]p-3tx_1^2(1+2tx_1).
+> \]
+> Substituting both into (II) reduces it, modulo (I), to $Ap+B=0$ with
+> \begin{align*}
+> A&=3t(1+2tx_1)^2-9t^2x_1^2-x_1(1+2tx_1)-x_1=12t^3x_1^2-9t^2x_1^2+12t^2x_1-2tx_1^2+3t-2x_1,\\
+> B&=-9t^2x_1^2(1+2tx_1)+3tx_1^3+tx_1^3=-tx_1^2\,(18t^2x_1+9t-4x_1).
+> \end{align*}
+> At a common zero, $Ap=-B$, and multiplying (I) by $A^2$ gives $(Ap)^2-(1+2tx_1)A\cdot(Ap)+3tx_1^2A^2=0$, that is
+> \[
+> R:=B^2+(1+2tx_1)AB+3tx_1^2A^2=0
+> \]
+> (no division by $A$ is needed). Table~\ref{app:ch:tab} expands the three terms of $R$ monomial by monomial. Eleven of the eighteen monomials cancel, and the seven that survive give
+> \[
+> R=267t^5x_1^6-108t^4x_1^6-4t^3x_1^6+16t^2x_1^6-18t^3x_1^4-6t^2x_1^3+4tx_1^4=t\,x_1^3\,E(t,x_1),
+> \]
+> where, in reduced form,
+> \begin{equation}\label{app:ch:E}
+> E(t,x_1)=(267t^4-108t^3-4t^2+16t)\,x_1^3-18t^2x_1-6t+4x_1 .
+> \end{equation}
+> ($R$ is also the resultant of (I) and (II) with respect to $p$.) Along $\gamma$ we have $\gamma_1(t)\ne0$ for small $t\ne0$ (Step~5 gives $\gamma_1'(0)=3/2$), so $E(t,\gamma_1(t))=0$ for small $t\ne0$, and by continuity also at $t=0$. Independently, Singular's \texttt{eliminate} applied to $\langle F_1-t,F_2-2t,F_3-3t\rangle$ returns $E$ as the single generator of the elimination ideal, and SymPy's lexicographic Gröbner basis contains $E$ and reduces it to $0$.
+> 
+> \begin{table}[ht]\centering\small
+> \caption{Expansion of $R=B^2+(1+2tx_1)AB+3tx_1^2A^2$ by monomial. The last column is the sum of the three before it; nonzero sums are in bold.}\label{app:ch:tab}
+> \begin{tabular}{lrrrr}\toprule
+> monomial & $B^2$ & $(1+2tx_1)AB$ & $3tx_1^2A^2$ & sum\\\midrule
+> $t^{7}x_1^{6}$ & $0$ & $-432$ & $432$ & $0$ \\
+> $t^{6}x_1^{6}$ & $324$ & $324$ & $-648$ & $0$ \\
+> $t^{6}x_1^{5}$ & $0$ & $-864$ & $864$ & $0$ \\
+> $t^{5}x_1^{6}$ & $0$ & $168$ & $99$ & $\mathbf{267}$ \\
+> $t^{5}x_1^{5}$ & $324$ & $324$ & $-648$ & $0$ \\
+> $t^{4}x_1^{6}$ & $-144$ & $-72$ & $108$ & $\mathbf{-108}$ \\
+> $t^{5}x_1^{4}$ & $0$ & $-648$ & $648$ & $0$ \\
+> $t^{4}x_1^{5}$ & $0$ & $288$ & $-288$ & $0$ \\
+> $t^{3}x_1^{6}$ & $0$ & $-16$ & $12$ & $\mathbf{-4}$ \\
+> $t^{4}x_1^{4}$ & $81$ & $81$ & $-162$ & $0$ \\
+> $t^{3}x_1^{5}$ & $-72$ & $-36$ & $108$ & $0$ \\
+> $t^{2}x_1^{6}$ & $16$ & $0$ & $0$ & $\mathbf{16}$ \\
+> $t^{4}x_1^{3}$ & $0$ & $-216$ & $216$ & $0$ \\
+> $t^{3}x_1^{4}$ & $0$ & $162$ & $-180$ & $\mathbf{-18}$ \\
+> $t^{2}x_1^{5}$ & $0$ & $-24$ & $24$ & $0$ \\
+> $t^{3}x_1^{2}$ & $0$ & $-27$ & $27$ & $0$ \\
+> $t^{2}x_1^{3}$ & $0$ & $30$ & $-36$ & $\mathbf{-6}$ \\
+> $tx_1^{4}$ & $0$ & $-8$ & $12$ & $\mathbf{4}$ \\\bottomrule
+> \end{tabular}
+> \end{table}
+> 
+> \emph{Step 5: the branch through the origin.} At the origin, $E(0,0)=0$. Differentiating~\eqref{app:ch:E},
+> \[
+> \frac{\partial E}{\partial x_1}=3(267t^4-108t^3-4t^2+16t)\,x_1^2-18t^2+4,\qquad \frac{\partial E}{\partial x_1}(0,0)=4\ne0,\qquad \frac{\partial E}{\partial t}(0,0)=-6 .
+> \]
+> By the implicit function theorem there is exactly one analytic branch $x_1=\sum_{k\ge1}a_kt^k$ of $E=0$ through the origin, and $\gamma_1$ is that branch. Its coefficients follow from $E=0$ order by order. The terms of $E$ are $4x_1$, $-6t$, $-18t^2x_1$ and $(16t-4t^2-108t^3+267t^4)x_1^3$, and $x_1^3=a_1^3t^3+3a_1^2a_2t^4+(3a_1^2a_3+3a_1a_2^2)t^5+\cdots$. Collecting powers of $t$:
+> \begin{align*}
+> [t^1]:&\quad 4a_1-6=0, & a_1&=\tfrac32;\\
+> [t^2]:&\quad 4a_2=0, & a_2&=0;\\
+> [t^3]:&\quad 4a_3-18a_1=4a_3-27=0, & a_3&=\tfrac{27}4;\\
+> [t^4]:&\quad 4a_4-18a_2+16a_1^3=4a_4+16\cdot\tfrac{27}8=4a_4+54=0, & a_4&=-\tfrac{27}2;\\
+> [t^5]:&\quad 4a_5-18a_3+48a_1^2a_2-4a_1^3=4a_5-\tfrac{243}2-\tfrac{27}2=4a_5-135=0, & a_5&=\tfrac{135}4 .
+> \end{align*}
+> So $\gamma_1(t)=\tfrac32t+\tfrac{27}4t^3-\tfrac{27}2t^4+\tfrac{135}4t^5+O(t^6)$. As a check, $JF(0)$ has rows $(0,0,1)$, $(0,1,0)$, $(2,0,0)$, and $\gamma'(0)=JF(0)^{-1}a=(3/2,2,1)$, whose first coordinate is $a_1=3/2$.
+> 
+> \emph{Step 6: the discriminant.} For a cubic $\alpha x^3+cx+e$ without quadratic term the discriminant is $-4\alpha c^3-27\alpha^2e^2$. Here $\alpha=t\,b(t)$ with $b(t)=267t^3-108t^2-4t+16$, $c=4-18t^2$ and $e=-6t$, so $27\alpha^2e^2=27t^2b^2\cdot36t^2=972t^4b^2$ and
+> \[
+> \operatorname{disc}_{x_1}E=-4tb\,(4-18t^2)^3-972t^4b^2=-4tb\,\bigl[(4-18t^2)^3+243t^3b\bigr].
+> \]
+> Now $(4-18t^2)^3=64-3\cdot16\cdot18t^2+3\cdot4\cdot324t^4-18^3t^6=64-864t^2+3888t^4-5832t^6$ and $243t^3b=64881t^6-26244t^5-972t^4+3888t^3$, so the bracket is
+> \[
+> 59049t^6-26244t^5+2916t^4+3888t^3-864t^2+64=(243t^3-54t^2+8)^2,
+> \]
+> as one sees from $243^2=59049$, $2\cdot243\cdot54=26244$, $54^2=2916$, $2\cdot243\cdot8=3888$, $2\cdot54\cdot8=864$ and $8^2=64$. In reduced form,
+> \[
+> \operatorname{disc}_{x_1}E=-4t\,(243t^3-54t^2+8)^2\,(267t^3-108t^2-4t+16)\neq0,
+> \]
+> so $E$ is separable in $x_1$.
+> 
+> \emph{Step 7: $E$ is absolutely irreducible.} $E$ is irreducible over $\mathbb Q$ (SymPy \texttt{factor\_list} and Singular \texttt{factorize} each return a single factor of multiplicity $1$). Suppose $E$ factored nontrivially over $\mathbb C$. Since $E$ is irreducible over $\mathbb Q$ and separable, its factors over $\overline{\mathbb Q}$ would be at least two distinct conjugates under $\mathrm{Gal}(\overline{\mathbb Q}/\mathbb Q)$. Each conjugate vanishes at every rational zero of $E$, so all of them would vanish at the rational point $(0,0)$, and $(0,0)$ would be a singular point of $E=0$. But $\partial E/\partial x_1(0,0)=4\ne0$, so $(0,0)$ is smooth. Hence $E$ is irreducible in $\mathbb C[t][x_1]$. Its coefficients $t\,b(t)$, $0$, $4-18t^2$ and $-6t$ have no common factor ($4-18t^2$ is $4$ at $t=0$, while $-6t$ vanishes only there), so by Gauss's lemma $E$ is irreducible in $\mathbb C(t)[x_1]$. An irreducible cubic has no root, so no $R\in\mathbb C(t)$ satisfies $E(t,R(t))\equiv0$.
+> 
+> \emph{Step 8: conclusion.} If $\gamma_1$ were the restriction of a rational function $R(t)$, then $E(t,R(t))$ would be a rational function vanishing on a neighbourhood of $0$, hence identically, contradicting Step~7. So $\gamma_{a,0}$ has no rational extension, and Proposition~1.1(i) fails for $\Phi=F$, $x=(1,2,3)$, $y=0$. Proposition~8.10(i) fails for the same data, since a map regular on a Zariski-open $U$ has rational coordinates, and its first coordinate would agree with $\gamma_1$ on a nonempty open set. This falsifies the general-$n$ statements at $n=3$. It does not by itself falsify the instance $n=2$, which has the strength of JC(2).
+> 
+> \subsection{The dependency chain of Theorem 10.4}\label{app:ch:chain}
+> 
+> Theorem~10.4 (l.~1708) is the statement that an étale polynomial endomorphism of $\mathbb C^2$ is a polynomial automorphism, that is, JC(2); Theorem~1.3 (l.~320) restates it. Its proof invokes Proposition~8.10(i) at l.~1726 to conclude that $t\mapsto P((x_1,t))$ is the restriction of a rational map. The proof of Proposition~8.10 (l.~1473) works with the holomorphic extension of $\varphi_{x,y}$ to all of $U$, which is the content of Lemma~8.9 (l.~1453--1471). The proof of Lemma~8.9 invokes Corollary~8.8 at l.~1464. The proof of Corollary~8.8 (l.~1412) applies the proposition of \S3 at l.~1433 (cited as ``Proposition~\textbackslash ref\{hf\}'', the label of \S3; the only proposition of \S3 is Proposition~3.2, label \texttt{phf}), under conditions said to be analogous to (2) and (3) of \S3 (l.~1430). Schematically,
+> \[
+> \text{Thm 10.4}\ \longrightarrow\ \text{Prop. 8.10(i)}\ \longrightarrow\ \text{Lemma 8.9}\ \longrightarrow\ \text{Cor. 8.8}\ \longrightarrow\ \text{Prop. 3.2}.
+> \]
+> Proposition~3.2 is false (\S\ref{app:ch:sqrt}), so the proof of Theorem~10.4 is invalid as written. The step at l.~1430, where the hypotheses of Proposition~3.2 are matched only ``analogously'', is a further gap, independent of the counterexample. We did not check the other steps of \S\S4--9 of \cite{Charbonnel2026}; the refutation does not need them.
+> 
+> \emph{What this does and does not show.} The refutation is of the proof, not of the statement. Theorem~10.4 is JC(2), which is open; nothing in this appendix proves or refutes it. Grade: B/I1 (exact computations agreeing in two programs and complete elementary hand arguments, checked within one line of work, with no kernel proof).
+> 
+> 
+3997a4231,4232
+> \bibitem{Charbonnel2026} J.-Y.~Charbonnel, \textit{Integral curves and \'Etale polynomial endomorphisms}, \href{https://arxiv.org/abs/2612.15156v1}{arXiv:\nolinkurl{2612.15156v1}} (version~1, submitted December 9, 2026).
+> 
+4044c4279
+< The research reported here was carried out with agentic AI assistance, used for deep literature research and for writing Wolfram Language (Mathematica), Singular, Lean and SymPy code. This assistance cut the research time by roughly a thousandfold, from what would have been several years to a few months. Some of the cited records were produced in this way: the blind replication \cite{ClaudeBlind} and some independent re-derivations were made by separate AI systems, and the deposit \cite{JC125note} names the assistant as a co-author. Two further AI systems, a Claude Opus agent and Google Co-Scientist, contributed outside reviews and claims during December 2026; their output is treated as outside work, audited claim by claim, and moves no grade by itself (\S\ref{rp:sec:captains}). Every result in the paper has been checked by the tools and procedures described in Appendix~\ref{app:methods}, and we take responsibility for all of it.
+---
+> The research reported here was carried out with agentic AI assistance, used for deep literature research and for writing Wolfram Language (Mathematica), Singular, Lean and SymPy code. This assistance cut the research time by roughly a thousandfold, from what would have been several years to a few months. Some of the cited records were produced in this way: the blind replication \cite{ClaudeBlind} and some independent re-derivations were made by separate AI systems, and the deposit \cite{JC125note} names the assistant as a co-author. Two further AI systems, a Claude Opus agent and Google Co-Scientist, contributed outside reviews and claims during December 2026; their output is treated as outside work, audited claim by claim, and moves no grade by itself (\S\ref{rp:sec:captains}). The refutation of the proof in \cite{Charbonnel2026} (Appendix~\ref{app:charbonnel}) was found by an AI agent and audited by a second agent within the same line of work (I1); every number in it was then recomputed for this edition. Every result in the paper has been checked by the tools and procedures described in Appendix~\ref{app:methods}, and we take responsibility for all of it.
