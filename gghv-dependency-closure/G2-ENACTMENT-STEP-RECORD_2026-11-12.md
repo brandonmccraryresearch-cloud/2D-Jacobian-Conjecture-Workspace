@@ -138,6 +138,7 @@ unconditionally" or JC(2) language; no a816 or rank-lemma changes.
   $l > 1$ statement is not covered by pinned `prop21_two`. Corrected in
   all three places (§3.2 table l.240; §3.4 item 5 l.282; §6.3 table l.531)
   and §3.4 item 5 reworded; binding item is (2a) itself.
+  > **SUPERSEDED 2026-12-19 (erratum W-P21): prop21_two pins [P,Q]≠0 but GGV1 Prop 2.1(2) assumes [P,Q]=0 (`\!` misread); prop21_two_a_of_b hypotheses jointly inconsistent (kernel-checked 4K/I1, same model); Prop 2.1(2) carried as an assumption, no valid proof either direction; does not touch branches (a)/(b)/(c), Prop 4.3, or the Dec 17/18 papers. Same inverted hypothesis makes `prop21_two_b_of_a` VACUOUS in char 0 (hand argument, B/I1, not kernel); its proof content (common-power lemma, `wform_of_homog`) is reusable once the pin is corrected. See `errata/prop21-vacuity-2026-12-19/ERRATUM_W-P21.md`.**
 - **F14:** nine-equation row — CONDITIONAL (P3 closed by leg 10, kernel;
   P6 absorbed; P1, P2 carried; P4 discharged inside the bridge via `hD2`,
   to be supplied at instantiation ($t = D_2/3$); P5 carried as `hFm4` in

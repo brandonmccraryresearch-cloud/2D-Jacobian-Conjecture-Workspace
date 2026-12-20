@@ -790,12 +790,13 @@ at filing: the only "sorry" hits are header-comment words). The
 #### `gghv_full_ggvstar_ggv1_2026-11-06.lean` (File 2a: [GGV1] Thm 7.6(5), Prop 2.11(3), Prop 2.1) — 234,718 bytes, 5,119 lines, sha256 `1aab45bbf3b58512`
 
 - **Verdict:** Thm 7.6(5) CONDITIONAL; Prop 2.11(3) CONDITIONAL;
-  Prop 2.1(2b)→(2a) KERNEL-clean; (2a)→(2b) BLOCKED; D2 power laws
+  Prop 2.1(2b)→(2a) ~~KERNEL-clean~~ VACUOUS (erratum W-P21); (2a)→(2b) BLOCKED; D2 power laws
   PROVED.
 - **Axioms** (round-5 run2): `divisibilidad_gghv_use8` and
   `divisibilidad_gghv_use8_of_arxiv` [triple] (ll.4714/4725);
   `pavadass3_of_descended` [triple] (l.4832);
   `prop21_two_a_of_b` [triple] (l.5065);
+  **[`prop21_two_a_of_b`: vacuous — see erratum. SUPERSEDED 2026-12-19 (erratum W-P21): prop21_two pins [P,Q]≠0 but GGV1 Prop 2.1(2) assumes [P,Q]=0 (`\!` misread); prop21_two_a_of_b hypotheses jointly inconsistent (kernel-checked 4K/I1, same model); Prop 2.1(2) carried as an assumption, no valid proof either direction; does not touch branches (a)/(b)/(c), Prop 4.3, or the Dec 17/18 papers. See `errata/prop21-vacuity-2026-12-19/ERRATUM_W-P21.md`.]**
   `coeffAt_pmul_assoc` **[propext, Quot.sound]** (l.4939) —
   **G1 correction F1:** this is NOT [triple]; `ppow_add_kt`
   [triple] (l.5020); `ppow_mul_kt` [triple] (l.5050). All three
