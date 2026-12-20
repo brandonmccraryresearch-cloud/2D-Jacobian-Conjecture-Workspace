@@ -35,6 +35,7 @@ legs + assembly:
   lemmas). Leg B can consume it with those premises named.
 - **Prop 2.1(2a)→(2b) — BLOCKED** (univariate common-power lemma +
   z-form reduction; Leg F).
+- **Prop 2.1(2) ([GGV1]) — CARRIED as an assumption (erratum W-P21, 2026-12-19).** SUPERSEDED 2026-12-19 (erratum W-P21): prop21_two pins [P,Q]≠0 but GGV1 Prop 2.1(2) assumes [P,Q]=0 (`\!` misread); prop21_two_a_of_b hypotheses jointly inconsistent (kernel-checked 4K/I1, same model); Prop 2.1(2) carried as an assumption, no valid proof either direction; does not touch branches (a)/(b)/(c), Prop 4.3, or the Dec 17/18 papers. See `errata/prop21-vacuity-2026-12-19/ERRATUM_W-P21.md`.
 - **[GGV5] enumeration completeness — BLOCKED** (pair-to-chain construction
   + PLLC-to-table attribution; Leg F `enum_complete_of_links` names the
   two open links `hchain`/`hattrib`).
@@ -622,8 +623,9 @@ LEAN_EXIT=0, 0 error lines, NO sorryAx; md5s recomputed and matching:
   (File 2a, l.4832) modulo hproc (multiplicity-procedure premise).
   Direction CORRECTED: the base pinned the ASCENT form; item (3) is a
   DESCENT.
-- [GGV1] Prop 2.1(2b): (2b)→(2a) KERNEL-clean (`prop21_two_a_of_b`
+- [GGV1] Prop 2.1(2b): (2b)→(2a) ~~KERNEL-clean~~ VACUOUS (`prop21_two_a_of_b`
   [triple], File 2a l.5065, modulo `prop21_two`'s own hypotheses).
+  > **SUPERSEDED 2026-12-19 (erratum W-P21): prop21_two pins [P,Q]≠0 but GGV1 Prop 2.1(2) assumes [P,Q]=0 (`\!` misread); prop21_two_a_of_b hypotheses jointly inconsistent (kernel-checked 4K/I1, same model); Prop 2.1(2) carried as an assumption, no valid proof either direction; does not touch branches (a)/(b)/(c), Prop 4.3, or the Dec 17/18 papers. See `errata/prop21-vacuity-2026-12-19/ERRATUM_W-P21.md`.** The (2b)→(2a) "KERNEL-clean" label above is a type-check of a vacuous theorem, not content.
   (2a)→(2b) BLOCKED — blocker: univariate common-power lemma
   (fⁿ = α·gᵐ, gcd(m,n)=1 ⇒ f,g powers of a common polynomial, via
   factorization/multiplicity over an algebraic closure) + z-form
@@ -841,7 +843,7 @@ exhaustiveness + the reduction chain, ledgered not re-derived.
   proves the three cases + the ℓ=1 clause from `FinitasData`; the
   remaining carried premises are the paper's univariate lemmas (named
   in `FinitasData`), not the whole proposition.
-- **Prop 2.1(2b)→(2a) — KERNEL-clean** (`prop21_two_a_of_b` [triple]).
+- ~~**Prop 2.1(2b)→(2a) — KERNEL-clean** (`prop21_two_a_of_b` [triple]).~~ **REMOVED from Discharged — moved to carried (Honest headline, item "Prop 2.1(2) — CARRIED"). SUPERSEDED 2026-12-19 (erratum W-P21): prop21_two pins [P,Q]≠0 but GGV1 Prop 2.1(2) assumes [P,Q]=0 (`\!` misread); prop21_two_a_of_b hypotheses jointly inconsistent (kernel-checked 4K/I1, same model); Prop 2.1(2) carried as an assumption, no valid proof either direction; does not touch branches (a)/(b)/(c), Prop 4.3, or the Dec 17/18 papers. See `errata/prop21-vacuity-2026-12-19/ERRATUM_W-P21.md`.**
 - **(2a)→(2b) — BLOCKED** (see §1 R18; the univariate common-power lemma
   + z-form reduction are the precise blockers, not a vague "open").
 

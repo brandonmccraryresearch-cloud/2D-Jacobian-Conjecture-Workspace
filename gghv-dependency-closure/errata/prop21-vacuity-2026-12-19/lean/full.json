@@ -1,0 +1,70 @@
+{
+  "file": "/home/hatch/workspace/research/prop21-vacuity-2026-12-19/lean/all.lean",
+  "sha256": "59e58c8dd76a5eeb315407720211994363d5d396df2491564015dcfe19031abd",
+  "toolchain": "leanprover/lean4:v4.34.0",
+  "mathlib_oleans": "/home/hatch/workspace/research/jc2-72-108-exact-certificates/Lean4/.lake/packages/mathlib (read-only)",
+  "prescan_hard": [],
+  "prescan_soft": [],
+  "theorems": [
+    "prop21_two_a_of_b_hyps_inconsistent",
+    "prop21_two_pinned_false_witness",
+    "prop21_two_a_of_b",
+    "prop21_two_a_of_b_corr",
+    "prop21_two_a_of_b_corr_nonvacuous",
+    "prop21_two_a_of_b_corr_witness_applied"
+  ],
+  "scratch": "/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010811-59e58c8d",
+  "lock_wait_s": 0.0,
+  "lean_rc": 0,
+  "wall_s": 19.0,
+  "peak_rss_mb": 1851,
+  "peak_rss_anon_mb": 305,
+  "killed": null,
+  "lean_output_tail": "me/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010811-59e58c8d/Check59e58c8d.lean:2871:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010811-59e58c8d/Check59e58c8d.lean:2916:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010811-59e58c8d/Check59e58c8d.lean:2916:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010811-59e58c8d/Check59e58c8d.lean:2919:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010811-59e58c8d/Check59e58c8d.lean:2919:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010811-59e58c8d/Check59e58c8d.lean:2944:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010811-59e58c8d/Check59e58c8d.lean:2944:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010811-59e58c8d/Check59e58c8d.lean:2945:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010811-59e58c8d/Check59e58c8d.lean:2945:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010811-59e58c8d/Check59e58c8d.lean:2974:6: warning: Variable name `e` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _e\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010811-59e58c8d/Check59e58c8d.lean:3079:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010811-59e58c8d/Check59e58c8d.lean:3079:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010811-59e58c8d/Check59e58c8d.lean:3082:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010811-59e58c8d/Check59e58c8d.lean:3082:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010811-59e58c8d/Check59e58c8d.lean:3275:57: warning: This simp argument is unused:\n  h'\n\nHint: Omit it from the simp argument list.\n  [apply] simp [P, coeffAt, pscale, ppow, pmul, expAdd, h]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010811-59e58c8d/Check59e58c8d.lean:3281:57: warning: This simp argument is unused:\n  h'\n\nHint: Omit it from the simp argument list.\n  [apply] simp [Q, coeffAt, pscale, ppow, pmul, expAdd, h]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'prop21_two_a_of_b_hyps_inconsistent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'prop21_two_pinned_false_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'prop21_two_a_of_b' depends on axioms: [propext, Classical.choice, Quot.sound]\n'prop21_two_a_of_b_corr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'prop21_two_a_of_b_corr_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]\n'prop21_two_a_of_b_corr_witness_applied' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "leanchecker": {
+    "rc": 0,
+    "wall_s": 209.8,
+    "peak_rss_mb": 1569,
+    "killed": null,
+    "output_tail": "",
+    "mode": "--fresh (full replay incl. imports)"
+  },
+  "errors": [],
+  "uses_sorry": false,
+  "axioms": {
+    "prop21_two_a_of_b_hyps_inconsistent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "prop21_two_pinned_false_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "prop21_two_a_of_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "prop21_two_a_of_b_corr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "prop21_two_a_of_b_corr_nonvacuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "prop21_two_a_of_b_corr_witness_applied": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "nonstandard_axioms": {},
+  "theorems_not_printed": [],
+  "verdict": "PASS",
+  "reason": "kernel-checked, standard axioms only"
+}

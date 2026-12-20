@@ -1,0 +1,53 @@
+[lean_check] waiting for heavy lock /home/hatch/workspace/.locks/heavy.lock
+{
+  "file": "/home/hatch/workspace/research/prop21-vacuity-2026-12-19/lean/killtest.lean",
+  "sha256": "bc2ed7ef27492e548c670fa7e853e27603b6f4a8782c513f05bcdc62b8648159",
+  "toolchain": "leanprover/lean4:v4.34.0",
+  "mathlib_oleans": "/home/hatch/workspace/research/jc2-72-108-exact-certificates/Lean4/.lake/packages/mathlib (read-only)",
+  "prescan_hard": [],
+  "prescan_soft": [],
+  "theorems": [
+    "prop21_two_a_of_b_hyps_inconsistent",
+    "prop21_two_pinned_false_witness",
+    "prop21_two_a_of_b"
+  ],
+  "scratch": "/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef",
+  "lock_wait_s": 0.0,
+  "lean_rc": 0,
+  "wall_s": 21.0,
+  "peak_rss_mb": 1827,
+  "peak_rss_anon_mb": 294,
+  "killed": null,
+  "lean_output_tail": "g: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:2763:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:2763:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:2870:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:2870:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:2871:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:2871:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:2916:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:2916:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:2919:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:2919:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:2944:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:2944:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:2945:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:2945:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:2974:6: warning: Variable name `e` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _e\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:3079:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:3079:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:3082:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T010606-bc2ed7ef/Checkbc2ed7ef.lean:3082:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n'prop21_two_a_of_b_hyps_inconsistent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'prop21_two_pinned_false_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'prop21_two_a_of_b' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "leanchecker": {
+    "rc": 0,
+    "wall_s": 29.0,
+    "peak_rss_mb": 1392,
+    "killed": null,
+    "output_tail": "",
+    "mode": "quick (module only)"
+  },
+  "errors": [],
+  "uses_sorry": false,
+  "axioms": {
+    "prop21_two_a_of_b_hyps_inconsistent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "prop21_two_pinned_false_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "prop21_two_a_of_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "nonstandard_axioms": {},
+  "theorems_not_printed": [],
+  "verdict": "PASS-REVIEW",
+  "reason": "kernel-checked, standard axioms only; review needed: --quick: leanchecker not --fresh; rerun without --quick before any grade claim"
+}

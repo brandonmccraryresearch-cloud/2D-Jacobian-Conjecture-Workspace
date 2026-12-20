@@ -36,7 +36,7 @@ TERMINATED). Lean version throughout the cited logs: 4.34.0.
 | 2 | Fields 9–10 refined: `link_924/927_derived` [triple] by kernel composition; assembly FULL_EXIT=0 135 s, AXIOMS_EXIT=0 50 s, 0 errors, no sorryAx | PASS | `assembly_axioms.log`: both [triple]; `assembly_full.log` grep error = 0, sorryAx = 0; timings/exit codes recorded in `assembly_log.md` only (see note) |
 | 3 | R8 axiom lists (b2/b1/b0 [], lo/hi [propext], Q [propext, Quot.sound]) | PASS | `r8_axioms.log` matches the inventory table exactly |
 | 4 | Prop 3.12 CONDITIONAL (`finitas_of_data` [triple], FinitasData premises named) | PASS | File 1 l.5469 / l.5293; round-5 axioms [triple]; §N header maps fields to the five paper lemmas |
-| 5 | Prop 2.1(2a)→(2b) BLOCKED (common-power lemma + z-form reduction) | PASS | Blocker stated precisely in File 2a §R header; `prop21_two_a_of_b` l.5065 [triple]; no (2a)→(2b) theorem exists |
+| 5 | Prop 2.1(2a)→(2b) BLOCKED (common-power lemma + z-form reduction) | PASS | Blocker stated precisely in File 2a §R header; `prop21_two_a_of_b` l.5065 [triple]; no (2a)→(2b) theorem exists — **type-check PASS only; content vacuous. SUPERSEDED 2026-12-19 (erratum W-P21): prop21_two pins [P,Q]≠0 but GGV1 Prop 2.1(2) assumes [P,Q]=0 (`\!` misread); prop21_two_a_of_b hypotheses jointly inconsistent (kernel-checked 4K/I1, same model); Prop 2.1(2) carried as an assumption, no valid proof either direction; does not touch branches (a)/(b)/(c), Prop 4.3, or the Dec 17/18 papers. See `errata/prop21-vacuity-2026-12-19/ERRATUM_W-P21.md`.** |
 | 6 | [GGV5] completeness BLOCKED (`enum_complete_of_links`, hchain/hattrib) | PASS | File 2b l.5529; both links open hypotheses; [triple] round-5 |
 | 7 | [GGV6] Thm 7.3 NOT PROVED as a theorem (combination proved in base only) | PASS | `ggv6_thm73_stmt` l.4664 is a `def` (pinned statement); `ggv6_combine` proved; `ggv6_discard84_from_thm73` l.5458 [triple] conditional on h73 |
 | 8 | Four red rows CONDITIONAL; Remark 3.31 CONDITIONAL ((10,25)/(14,35) forcing carried) | PASS | Red rows ll.5591/5603/5616/5640, all [triple] round-5; `remark331_of_data` l.5625 [triple] via `prop329_of_data` |
@@ -113,6 +113,7 @@ lemma — if fⁿ = α·gᵐ with gcd(m,n) = 1 then f, g are powers of a common
 polynomial … (ii) the z-form reduction P = x^{r/l}y^s f(z), which is not
 in the KTerm layer." No theorem proving (2a)→(2b) exists in the file.
 The forward direction `prop21_two_a_of_b` l.5065 is [triple] (round-5).
+> **Erratum W-P21 (2026-12-19):** the [triple] result is a type-check PASS only; content vacuous. SUPERSEDED 2026-12-19 (erratum W-P21): prop21_two pins [P,Q]≠0 but GGV1 Prop 2.1(2) assumes [P,Q]=0 (`\!` misread); prop21_two_a_of_b hypotheses jointly inconsistent (kernel-checked 4K/I1, same model); Prop 2.1(2) carried as an assumption, no valid proof either direction; does not touch branches (a)/(b)/(c), Prop 4.3, or the Dec 17/18 papers. See `errata/prop21-vacuity-2026-12-19/ERRATUM_W-P21.md`.
 
 ### 6. [GGV5] completeness BLOCKED — PASS
 File 2b l.5529 `theorem enum_complete_of_links` takes `hchain` (every
