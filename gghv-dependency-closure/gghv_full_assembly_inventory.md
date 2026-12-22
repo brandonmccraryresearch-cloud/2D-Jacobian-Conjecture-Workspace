@@ -45,7 +45,7 @@ legs + assembly:
   CONDITIONAL (`ggv6_discard84_from_thm73`, [triple]).
 - **Four red rows — CONDITIONAL** (Leg F, all four [triple], each on its
   named external discard + connection hypothesis).
-- **Remark 3.31 — CONDITIONAL** (`remark331_of_data`, [triple]); the
+- ~~**Remark 3.31 — CONDITIONAL**~~ [SUPERSEDED 2026-12-19, ERRATUM W-LF: hypotheses jointly unsatisfiable, so the theorem is vacuous (kernel-checked 4K/I1); credit reverts to CARRIED; see errata/leg-f-vacuity-2026-12-19/] (`remark331_of_data`, [triple]); the
   (10,25)/(14,35) forcing is CARRIED (paper: "without a formal proof").
 - **E11/E19/E20/E23 — Laurent fold-in DONE** (see §7): E11 PARTIAL
   (generic sqrt-series lemma KERNEL; §5 instance NOT separately applied
@@ -57,7 +57,7 @@ legs + assembly:
   (`exists_tilde` / `tilde_discharge`); E23 PARTIAL (monomial bracket +
   ODE uniqueness KERNEL; series-bracket reduction CONDITIONAL on `hdeg`).
   **ValAxioms diagnosis (KERNEL):** Leg D's `ValAxioms` structure is
-  uninstantiable — unconditional `mul` forces w ≡ 0
+  ~~uninstantiable~~ [ERRATUM W-LF: cannot encode the intended nontrivial valuations; instantiated by w ≡ 0] — unconditional `mul` forces w ≡ 0
   (`ValAxiomsOrig.forces_zero`, [propext, Quot.sound]) — so Leg D's
   `e19_bound_step_21/_1m1/finite_bounds` can never be instantiated with
   v_{2,1}/v_{1,−1}; the usable bound steps are the fragment's `valcore_*`
@@ -149,7 +149,7 @@ into named sub-premises + kernel composition; it does not eliminate them.
 |---|---|---|
 | E1 Thm 2.1 | CONDITIONAL | `theorem21_minimal_v2` [triple] (assembly run 2026-11-07: FULL_EXIT=0, 135 s) |
 | E2 §2 table | KERNEL (table) / CONDITIONAL (red rows) / BLOCKED (completeness) | `gghv_table_full` [] (Leg A); red rows §3; completeness Leg F BLOCKED |
-| E3 §3 max=120 | KERNEL arithmetic + CONDITIONAL discard | `discard_120_kernel_data`, `discard_120_row` [] (Leg A); `prop329_of_data` [triple] (Leg F) |
+| E3 §3 max=120 | KERNEL arithmetic + CONDITIONAL discard | `discard_120_kernel_data`, `discard_120_row` [] (Leg A); ~~`prop329_of_data` [triple] (Leg F)~~ [SUPERSEDED 2026-12-19, ERRATUM W-LF: hypotheses jointly unsatisfiable, so the theorem is vacuous (kernel-checked 4K/I1); credit reverts to CARRIED; see errata/leg-f-vacuity-2026-12-19/] |
 | E4 §3 max=84 | KERNEL arithmetic + CONDITIONAL discard | `discard_84_kernel_data`, `discard_84_row` [] (Leg A); `ggv6_discard84_from_thm73` [triple] (Leg F) |
 | E5 Prop 4.1 (9,27) | CONDITIONAL | `prop41_conditional` [propext, Quot.sound] (Leg B l.407) |
 | E6 Prop 4.2 (9,24) | CONDITIONAL | `prop42_conditional` [triple] (Leg B l.753) |
@@ -165,7 +165,7 @@ into named sub-premises + kernel composition; it does not eliminate them.
 | E16 9-eq system (§5) | KERNEL (elimination only); derivation OPEN | `e16_principal` [triple], `e16_cert` [propext, Quot.sound] (Leg C); I1 Gröbner/resultant |
 | E17 Cor 5.2 | CONDITIONAL | `cor52_conditional` [] (Leg C l.831) |
 | E18 Thm 6.1 | CONDITIONAL | `s6_theorem61` [triple] (Leg D l.1577) |
-| E19 calculo de C para 7 | PARTIAL (fold-in §7) | §6 existence + bounds KERNEL (`laurent_series_discharge_s6`, fragment); F CONDITIONAL (`f_discharge_lp_s6` on `GGV1InputsLp` + unit) |
+| E19 calculo de C para 7 | PARTIAL (fold-in §7) | §6 existence + bounds KERNEL (`laurent_series_discharge_s6`, fragment); ~~F CONDITIONAL (`f_discharge_lp_s6` on `GGV1InputsLp` + unit)~~ [SUPERSEDED 2026-12-19, ERRATUM W-LF: hypotheses jointly unsatisfiable, so the theorem is vacuous (kernel-checked 4K/I1); credit reverts to CARRIED; see errata/leg-f-vacuity-2026-12-19/] |
 | E20 Remark (§6) | KERNEL modulo Ptcoef input data (fold-in §7) | `exists_tilde` / `tilde_discharge` (fragment); `e20_assembly` [propext, Quot.sound] (Leg D l.498) |
 | E21 D_k ∈ K[y] (§6) | CONDITIONAL (kernel modulo named inputs) | `e21_membership` [triple] (Leg D l.1455) |
 | E22 9-eq system (§6) | KERNEL (elimination/displays only); derivation OPEN | `s6_principal_eq` [triple] (Leg D l.954); k=2 + non-square KERNEL |
@@ -198,7 +198,7 @@ swap (`pair_72_108_from_828_swapped`, Leg A).
 Kernel (Leg A): `v_120_direction`, `v_120_en_unique`, `d0_bound`,
 `d0_forced_4`, `corner_120_exponents`, packaged in
 `discard_120_kernel_data`; `discard_120_row` [] (conditional on
-`prop329` + `link_120`). Leg F: `prop329_of_data` [triple]
+`prop329` + `link_120`). ~~Leg F: `prop329_of_data` [triple]~~ [SUPERSEDED 2026-12-19, ERRATUM W-LF: hypotheses jointly unsatisfiable, so the theorem is vacuous (kernel-checked 4K/I1); credit reverts to CARRIED; see errata/leg-f-vacuity-2026-12-19/]
 (`gghv_full_ggvstar_2026-11-06.lean` l.5593) — [GGV2] Prop 3.29
 CONDITIONAL on FinitasData-existence per AdmStep + hSE (starting-vs-end
 instance); `llc_imp_pllc` [triple] (l.5658) — LLC = PLLC + pair-origin
@@ -209,7 +209,7 @@ Carried: [GGV1] Thm 7.6(5) — CONDITIONAL (`divisibilidad_gghv_use8`
 (published numbering UNVERIFIED — published §7 text NOT FOUND,
 retrieval leg; §8 precedent shows numbering can shift, so arXiv ≠
 published is not assumed) and (b) the corner-index identification;
-[GGV2] Remark 3.31 — CONDITIONAL (`remark331_of_data` [triple],
+[GGV2] Remark 3.31 — ~~CONDITIONAL~~ [SUPERSEDED 2026-12-19, ERRATUM W-LF: hypotheses jointly unsatisfiable, so the theorem is vacuous (kernel-checked 4K/I1); credit reverts to CARRIED; see errata/leg-f-vacuity-2026-12-19/] (`remark331_of_data` [triple],
 l.5625), (10,25)/(14,35) forcing CARRIED; the last-possible-corner
 computation itself (Leg F).
 
@@ -423,11 +423,11 @@ recursion is CLEAN, unlike §5). §6 existence + (b_k)/(c_k) bounds
 KERNEL via the fragment's `laurent_series_discharge_s6` [triple]
 (fragment l.1541): C with C² = P, C.coeff(−3) = T 1, bounds lpMaxDeg ≤
 1+2n and lpMinDeg ≤ n−1, no coefficients below −3, v10 C = 3. F
-CONDITIONAL via `exists_F_lp` / `f_discharge_lp_s6` (fragment l.1681)
+~~CONDITIONAL via `exists_F_lp` / `f_discharge_lp_s6` (fragment l.1681)~~ [SUPERSEDED 2026-12-19, ERRATUM W-LF: hypotheses jointly unsatisfiable, so the theorem is vacuous (kernel-checked 4K/I1); credit reverts to CARRIED; see errata/leg-f-vacuity-2026-12-19/]
 on `GGV1InputsLp` + the unit u with ↑u = C (unit supplied KERNEL by
 `isUnit_of_coeff`). **ValAxioms diagnosis (KERNEL, fragment
 `ValAxiomsOrig.forces_zero/nonneg/no_nontrivial`, [propext,
-Quot.sound]):** Leg D's `ValAxioms` structure is uninstantiable —
+Quot.sound]):** Leg D's `ValAxioms` structure is ~~uninstantiable~~ [ERRATUM W-LF: cannot encode the intended nontrivial valuations; instantiated by w ≡ 0] —
 unconditional `mul` (w(a·b) = w a + w b for ALL a, b, including a = 0)
 forces w ≡ 0, and `add` forces w ≥ 0, inconsistent with any valuation
 taking a negative value (e.g. v_{2,1}(y⁻¹) = −1). Hence Leg D's
@@ -869,7 +869,7 @@ Per-item verdicts (see the §1 detail entries for the full statements):
   NOT discharged (min-degree ValCore on RatFunc K missing).
 - **E19** (§6): existence + (b_k)/(c_k) bounds KERNEL
   (`laurent_series_discharge_s6`); F CONDITIONAL (`exists_F_lp` /
-  `f_discharge_lp_s6` on `GGV1InputsLp` + unit).
+  `f_discharge_lp_s6` on `GGV1InputsLp` + unit). [SUPERSEDED 2026-12-19, ERRATUM W-LF: hypotheses jointly unsatisfiable, so the theorem is vacuous (kernel-checked 4K/I1); credit reverts to CARRIED; see errata/leg-f-vacuity-2026-12-19/]
 - **E20** (§6): tilde-series existence KERNEL modulo Ptcoef input data
   (`exists_tilde` / `tilde_discharge`).
 - **E23** (§6): monomial bracket + ODE uniqueness KERNEL;
@@ -877,7 +877,7 @@ Per-item verdicts (see the §1 detail entries for the full statements):
   (`bracket_reduction_discharge`).
 
 **ValAxioms diagnosis (KERNEL — acts on Leg D's framework):** Leg D's
-`ValAxioms` structure is uninstantiable. The fragment proves
+`ValAxioms` structure is ~~uninstantiable~~ [ERRATUM W-LF: cannot encode the intended nontrivial valuations; instantiated by w ≡ 0]. The fragment proves
 (`ValAxiomsOrig.forces_zero`, [propext, Quot.sound], fragment l.116)
 that unconditional `mul` — w(a·b) = w a + w b for ALL a, b, including
 a = 0 — forces w ≡ 0 (w(0) = w(0) + w(b) for every b), and `nonneg` /

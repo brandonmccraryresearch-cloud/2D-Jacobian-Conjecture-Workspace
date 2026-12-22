@@ -39,10 +39,10 @@ TERMINATED). Lean version throughout the cited logs: 4.34.0.
 | 5 | Prop 2.1(2a)→(2b) BLOCKED (common-power lemma + z-form reduction) | PASS | Blocker stated precisely in File 2a §R header; `prop21_two_a_of_b` l.5065 [triple]; no (2a)→(2b) theorem exists — **type-check PASS only; content vacuous. SUPERSEDED 2026-12-19 (erratum W-P21): prop21_two pins [P,Q]≠0 but GGV1 Prop 2.1(2) assumes [P,Q]=0 (`\!` misread); prop21_two_a_of_b hypotheses jointly inconsistent (kernel-checked 4K/I1, same model); Prop 2.1(2) carried as an assumption, no valid proof either direction; does not touch branches (a)/(b)/(c), Prop 4.3, or the Dec 17/18 papers. See `errata/prop21-vacuity-2026-12-19/ERRATUM_W-P21.md`.** |
 | 6 | [GGV5] completeness BLOCKED (`enum_complete_of_links`, hchain/hattrib) | PASS | File 2b l.5529; both links open hypotheses; [triple] round-5 |
 | 7 | [GGV6] Thm 7.3 NOT PROVED as a theorem (combination proved in base only) | PASS | `ggv6_thm73_stmt` l.4664 is a `def` (pinned statement); `ggv6_combine` proved; `ggv6_discard84_from_thm73` l.5458 [triple] conditional on h73 |
-| 8 | Four red rows CONDITIONAL; Remark 3.31 CONDITIONAL ((10,25)/(14,35) forcing carried) | PASS | Red rows ll.5591/5603/5616/5640, all [triple] round-5; `remark331_of_data` l.5625 [triple] via `prop329_of_data` |
+| 8 | Four red rows CONDITIONAL; Remark 3.31 CONDITIONAL ((10,25)/(14,35) forcing carried) | PASS | Red rows ll.5591/5603/5616/5640, all [triple] round-5; `remark331_of_data` l.5625 [triple] via `prop329_of_data` [SUPERSEDED 2026-12-19, ERRATUM W-LF: hypotheses jointly unsatisfiable, so the theorem is vacuous (kernel-checked 4K/I1); credit reverts to CARRIED; see errata/leg-f-vacuity-2026-12-19/] |
 | 9 | D2 power laws PROVED (coeffAt_pmul_assoc l.4939, ppow_add_kt l.5020, ppow_mul_kt l.5050) | **REVISE** | Lines present, but `coeffAt_pmul_assoc` is **[propext, Quot.sound]**, not [triple]; the other two are [triple] |
 | 10 | Laurent fold-in (1,705 lines; FINAL_FULL_RC=0, AX_FULL_RC=0, 87 theorems, sorryAx 0); E11/E19/E20/E23 as stated | **REVISE** (E11 sub-item) | Fragment/log figures confirmed; E19/E20/E23 confirmed; E11 C-existence is generic-lemma KERNEL only — no §5 instance applied in the fragment |
-| 11 | ValAxioms diagnosis: Leg D's structure uninstantiable (unconditional mul forces w ≡ 0) | PASS | Verified by direct reading: Leg D fields verbatim = `ValAxiomsOrig`; `forces_zero` proof valid; `nonneg` second obstruction valid |
+| 11 | ValAxioms diagnosis: Leg D's structure ~~uninstantiable~~ [ERRATUM W-LF: cannot encode the intended nontrivial valuations; instantiated by w ≡ 0] (unconditional mul forces w ≡ 0) | PASS | Verified by direct reading: Leg D fields verbatim = `ValAxiomsOrig`; `forces_zero` proof valid; `nonneg` second obstruction valid |
 | 12 | [GGV5] discrepancy: Leg A §6 label wrong; Prop 6.1 verified for arXiv v1 (TeX l.1874); numbering-UNVERIFIED for published | **REVISE** (minor) | TeX/PDF determination confirmed; inventory §8 cites PDF "pdftotext l.1533" — correct line is **2927** |
 | 13 | Paper slips §9, highest-stakes five, spot-checked against TeX | PASS | (a)–(e) all confirmed; TeX lines quoted in §3 |
 | 14 | Filing set (phase4_map.md §11): every filed file claims no more than its verified verdict | **CONDITIONAL** | The plan itself overclaims nothing, but it contains no per-file grade/axiom/premises mapping — filing conditioned on producing one |
@@ -135,7 +135,7 @@ File 2b §U: `redrow_412_34_conditional` l.5591,
 `redrow_520_32_conditional` l.5640 — all [triple] in round-5 axioms;
 `redrow_520_32_of_23` zero axioms. `prop329_of_data` File 1 l.5593
 [triple]; `remark331_of_data` l.5625 [triple], proved from
-`prop329_of_data` with the (10,25)/(14,35) forcing carried as the
+`prop329_of_data` with the (10,25)/(14,35) forcing carried as the [SUPERSEDED 2026-12-19, ERRATUM W-LF: hypotheses jointly unsatisfiable, so the theorem is vacuous (kernel-checked 4K/I1); credit reverts to CARRIED; see errata/leg-f-vacuity-2026-12-19/]
 `hSE` hypothesis — exactly as the inventory states.
 
 ### 9. D2 power laws — REVISE (axiom list)
@@ -168,7 +168,7 @@ Quot.sound]; `ppow_add_kt`, `ppow_mul_kt` [triple]".
   manifest should record final-run-only.
 - E19 PARTIAL — confirmed: `laurent_series_discharge_s6` l.1541
   (existence + bounds, repackaging `e19_existence_bounds_s6` with
-  `valcore_finite_bounds` at the two LP valuations); `f_discharge_lp_s6`
+  `valcore_finite_bounds` at the two LP valuations); `f_discharge_lp_s6` [SUPERSEDED 2026-12-19, ERRATUM W-LF: hypotheses jointly unsatisfiable, so the theorem is vacuous (kernel-checked 4K/I1); credit reverts to CARRIED; see errata/leg-f-vacuity-2026-12-19/]
   l.1681 conditional on `GGV1InputsLp` + unit (`exists_F_lp` l.1650).
 - E20 — confirmed: `exists_tilde` l.1466, `tilde_discharge` l.1591
   (KERNEL modulo Ptcoef input data, as stated).
@@ -343,7 +343,7 @@ F1/F2).
   and its carried premises. In it: (a) Leg D's `e19_bound_step_21`,
   `e19_bound_step_1m1`, `e19_finite_bounds` must be labelled
   "kernel-proved implication, NEVER instantiable with v_{2,1}/v_{1,−1}
-  (ValAxioms uninstantiable — see §7) — do not cite as instantiated";
+  (ValAxioms ~~uninstantiable~~ [ERRATUM W-LF: cannot encode the intended nontrivial valuations; instantiated by w ≡ 0] — see §7) — do not cite as instantiated";
   (b) Leg H's minor must be filed as PARTIAL/narrowed (indices +
   modular determinants only; K₅ determinant value NOT done; §6.3(a)
   satisfaction is Brandon's judgement call; outside-project rebuild NOT

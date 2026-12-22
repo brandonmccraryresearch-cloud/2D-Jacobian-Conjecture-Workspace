@@ -1,0 +1,58 @@
+{
+  "file": "/home/hatch/workspace/research/leg-f-vacuity-2026-12-19/lean/s2_all.lean",
+  "sha256": "c6c315c99cad9c6ecb6e4b0cad8db5c55a22801f537335aa887126d5851ad39b",
+  "toolchain": "leanprover/lean4:v4.34.0",
+  "mathlib_oleans": "/home/hatch/workspace/research/jc2-72-108-exact-certificates/Lean4/.lake/packages/mathlib (read-only)",
+  "prescan_hard": [],
+  "prescan_soft": [],
+  "theorems": [
+    "kt_bracket_GR",
+    "prop329_of_data_hfin_false",
+    "prop329_of_data_hyps_inconsistent",
+    "prop329_of_data"
+  ],
+  "scratch": "/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012723-c6c315c9",
+  "lock_wait_s": 0.0,
+  "lean_rc": 0,
+  "wall_s": 46.6,
+  "peak_rss_mb": 2770,
+  "peak_rss_anon_mb": 482,
+  "killed": null,
+  "lean_output_tail": "ing `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012723-c6c315c9/Checkc6c315c9.lean:5352:16: warning: Variable name `ht'` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _ht'\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012723-c6c315c9/Checkc6c315c9.lean:5527:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012723-c6c315c9/Checkc6c315c9.lean:5550:10: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012723-c6c315c9/Checkc6c315c9.lean:5586:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n'lambda_eq_of_val_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'finitas_case_of_tprime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'finitas_one_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'finitas_of_data' depends on axioms: [propext, Classical.choice, Quot.sound]\n'prop329_of_data' depends on axioms: [propext, Classical.choice, Quot.sound]\n'prop329_84_of_data' depends on axioms: [propext, Classical.choice, Quot.sound]\n'remark331_of_data' depends on axioms: [propext, Classical.choice, Quot.sound]\n'llc_imp_pllc' depends on axioms: [propext, Classical.choice, Quot.sound]\n'llc_84_excluded_of_data' depends on axioms: [propext, Classical.choice, Quot.sound]\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012723-c6c315c9/Checkc6c315c9.lean:5730:63: warning: Unused tactic linter: `skip` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012723-c6c315c9/Checkc6c315c9.lean:5731:2: warning: Unused tactic linter: `all_goals (try (subst_vars; norm_num at *))` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012723-c6c315c9/Checkc6c315c9.lean:5730:63: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012723-c6c315c9/Checkc6c315c9.lean:5731:12: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n'kt_bracket_GR' depends on axioms: [propext, Classical.choice, Quot.sound]\n'prop329_of_data_hfin_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'prop329_of_data_hyps_inconsistent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'prop329_of_data' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "leanchecker": {
+    "rc": 0,
+    "wall_s": 23.1,
+    "peak_rss_mb": 2143,
+    "killed": null,
+    "output_tail": "",
+    "mode": "quick (module only)"
+  },
+  "errors": [],
+  "uses_sorry": false,
+  "axioms": {
+    "kt_bracket_GR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "prop329_of_data_hfin_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "prop329_of_data_hyps_inconsistent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "prop329_of_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "nonstandard_axioms": {},
+  "theorems_not_printed": [],
+  "verdict": "PASS-REVIEW",
+  "reason": "kernel-checked, standard axioms only; review needed: --quick: leanchecker not --fresh; rerun without --quick before any grade claim"
+}

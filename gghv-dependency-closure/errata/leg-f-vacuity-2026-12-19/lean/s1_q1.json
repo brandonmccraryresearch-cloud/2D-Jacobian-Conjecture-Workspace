@@ -1,0 +1,64 @@
+{
+  "file": "/home/hatch/workspace/research/leg-f-vacuity-2026-12-19/lean/s1_all.lean",
+  "sha256": "e0c17f0a71ad18032ecbdce75b309b662c5cdd25cb6006299d525f702f74d4a2",
+  "toolchain": "leanprover/lean4:v4.34.0",
+  "mathlib_oleans": "/home/hatch/workspace/research/jc2-72-108-exact-certificates/Lean4/.lake/packages/mathlib (read-only)",
+  "prescan_hard": [],
+  "prescan_soft": [],
+  "theorems": [
+    "kt_Fpoly_one_coeff",
+    "kt_Fpoly_x_coeff",
+    "f_discharge_lp_s6_h_inconsistent",
+    "f_discharge_lp_s6_hyps_inconsistent",
+    "f_discharge_lp_s6"
+  ],
+  "scratch": "/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012932-e0c17f0a",
+  "lock_wait_s": 0.0,
+  "lean_rc": 0,
+  "wall_s": 21.0,
+  "peak_rss_mb": 3025,
+  "peak_rss_anon_mb": 299,
+  "killed": null,
+  "lean_output_tail": "sh_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012932-e0c17f0a/Checke0c17f0a.lean:1575:35: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012932-e0c17f0a/Checke0c17f0a.lean:1577:27: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012932-e0c17f0a/Checke0c17f0a.lean:1594:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012932-e0c17f0a/Checke0c17f0a.lean:1598:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012932-e0c17f0a/Checke0c17f0a.lean:1583:0: warning: automatically included section variable(s) unused in theorem `tilde_Ptcoef`:\n  [CharZero K]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [CharZero K] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012932-e0c17f0a/Checke0c17f0a.lean:1680:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012932-e0c17f0a/Checke0c17f0a.lean:1662:0: warning: automatically included section variable(s) unused in theorem `exists_F_lp`:\n  [CharZero K]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [CharZero K] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012932-e0c17f0a/Checke0c17f0a.lean:1664:5: warning: Variable name `hu` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hu\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012932-e0c17f0a/Checke0c17f0a.lean:1734:0: warning: automatically included section variable(s) unused in theorem `kt_Fpoly_one_coeff`:\n  [CharZero K]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [CharZero K] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n/home/hatch/workspace/research/math-olympiad-runs/lean-scratch/20261220T012932-e0c17f0a/Checke0c17f0a.lean:1741:0: warning: automatically included section variable(s) unused in theorem `kt_Fpoly_x_coeff`:\n  [CharZero K]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [CharZero K] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n'kt_Fpoly_one_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'kt_Fpoly_x_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'f_discharge_lp_s6_h_inconsistent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'f_discharge_lp_s6_hyps_inconsistent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'f_discharge_lp_s6' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "leanchecker": {
+    "rc": 0,
+    "wall_s": 7.0,
+    "peak_rss_mb": 2581,
+    "killed": null,
+    "output_tail": "",
+    "mode": "quick (module only)"
+  },
+  "errors": [],
+  "uses_sorry": false,
+  "axioms": {
+    "kt_Fpoly_one_coeff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kt_Fpoly_x_coeff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "f_discharge_lp_s6_h_inconsistent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "f_discharge_lp_s6_hyps_inconsistent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "f_discharge_lp_s6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "nonstandard_axioms": {},
+  "theorems_not_printed": [],
+  "verdict": "PASS-REVIEW",
+  "reason": "kernel-checked, standard axioms only; review needed: --quick: leanchecker not --fresh; rerun without --quick before any grade claim"
+}

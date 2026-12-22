@@ -11,7 +11,7 @@ autonomy** ("it's your call.. autonomy remember?"): the leg-9 G2 enactment
 goes ahead **as a step record**, not waiting for the full unconditional GGHV
 proof. Rationale: G2 gave CONDITIONAL GO on 2026-11-11 with enactment as
 the next step; Leg 9b passed and the Zenodo DOI is published; the leg-9
-result is verified (kernel-verified attempts 121/124, three-prime Singular
+result is verified (~~kernel-verified attempts 121/124~~ [ERRATUM W-LF: attempts 121/124 recorded a consistent candidate (modular, not kernel)], three-prime Singular
 cross-check, DOI 10.5281/zenodo.24157382) and accurately gradable as a step
 at Track F, F1, I1. Recording a verified step promptly with its correct
 grade is the truth-seeking move; it does not claim the unconditional proof.
