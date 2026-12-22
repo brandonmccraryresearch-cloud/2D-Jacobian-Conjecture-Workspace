@@ -606,7 +606,7 @@ at filing: the only "sorry" hits are header-comment words). The
   `e19_bound_step_1m1` [triple] (l.206), `e19_finite_bounds` [triple]
   (l.268) are **kernel-proved implications, NEVER instantiable with
   v_{2,1}/v_{1,−1}** — do not cite them as instantiated. Leg D's
-  `ValAxioms` structure is uninstantiable: unconditional `mul`
+  `ValAxioms` structure is ~~uninstantiable~~ [ERRATUM W-LF: cannot encode the intended nontrivial valuations; instantiated by w ≡ 0]: unconditional `mul`
   forces w ≡ 0 (`ValAxiomsOrig.forces_zero`, [propext, Quot.sound],
   Laurent fragment l.116), and `add` forces w ≥ 0, inconsistent with
   any valuation taking a negative value. The usable bound steps are
@@ -774,13 +774,13 @@ at filing: the only "sorry" hits are header-comment words). The
 - **Verdict:** Prop 3.12 CONDITIONAL; Prop 3.29 / Remark 3.31 /
   Def 3.21 CONDITIONAL (see below).
 - **Axioms** (round-5 run2): `finitas_of_data` [triple] (l.5469);
-  `prop329_of_data` [triple] (l.5593); `remark331_of_data` [triple]
+  `prop329_of_data` [triple] (l.5593); `remark331_of_data` [triple] [SUPERSEDED 2026-12-19, ERRATUM W-LF: hypotheses jointly unsatisfiable, so the theorem is vacuous (kernel-checked 4K/I1); credit reverts to CARRIED; see errata/leg-f-vacuity-2026-12-19/]
   (l.5625); `llc_imp_pllc` [triple] (l.5658);
   `llc_84_excluded_of_data` [triple].
 - **Carried premises:** `FinitasData` (l.5293) — the paper's cited
   lemmas as named premises (Lemma `factores en jacobiano` eq2, Lemma
   `maximo grado`, [GGV1] Prop 1.13, Remark `gap`, [GGV1] Prop 2.4(1)
-  dichotomy); `prop329_of_data` is conditional on
+  dichotomy); ~~`prop329_of_data` is conditional on~~ [SUPERSEDED 2026-12-19, ERRATUM W-LF: hypotheses jointly unsatisfiable, so the theorem is vacuous (kernel-checked 4K/I1); credit reverts to CARRIED; see errata/leg-f-vacuity-2026-12-19/]
   FinitasData-existence per AdmStep + hSE (starting-vs-end instance);
   `remark331_of_data` carries the (10,25)/(14,35) forcing (paper:
   "without a formal proof"); `llc_imp_pllc` carries the maximality
@@ -883,7 +883,7 @@ at filing: the only "sorry" hits are header-comment words). The
   `exists_tilde` / `tilde_discharge` (l.1591);
   `bracket_reduction_discharge` (l.1612, conditional on `hdeg`);
   `f_discharge` (l.1623, conditional on `GGV1Inputs`);
-  `f_discharge_lp_s6` (l.1681, conditional on `GGV1InputsLp` +
+  `f_discharge_lp_s6` (l.1681, conditional on `GGV1InputsLp` + [SUPERSEDED 2026-12-19, ERRATUM W-LF: hypotheses jointly unsatisfiable, so the theorem is vacuous (kernel-checked 4K/I1); credit reverts to CARRIED; see errata/leg-f-vacuity-2026-12-19/]
   unit); `ValAxiomsOrig.forces_zero` [propext, Quot.sound] (l.116).
   Non-triple lists are all subsets (`ValAxiomsOrig.*` [propext,
   Quot.sound], `ValCore.inv_unit` [propext, Quot.sound],
